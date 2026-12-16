@@ -38,6 +38,21 @@ const {
       .waitFor();
     await editor.getByLabel("Moves in SAN").fill("c8=R Ka6");
     await editor.getByRole("button", { name: "Apply changes" }).click();
+    await editor.getByRole("button", { name: "Edit walkthrough" }).click();
+    await editor.getByLabel("Walkthrough move").selectOption("1");
+    await editor
+      .getByLabel("Step explanation")
+      .fill("Watch the rook leave a6 free.");
+    await editor.getByLabel("Highlighted squares").fill("a6 h8");
+    await editor.getByLabel("Arrows (example a2-a4)").fill("a7-a6");
+    await editor.getByRole("button", { name: "Apply changes" }).click();
+    await preview.getByText(/Watch the rook leave a6 free/).waitFor();
+    assert.equal(
+      await preview.locator(".book-walkthrough-highlight").count(),
+      2,
+    );
+    assert.equal(await preview.locator(".book-walkthrough-arrow").count(), 1);
+    await editor.getByRole("button", { name: "Board settings" }).click();
     await editor.getByRole("button", { name: "Lesson settings" }).click();
     await editor.getByLabel("Lesson title").fill("Underpromotion lesson");
     await editor.getByLabel("Lesson layout").selectOption("stack");
@@ -74,6 +89,10 @@ const {
     const lesson = next.sections[0].lessons[1];
     assert.equal(lesson.id, book.sections[0].lessons[0].id);
     assert.equal(lesson.layout, "stack");
+    assert.equal(
+      lesson.blocks[0].steps[1].text,
+      "Watch the rook leave a6 free.",
+    );
     assert.equal(lesson.blocks[1].text, "The rook leaves a6 open.");
     await p.setViewportSize({ width: 390, height: 850 });
     assert(await editor.evaluate((el) => el.scrollWidth <= el.clientWidth));

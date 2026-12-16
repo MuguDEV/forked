@@ -16,6 +16,10 @@ Choose a chapter, resume study or start practice. Move pieces by clicking or dra
 
 Practice plays the opponent's replies. Review schedules practice, Journal records missed moves and hints, and Analyze compares a legal candidate with the selected line. Analysis uses Stockfish 17.1 Lite at depth 13.
 
+## Guided board walkthroughs
+
+Replay boards can highlight squares, draw arrows and explain a move as you step through the line. Try the first Anti-Marshall line in the lesson edition. Authors can add walkthrough steps with **Edit walkthrough** in the visual editor.
+
 ## Ruy Lopez lesson edition
 
 Choose **Read lessons** on Home or on the Library card. The lesson edition includes 18 chapter introductions, all 95 repertoire lines with move notes, three annotated games and six exercises. Existing completed repertoire lines appear completed in the lesson edition. **Repertoire board** returns to the existing Study, Practice and review tools and their saved position.

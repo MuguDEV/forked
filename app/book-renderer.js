@@ -30,7 +30,8 @@ const renderBookBlock = Object.freeze({
     const game = new Chess(
       book.positions.find((p) => p.id === block.position).fen,
     );
-    const { draw: drawDiagram } = bookDiagram(parent, game);
+    const { board, cells, draw: drawDiagram } = bookDiagram(parent, game);
+    const steps = new Map((block.steps || []).map((step) => [step.ply, step]));
     const controls = bookElement(
       "div",
       undefined,
@@ -38,32 +39,125 @@ const renderBookBlock = Object.freeze({
       "book-board-controls",
     );
     let ply = 0;
-    const previous = bookButton("← Previous", controls, () => {
-      game.undo();
-      ply--;
-      draw();
-    });
+    const previous = bookButton("← Previous", controls, () => seek(ply - 1));
     previous.setAttribute("aria-label", "Previous move");
     const label = bookElement("span", undefined, controls);
     label.setAttribute("aria-live", "polite");
-    const next = bookButton("Next →", controls, () => {
-      game.move(block.moves[ply++]);
-      draw();
-    });
+    const next = bookButton("Next →", controls, () => seek(ply + 1));
     next.setAttribute("aria-label", "Next move");
-    const moveNote = block.notes?.length
-      ? bookElement("p", "", parent, "book-move-note")
-      : null;
+    const moveNote =
+      block.notes?.length || steps.size
+        ? bookElement("p", "", parent, "book-move-note")
+        : null;
     moveNote?.setAttribute("aria-live", "polite");
+    let chapters;
+    if (steps.size && block.moves.length) {
+      board.tabIndex = 0;
+      board.setAttribute(
+        "aria-label",
+        "Guided chessboard. Use left and right arrow keys to step through moves.",
+      );
+      board.onkeydown = (event) => {
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
+        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+        event.preventDefault();
+        seek(ply + (event.key === "ArrowLeft" ? -1 : 1));
+      };
+      chapters = bookElement(
+        "select",
+        undefined,
+        parent,
+        "book-walkthrough-picker",
+      );
+      chapters.setAttribute("aria-label", "Jump to move");
+      chapters.add(new Option("Starting position", 0));
+      block.moves.forEach((move, index) => {
+        chapters.add(
+          new Option(
+            index + 1 + " · " + move + (steps.has(index + 1) ? " · Note" : ""),
+            index + 1,
+          ),
+        );
+      });
+      chapters.onchange = () => seek(Number(chapters.value));
+    }
     controls.hidden = !block.moves.length;
-    function draw() {
+    function seek(target) {
+      if (target < 0 || target > block.moves.length || target === ply) return;
+      const single = Math.abs(ply - target) === 1;
+      let movement;
+      while (ply > target) {
+        const { from, to } = game.undo();
+        movement = { from: to, to: from };
+        ply--;
+      }
+      while (ply < target) movement = game.move(block.moves[ply++]);
+      draw(single ? movement : null);
+    }
+    function draw(movement) {
+      board
+        .querySelectorAll(".book-walkthrough-arrow")
+        .forEach((node) => node.remove());
       drawDiagram();
+      const step = steps.get(ply);
+      const highlights = new Set(step?.squares || []);
+      for (const [square, cell] of cells)
+        cell.classList.toggle(
+          "book-walkthrough-highlight",
+          highlights.has(square),
+        );
+      for (const { from, to } of step?.arrows || []) {
+        const arrow = bookElement(
+          "span",
+          undefined,
+          board,
+          "book-task-arrow book-walkthrough-arrow",
+        );
+        arrow.setAttribute("aria-hidden", "true");
+        boardArrow(arrow, from, to);
+      }
       if (moveNote) {
-        moveNote.textContent = block.notes[ply - 1] || "";
+        const cues = [];
+        if (step?.squares?.length)
+          cues.push("Highlighted squares " + step.squares.join(", ") + ".");
+        if (step?.arrows?.length)
+          cues.push(
+            "Arrows " +
+              step.arrows.map(({ from, to }) => from + " to " + to).join(", ") +
+              ".",
+          );
+        const note = step?.text || block.notes?.[ply - 1];
+        moveNote.textContent = [note, ...cues].filter(Boolean).join(" ");
         moveNote.hidden = !moveNote.textContent;
+      }
+      if (
+        steps.size &&
+        movement &&
+        !matchMedia("(prefers-reduced-motion: reduce)").matches
+      ) {
+        const from = cells.get(movement.from).getBoundingClientRect();
+        const to = cells.get(movement.to).getBoundingClientRect();
+        cells
+          .get(movement.to)
+          .querySelector("img")
+          ?.animate(
+            [
+              {
+                transform:
+                  "translate(" +
+                  (from.x - to.x) +
+                  "px," +
+                  (from.y - to.y) +
+                  "px)",
+              },
+              { transform: "translate(0,0)" },
+            ],
+            { duration: 230, easing: "ease-out" },
+          );
       }
       previous.disabled = ply === 0;
       next.disabled = ply === block.moves.length;
+      if (chapters) chapters.value = ply;
       label.textContent =
         (block.moves[ply - 1] || "Start") +
         " · " +

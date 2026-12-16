@@ -1,9 +1,61 @@
 {
-  "id":"why-rook",
-  "title":"Leave a square for the king",
-  "layout":"split",
-  "blocks":[
-    {"component":"chessboard","position":"promotion-square","moves":["c8=R","Ka6"]},
-    {"component":"text","heading":"Check for stalemate first","text":"A queen on c8 covers a6. With no check and nowhere to move, Black would draw by stalemate. Replay the rook promotion to see where the king can go.","role":"original","source":"Forked demonstration"}
+  "id": "why-rook",
+  "title": "Leave a square for the king",
+  "layout": "split",
+  "blocks": [
+    {
+      "component": "chessboard",
+      "position": "promotion-square",
+      "moves": [
+        "c8=R",
+        "Ka6"
+      ],
+      "steps": [
+        {
+          "ply": 0,
+          "text": "Before promoting, check which squares the black king can still use. A rook on c8 leaves a6 available.",
+          "squares": [
+            "a6"
+          ],
+          "arrows": [
+            {
+              "from": "c7",
+              "to": "c8"
+            }
+          ]
+        },
+        {
+          "ply": 1,
+          "text": "The rook controls a8 along the eighth rank. Black can still move to a6.",
+          "squares": [
+            "a6"
+          ],
+          "arrows": [
+            {
+              "from": "c8",
+              "to": "a8"
+            },
+            {
+              "from": "a7",
+              "to": "a6"
+            }
+          ]
+        },
+        {
+          "ply": 2,
+          "text": "Black used the escape square. White can now play the king-and-rook ending.",
+          "squares": [
+            "a6"
+          ]
+        }
+      ]
+    },
+    {
+      "component": "text",
+      "heading": "Check for stalemate first",
+      "text": "A queen on c8 covers a6. With no check and nowhere to move, Black would draw by stalemate. Replay the rook promotion to see where the king can go.",
+      "role": "original",
+      "source": "Forked demonstration"
+    }
   ]
 }

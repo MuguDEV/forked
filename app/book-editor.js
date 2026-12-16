@@ -29,6 +29,8 @@ function showBookEditor(initialBook = null, lessonId = null, reference = null) {
     pending = false,
     resourceIndex = 0,
     resourceType = "positions";
+  let walkthroughKey = null,
+    walkthroughPly = 0;
   let editLesson = false,
     previewWidth = "wide";
   dialog.replaceChildren();
@@ -663,18 +665,95 @@ function showBookEditor(initialBook = null, lessonId = null, reference = null) {
         ),
       );
       const current = lesson.blocks[blockIndex];
-      form(
-        inspector,
-        editorBlockFields(current, book),
-        current,
-        (next, values) => {
-          const updated = { ...lessonOf(next).blocks[blockIndex], ...values };
-          for (const key of Object.keys(updated))
-            if (updated[key] === undefined || updated[key] === "")
-              delete updated[key];
-          lessonOf(next).blocks[blockIndex] = updated;
-        },
-      );
+      const key = lesson.id + ":" + blockIndex;
+      if (current.component === "chessboard") {
+        bookButton(
+          walkthroughKey === key ? "Board settings" : "Edit walkthrough",
+          inspector,
+          () => {
+            if (!canDiscard()) return;
+            pending = false;
+            walkthroughKey = walkthroughKey === key ? null : key;
+            walkthroughPly = 0;
+            render();
+          },
+        );
+      }
+      if (current.component === "chessboard" && walkthroughKey === key) {
+        const ply = Math.min(walkthroughPly, current.moves.length);
+        selectControl(
+          inspector,
+          "Walkthrough move",
+          [
+            [0, "Starting position"],
+            ...current.moves.map((move, index) => [
+              index + 1,
+              index + 1 + " · " + move,
+            ]),
+          ],
+          ply,
+          (value) => {
+            walkthroughPly = Number(value);
+          },
+        );
+        const existing = current.steps?.find((step) => step.ply === ply) || {};
+        form(
+          inspector,
+          [
+            {
+              key: "text",
+              label: "Step explanation",
+              type: "textarea",
+              optional: true,
+            },
+            {
+              key: "squares",
+              label: "Highlighted squares",
+              optional: true,
+              parse: editorTokens,
+            },
+            {
+              key: "arrows",
+              label: "Arrows (example a2-a4)",
+              optional: true,
+              format: (arrows = []) =>
+                arrows.map(({ from, to }) => from + "-" + to).join(" "),
+              parse: (value) =>
+                editorTokens(value).map((token) => {
+                  const [from, to, extra] = token.split("-");
+                  return { from, to: extra === undefined ? to : null };
+                }),
+            },
+          ],
+          { ...existing },
+          (draft, values) => {
+            const block = lessonOf(draft).blocks[blockIndex];
+            const rest = (block.steps || []).filter((step) => step.ply !== ply);
+            if (values.text || values.squares.length || values.arrows.length) {
+              const step = {
+                ply,
+                squares: values.squares,
+                arrows: values.arrows,
+              };
+              if (values.text) step.text = values.text;
+              rest.push(step);
+            }
+            block.steps = rest.sort((a, b) => a.ply - b.ply);
+          },
+        );
+      } else
+        form(
+          inspector,
+          editorBlockFields(current, book),
+          current,
+          (next, values) => {
+            const updated = { ...lessonOf(next).blocks[blockIndex], ...values };
+            for (const key of Object.keys(updated))
+              if (updated[key] === undefined || updated[key] === "")
+                delete updated[key];
+            lessonOf(next).blocks[blockIndex] = updated;
+          },
+        );
     }
 
     const panel = bookElement(
@@ -727,7 +806,20 @@ function showBookEditor(initialBook = null, lessonId = null, reference = null) {
         bookElement("h3", exercise.title, node);
         bookElement("p", exercise.prompt, node);
         bookDiagram(node, new Chess(exercise.fen));
-      } else renderBookBlock[block.component](block, node, book);
+      } else {
+        renderBookBlock[block.component](block, node, book);
+        if (
+          block === lesson.blocks[blockIndex] &&
+          walkthroughKey === lesson.id + ":" + blockIndex &&
+          block.steps?.length
+        ) {
+          const jump = node.querySelector(".book-walkthrough-picker");
+          if (jump) {
+            jump.value = Math.min(walkthroughPly, block.moves.length);
+            jump.dispatchEvent(new Event("change"));
+          }
+        }
+      }
     }
   }
   try {

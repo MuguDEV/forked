@@ -54,6 +54,19 @@ function bookDiagram(parent, game, onSelect) {
   draw();
   return { board, cells, draw };
 }
+function boardArrow(element, from, to) {
+  const point = ([file, rank]) => [
+    ("abcdefgh".indexOf(file) + 0.5) * 12.5,
+    (8.5 - Number(rank)) * 12.5,
+  ];
+  const [x, y] = point(from),
+    [endX, endY] = point(to);
+  element.style.left = x + "%";
+  element.style.top = y + "%";
+  element.style.width = Math.hypot(endX - x, endY - y) + "%";
+  element.style.transform =
+    "translateY(-50%) rotate(" + Math.atan2(endY - y, endX - x) + "rad)";
+}
 function matchBoardAnswer(mode, selected, answers) {
   return answers.some(
     (answer) =>
@@ -129,19 +142,7 @@ function renderBoardTask(task, parent, book) {
       : "No selection yet";
     if (arrow) {
       arrow.hidden = selected.length !== 2;
-      if (!arrow.hidden) {
-        const point = ([file, rank]) => [
-          ("abcdefgh".indexOf(file) + 0.5) * 12.5,
-          (8.5 - Number(rank)) * 12.5,
-        ];
-        const [x, y] = point(selected[0]);
-        const [endX, endY] = point(selected[1]);
-        arrow.style.left = x + "%";
-        arrow.style.top = y + "%";
-        arrow.style.width = Math.hypot(endX - x, endY - y) + "%";
-        arrow.style.transform =
-          "translateY(-50%) rotate(" + Math.atan2(endY - y, endX - x) + "rad)";
-      }
+      if (!arrow.hidden) boardArrow(arrow, selected[0], selected[1]);
     }
     check.disabled =
       !selected.length || (task.mode === "arrow" && selected.length !== 2);

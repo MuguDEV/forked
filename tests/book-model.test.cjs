@@ -80,3 +80,27 @@ test("Board exercises reject malformed answers and empty piece squares", () => {
   task.answers = [["a7", "a7"]];
   assert.throws(() => validate(book), /different squares/);
 });
+
+test("Walkthroughs reject invalid ply values, squares and arrows", () => {
+  const book = example();
+  const board = book.sections[0].lessons[0].blocks[0];
+  const original = structuredClone(board.steps);
+  for (const [steps, message] of [
+    [[{ ply: 9, text: "Out of range" }], /unique ply/],
+    [
+      [
+        { ply: 0, text: "One" },
+        { ply: 0, text: "Two" },
+      ],
+      /unique ply/,
+    ],
+    [[{ ply: 0, squares: ["z9"] }], /chess squares/],
+    [[{ ply: 1, arrows: [{ from: "a1", to: "a1" }] }], /different starting/],
+    [[{ ply: 1 }], /explanation, highlight or arrow/],
+  ]) {
+    board.steps = steps;
+    assert.throws(() => validate(book), message);
+  }
+  board.steps = original;
+  assert.equal(validate(book).sections[0].lessons[0].blocks[0].steps.length, 3);
+});

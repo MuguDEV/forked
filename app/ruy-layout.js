@@ -53,6 +53,30 @@ function migrateRuyLayout(original) {
       })),
     ],
   }));
+  const firstReplay = sections[0].lessons[1].blocks[0];
+  firstReplay.steps = [
+    {
+      ply: 0,
+      text: "Start by placing a pawn in the center. From e4 it controls d5 and f5.",
+      squares: ["d5", "f5"],
+      arrows: [{ from: "e2", to: "e4" }],
+    },
+    {
+      ply: 4,
+      text: "Black's knight on c6 guards e5. White's bishop can come to b5 to attack that knight.",
+      squares: ["c6", "e5"],
+      arrows: [{ from: "f1", to: "b5" }],
+    },
+    {
+      ply: 5,
+      text: "From b5 the bishop attacks the c6-knight. Watch how Black's a-pawn asks the bishop to move again.",
+      squares: ["c6"],
+      arrows: [
+        { from: "b5", to: "c6" },
+        { from: "a7", to: "a6" },
+      ],
+    },
+  ];
   sections.push(
     {
       id: "master-games",

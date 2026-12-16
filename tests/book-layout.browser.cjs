@@ -47,6 +47,17 @@ const {
     await p.waitForSelector(".book-diagram img");
     await p.getByRole("button", { name: "Next move", exact: true }).click();
     await p.getByAltText("White rook c8").waitFor();
+    await p.getByText(/The rook controls a8/).waitFor();
+    assert.equal(await p.locator(".book-walkthrough-arrow").count(), 2);
+    await p.getByLabel("Jump to move").selectOption("2");
+    await p.getByAltText("Black king a6").waitFor();
+    assert.equal(await p.locator(".book-walkthrough-arrow").count(), 0);
+    await p
+      .getByRole("group", { name: /Guided chessboard/ })
+      .press("ArrowLeft");
+    await p.getByAltText("Black king a7").waitFor();
+    await p.getByText(/The rook controls a8/).waitFor();
+
     await p.getByRole("button", { name: "Mark complete" }).click();
     await p.getByRole("link", { name: "Next lesson" }).click();
     assert(p.url().endsWith("#/promotion-workshop/test-yourself"));

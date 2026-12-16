@@ -9,3 +9,7 @@ Open **Tools → Open book editor**. Create a book or open a forked-3 JSON or .f
 Use **Apply changes** to validate each form and update the preview. An invalid position or move leaves the last valid draft available. Use **Verify draft** to open the verification report. Export a draft archive before refreshing or leaving the page. The editor keeps its open draft in memory while you use the page.
 
 Use **Install revision** to change the local Library. Opening an installed book in the editor increments its proposed revision. Existing section and lesson IDs survive reordering, so saved progress and links continue to identify the same lessons. Removing a lesson removes its destination from the updated book.
+
+## Guide learners through a board
+
+Select a Replay board block and choose **Edit walkthrough**. Pick the starting position or a move, then enter an explanation, highlighted squares separated by spaces, or arrows such as c7-c8. Apply the form to see the chosen step in the preview. Clearing all three fields removes that step.

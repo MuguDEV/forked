@@ -2,7 +2,7 @@
 const isLayoutBook = (book) => book?.format === "forked-3";
 const layoutTypes = Object.freeze({
   text: ["component", "heading", "text", "source", "role"],
-  chessboard: ["component", "position", "moves", "notes"],
+  chessboard: ["component", "position", "moves", "notes", "steps"],
   quiz: ["component", "question", "choices", "answer", "feedback"],
   exercise: ["component", "exercise", "label"],
   "board-task": [
@@ -159,6 +159,7 @@ function validateLayoutBook(book) {
           const board = new Chess(positions.get(block.position));
           for (const san of block.moves)
             board.move(prose(san), { strict: true });
+          if (block.steps !== undefined) validateReplaySteps(block);
         }
         if (type === "quiz") {
           prose(block.question);
@@ -185,6 +186,53 @@ function validateLayoutBook(book) {
   }
   return book;
 }
+function validateReplaySteps(block) {
+  const seen = new Set();
+  const square = (value) =>
+    typeof value === "string" && /^[a-h][1-8]$/.test(value);
+  bookList(block.steps, 0, block.moves.length + 1, "Walkthrough steps");
+  for (const step of block.steps) {
+    bookFields(step, ["ply", "text", "squares", "arrows"], "Walkthrough step");
+    ensure(
+      Number.isInteger(step.ply) &&
+        step.ply >= 0 &&
+        step.ply <= block.moves.length &&
+        !seen.has(step.ply),
+      "Each walkthrough step needs a unique ply within the replay.",
+    );
+    seen.add(step.ply);
+    if (step.text !== undefined) prose(step.text);
+    if (step.squares !== undefined) {
+      bookList(step.squares, 0, 12, "Highlighted squares");
+      ensure(
+        step.squares.every(square) &&
+          new Set(step.squares).size === step.squares.length,
+        "Use distinct chess squares for highlights.",
+      );
+    }
+    if (step.arrows !== undefined) {
+      bookList(step.arrows, 0, 6, "Walkthrough arrows");
+      const arrows = new Set();
+      for (const arrow of step.arrows) {
+        bookFields(arrow, ["from", "to"], "Walkthrough arrow");
+        const key = arrow.from + "-" + arrow.to;
+        ensure(
+          square(arrow.from) &&
+            square(arrow.to) &&
+            arrow.from !== arrow.to &&
+            !arrows.has(key),
+          "Use distinct arrows with different starting and ending squares.",
+        );
+        arrows.add(key);
+      }
+    }
+    ensure(
+      step.text || step.squares?.length || step.arrows?.length,
+      "Add an explanation, highlight or arrow to the step.",
+    );
+  }
+}
+
 function checkBoardTask(block, positions) {
   ensure(positions.has(block.position), "Task refers to an unknown position.");
   ensure(

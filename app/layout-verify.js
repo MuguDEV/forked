@@ -55,6 +55,15 @@ function layoutVerification(book, reference = null, scores = {}) {
       if (block.component === "chessboard") {
         coverage.replays++;
         coverage.moves += block.moves.length;
+        for (const step of block.steps || []) {
+          if (step.text)
+            flag(
+              "Walkthrough note",
+              "Review the lesson explanation at ply " + step.ply + ".",
+              lesson,
+              step.text,
+            );
+        }
         if (source) {
           source.total++;
           const group = sourcePool.get(
