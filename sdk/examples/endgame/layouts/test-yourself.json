@@ -1,0 +1,9 @@
+{
+  "id":"test-yourself",
+  "title":"Choose the promotion",
+  "layout":"stack",
+  "blocks":[
+    {"component":"quiz","question":"Which square does the rook leave available?","choices":["a8","a6","b7"],"answer":1,"feedback":"The rook leaves a6 free. The white king still covers b7."},
+    {"component":"exercise","exercise":"underpromotion","label":"Play the move"}
+  ]
+}

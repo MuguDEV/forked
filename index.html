@@ -23,6 +23,7 @@
     } catch {}
   </script>
   <link rel="stylesheet" href="styles/daily.css" />
+  <link rel="stylesheet" href="styles/book-layout.css" />
   <body>
     <div id="shelf" hidden>
       <header>
@@ -349,6 +350,7 @@
         </form>
       </dialog>
     </div>
+    <div id="layoutBook" hidden></div>
     <div id="reader" hidden>
       <header>
         <button id="back" title="Course overview">‹ Overview</button>
@@ -413,6 +415,7 @@
     <script src="vendor/chess.js"></script>
     <script src="vendor/icons.js"></script>
     <script src="app/catalog.js"></script>
+    <script src="app/book-model.js"></script>
     <script src="app/packages.js"></script>
     <script src="books/ruy-lopez.js"></script>
 
@@ -429,6 +432,7 @@
     <script src="app/repertoire.js"></script>
     <script src="app/daily.js"></script>
     <script src="app/home.js"></script>
+    <script src="app/book-renderer.js"></script>
     <script src="app/shelf.js"></script>
     <script src="app/bootstrap.js"></script>
   </body>

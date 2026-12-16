@@ -1,0 +1,10 @@
+{
+  "format": "forked-3",
+  "id": "promotion-workshop",
+  "title": "Promotion Workshop",
+  "author": "Forked",
+  "category": "endgame",
+  "revision": 1,
+  "introduction": "Use a king-and-pawn position to learn when to promote to a rook.",
+  "cover": {"tone": 2}
+}

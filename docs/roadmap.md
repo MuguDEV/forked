@@ -47,6 +47,8 @@ Test hints, retries, skipped positions, date changes and reloads. One attempt mu
 
 ## 5. Build a private authoring workspace
 
+Phases 5A and 5B establish the [book model, compiler and renderer](../sdk/README.md). The first release supports named positions, flexible lesson layouts, book navigation, quizzes, replay and existing exercises. Later milestones cover ZIP distribution, additional components, authoring automation and repertoire migration.
+
 Follow the [course workflow](workflow.md). Import Marker Markdown with page boundaries and diagram references. Display source, generated explanation and board together. Separate author recommendations, AI teaching notes and Stockfish alternatives. Record engine settings and review decisions.
 
 Block publication on illegal lines, unresolved source mismatches, missing rights or unreviewed claims. Keep source documents private. Test OCR errors, nested variations and ambiguous diagrams.

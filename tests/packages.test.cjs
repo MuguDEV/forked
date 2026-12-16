@@ -7,7 +7,7 @@ test("legacy course upgrade, version rejection and ID validation", () => {
   old.format = "forked-1";
   delete old.revision;
   assert.equal(api.validate(old).revision, 1);
-  old.format = "forked-3";
+  old.format = "forked-4";
   assert.throws(() => api.validate(old), /format/);
   const b = fixture();
   b.chapters[1].lines[0].id = b.chapters[0].lines[0].id;

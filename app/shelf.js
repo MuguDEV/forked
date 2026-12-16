@@ -3,7 +3,9 @@ let librarySnapshot = null;
 try {
   librarySnapshot = localStorage.getItem(libraryKey);
 } catch {}
-uploads.forEach((b, i) => upgradeBook(b, i + 1));
+uploads.forEach((b, i) => {
+  if (!isLayoutBook(b)) upgradeBook(b, i + 1);
+});
 catalog.push(...uploads);
 window.addEventListener("storage", (event) => {
   if (event.key === libraryKey) location.reload();
@@ -37,9 +39,15 @@ function shelf() {
   const grid = get("grid"),
     menu = get("toolsMenu");
   let book =
-      catalog.find((x) => x.id === read("forked.selected", "")) || catalog[0],
+      catalog.find(
+        (x) => !isLayoutBook(x) && x.id === read("forked.selected", ""),
+      ) || catalog[0],
     tab = "chapters";
   function select(b) {
+    if (isLayoutBook(b)) {
+      openBook(b.id);
+      return;
+    }
     book = b;
     try {
       localStorage.setItem("forked.selected", JSON.stringify(b.id));
@@ -60,7 +68,7 @@ function shelf() {
     openBook(target.id);
   }
   function draw() {
-    showExercises(book)
+    showExercises(book);
     const lines = book.chapters.flatMap((x) => x.lines),
       prefix = packKey(book.id),
       done = read(prefix + ".done", {}),
@@ -272,6 +280,7 @@ function shelf() {
   };
 }
 if (!active) shelf();
+else if (isLayoutBook(active)) showLayoutBook(active);
 else {
   get("reader").hidden = false;
   get("back").onclick = () => {

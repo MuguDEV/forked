@@ -195,6 +195,10 @@ function installBook(b) {
   if (!old) uniqueBook(b);
   else {
     ensure(
+      isLayoutBook(old) === isLayoutBook(b),
+      "This update changes the course format. Use a different book ID.",
+    );
+    ensure(
       b.revision > old.revision,
       "This course is already installed. Import a higher revision to update.",
     );
@@ -213,7 +217,9 @@ function installBook(b) {
       const raw = localStorage.getItem(prefix + "." + field);
       if (raw !== null) state[field] = JSON.parse(raw);
     }
-    const migrated = migrateProgress(old, b, state);
+    const migrated = isLayoutBook(b)
+      ? { state: {} }
+      : migrateProgress(old, b, state);
     if (
       !confirm(
         "Update " +

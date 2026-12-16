@@ -6,6 +6,7 @@ const root = path.resolve(__dirname, "..");
 const names = [
   "vendor/chess",
   "app/catalog",
+  "app/book-model",
   "app/packages",
   "app/positions",
   "app/daily",
@@ -38,6 +39,24 @@ if (require.main === module) {
       ? JSON.parse(read(course))
       : api.catalog[0],
   );
+  if (b.format === "forked-3") {
+    if (reference)
+      throw Error("The layout check expects references in the lesson package.");
+    console.log(
+      JSON.stringify(
+        {
+          book: b.title,
+          sections: b.sections.length,
+          lessons: b.sections.flatMap((s) => s.lessons).length,
+          positions: b.positions.length,
+          exercises: b.exercises.length,
+        },
+        null,
+        2,
+      ),
+    );
+    return;
+  }
   const src = reference
     ? api.markdownSource(read(reference))
     : course && course !== "--bundled"

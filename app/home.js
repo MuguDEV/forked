@@ -1,7 +1,7 @@
 // The overview and Library share the same course data and local reader state.
 function coverLabel(book) {
   return (
-    book.side.toUpperCase() +
+    (book.category || book.side).toUpperCase() +
     " / " +
     String(catalog.indexOf(book) + 1).padStart(2, "0")
   );
@@ -75,13 +75,16 @@ function setupHome(select, enter, current) {
     const list = get("bookList");
     list.replaceChildren();
     for (const b of catalog) {
+      const progress = isLayoutBook(b) ? layoutProgress(b) : null;
       const key = packKey(b.id),
-        total = b.chapters.reduce((n, c) => n + c.lines.length, 0);
-      const done = Object.keys(read(key + ".done", {})).length;
+        total =
+          progress?.total ?? b.chapters.reduce((n, c) => n + c.lines.length, 0);
+      const done =
+        progress?.count ?? Object.keys(read(key + ".done", {})).length;
       const status =
         done === total
           ? "Completed"
-          : done || read(key + ".last", null)
+          : done || progress?.last || read(key + ".last", null)
             ? "In progress"
             : "New";
       if (
@@ -99,7 +102,13 @@ function setupHome(select, enter, current) {
       cover.setAttribute("aria-label", "Open " + b.title);
       cover.onclick = () => select(b);
       const caption = document.createElement("p");
-      caption.textContent = status + " · " + done + " / " + total + " lines";
+      caption.textContent =
+        status +
+        " · " +
+        done +
+        " / " +
+        total +
+        (progress ? " lessons" : " lines");
       item.append(cover, caption);
       list.append(item);
     }

@@ -43,6 +43,7 @@ function checkMoves(line, context) {
   });
 }
 function validate(book) {
+  if (isLayoutBook(book)) return validateLayoutBook(book);
   if (book.format === "tempo-1") book.format = "forked-1";
   ensure(
     ["forked-1", "forked-2"].includes(book.format) &&

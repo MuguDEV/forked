@@ -1,0 +1,5 @@
+[{
+  "id":"underpromotion","type":"endgame","title":"Promote without stalemate","source":"Original Forked position",
+  "fen":"8/k1P5/2K5/8/8/8/8/8 w - - 0 1","prompt":"Promote to a winning piece and leave Black a legal move.",
+  "moves":["c8=R"],"hints":["Leave a6 available."],"explanation":"The rook leaves Ka6. White can then mate with king and rook."
+}]

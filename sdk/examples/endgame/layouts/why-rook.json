@@ -1,0 +1,9 @@
+{
+  "id":"why-rook",
+  "title":"Leave a square for the king",
+  "layout":"split",
+  "blocks":[
+    {"component":"chessboard","position":"promotion-square","moves":["c8=R","Ka6"]},
+    {"component":"text","heading":"Check for stalemate first","text":"A queen on c8 covers a6. With no check and nowhere to move, Black would draw by stalemate. Replay the rook promotion to see where the king can go.","role":"original","source":"Forked demonstration"}
+  ]
+}

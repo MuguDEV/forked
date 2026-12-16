@@ -1,0 +1,178 @@
+// Shared contract for imported books, the compiler and the browser.
+const isLayoutBook = (book) => book?.format === "forked-3";
+const layoutTypes = Object.freeze({
+  text: ["component", "heading", "text", "source", "role"],
+  chessboard: ["component", "position", "moves"],
+  quiz: ["component", "question", "choices", "answer", "feedback"],
+  exercise: ["component", "exercise", "label"],
+});
+
+function bookFields(value, fields, context) {
+  ensure(
+    value && typeof value === "object" && !Array.isArray(value),
+    context + " must be an object.",
+  );
+  for (const key of Object.keys(value))
+    ensure(
+      fields.includes(key),
+      context + " has an unsupported field “" + key + "”.",
+    );
+}
+function bookId(value) {
+  ensure(
+    typeof value === "string" && /^[a-z0-9][a-z0-9-]{0,63}$/.test(value),
+    "Use a lowercase ID with letters, digits and hyphens.",
+  );
+}
+function bookList(value, min, max, context) {
+  ensure(
+    Array.isArray(value) && value.length >= min && value.length <= max,
+    context + " needs " + min + "–" + max + " entries.",
+  );
+}
+function validateLayoutBook(book) {
+  bookFields(
+    book,
+    [
+      "format",
+      "id",
+      "title",
+      "author",
+      "category",
+      "revision",
+      "introduction",
+      "cover",
+      "positions",
+      "sections",
+      "exercises",
+      "chapters",
+      "games",
+    ],
+    "Book",
+  );
+  bookId(book.id);
+  for (const field of ["title", "author", "introduction"]) prose(book[field]);
+  ensure(
+    [
+      "opening",
+      "strategy",
+      "endgame",
+      "tactics",
+      "games",
+      "calculation",
+      "fundamentals",
+      "mixed",
+    ].includes(book.category),
+    "Unknown book category.",
+  );
+  bookFields(book.cover, ["tone"], "Cover");
+  book.chapters ??= [];
+  book.games ??= [];
+  book.exercises ??= [];
+  ensure(
+    Array.isArray(book.chapters) &&
+      !book.chapters.length &&
+      Array.isArray(book.games) &&
+      !book.games.length,
+    "Use sections for lessons and chessboard blocks for game replay.",
+  );
+  indexBook(book);
+  bookList(book.positions, 0, 2000, "Positions");
+  const positions = new Map();
+  for (const position of book.positions) {
+    bookFields(position, ["id", "fen"], "Position");
+    bookId(position.id);
+    ensure(!positions.has(position.id), "Duplicate position ID.");
+    const board = new Chess(prose(position.fen));
+    position.fen = board.fen();
+    positions.set(position.id, position.fen);
+  }
+  const ids = new Set();
+  const register = (item) => {
+    bookId(item.id);
+    ensure(
+      !ids.has(item.id),
+      "Duplicate section or lesson ID “" + item.id + "”.",
+    );
+    ids.add(item.id);
+    prose(item.title);
+  };
+  bookList(book.sections, 1, 80, "Sections");
+  for (const section of book.sections) {
+    bookFields(section, ["id", "title", "lessons"], "Section");
+    register(section);
+    bookList(section.lessons, 1, 200, "Lessons");
+    for (const lesson of section.lessons) {
+      bookFields(lesson, ["id", "title", "layout", "blocks"], "Lesson");
+      register(lesson);
+      ensure(
+        ["stack", "split"].includes(lesson.layout),
+        "Unknown lesson layout.",
+      );
+      bookList(lesson.blocks, 1, 24, "Lesson blocks");
+      for (const block of lesson.blocks) {
+        const type = block?.component;
+        ensure(
+          Object.hasOwn(layoutTypes, type),
+          "Unsupported component “" + String(type) + "”.",
+        );
+        bookFields(block, layoutTypes[type], "Component " + type);
+        if (type === "text") {
+          prose(block.text);
+          if (block.heading !== undefined) prose(block.heading);
+          if (block.source !== undefined) prose(block.source);
+          if (block.role !== undefined)
+            ensure(
+              [
+                "author-recommendation",
+                "game-move",
+                "ai-explanation",
+                "engine-analysis",
+                "original",
+              ].includes(block.role),
+              "Unknown attribution role.",
+            );
+        }
+        if (type === "chessboard") {
+          ensure(
+            positions.has(block.position),
+            "Board refers to an unknown position.",
+          );
+          bookList(block.moves, 0, 400, "Board moves");
+          const board = new Chess(positions.get(block.position));
+          for (const san of block.moves)
+            board.move(prose(san), { strict: true });
+        }
+        if (type === "quiz") {
+          prose(block.question);
+          bookList(block.choices, 2, 6, "Quiz choices");
+          block.choices.forEach(prose);
+          ensure(
+            Number.isInteger(block.answer) &&
+              block.answer >= 0 &&
+              block.answer < block.choices.length,
+            "Invalid quiz answer.",
+          );
+          prose(block.feedback);
+        }
+        if (type === "exercise") {
+          ensure(
+            book.exercises.some((e) => e.id === block.exercise),
+            "Unknown exercise ID.",
+          );
+          prose(block.label);
+        }
+      }
+    }
+  }
+  return book;
+}
+function layoutProgress(book) {
+  const state = read("forked.layout." + book.id, { done: [] });
+  const lessons = book.sections.flatMap((s) => s.lessons);
+  return {
+    ...state,
+    total: lessons.length,
+    count: lessons.filter((l) => state.done.includes(l.id)).length,
+  };
+}
