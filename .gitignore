@@ -1,0 +1,12 @@
+private/
+*.pdf
+*.epub
+*.env
+.env*
+*.zip
+*.bundle
+*.log
+node_modules/
+.venv/
+__pycache__/
+.DS_Store

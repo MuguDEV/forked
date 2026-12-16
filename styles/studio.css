@@ -1,0 +1,255 @@
+.home {
+  background:
+    radial-gradient(ellipse at 25% 0, #1e2927, transparent 55%), #121618;
+}
+#shelf header {
+  height: 68px;
+  background: #171d1f;
+}
+#shelfTitle {
+  margin: 36px 0 27px;
+}
+#shelfTitle h1 {
+  margin: 8px 0;
+}
+#shelfTitle label,
+.wide .cap label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #99dcbc;
+}
+#shelfTitle small {
+  font-variant-numeric: tabular-nums;
+}
+#add {
+  color: #dfe7e4;
+  background: transparent;
+  border: 1px solid #3d4949;
+}
+#create,
+#publish {
+  padding: 12px 17px;
+  background: #94e3bd;
+  color: #152822;
+  font-weight: 650;
+}
+#add:hover,
+.checks:hover,
+.controls button:hover {
+  background: #384944;
+}
+#create:hover,
+#publish:hover {
+  background: #b2f0d3;
+}
+#search {
+  background: #1b2023;
+  border-color: #353f42;
+}
+#grid {
+  gap: 23px;
+}
+.jacket {
+  aspect-ratio: 1.24;
+  padding: 8%;
+  gap: 12px;
+}
+.jacket:after {
+  width: 62%;
+  bottom: -20%;
+  right: -1%;
+}
+.jacket:before {
+  width: 62%;
+  bottom: -36%;
+  right: -1%;
+}
+.jacket b {
+  font-size: clamp(28px, 3vw, 42px);
+  max-width: 86%;
+  -webkit-line-clamp: 2;
+}
+.jacket em {
+  max-width: 56%;
+}
+.info {
+  padding: 15px 20px 12px;
+}
+.info h2 {
+  margin: 5px 0 8px;
+}
+.info progress {
+  margin: 12px 0 16px;
+}
+.checks {
+  font-size: 12px;
+  color: #a9b8b6;
+  width: 100%;
+  margin-top: 6px;
+}
+#grid section {
+  border-color: #333c3c;
+  box-shadow: 0 12px 21px #0002;
+}
+footer {
+  border-top: 1px solid #32393b;
+  margin: 35px 0 0;
+  padding: 14px 0 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  color: #a5b0b0;
+}
+footer a,
+.wide a {
+  color: #aff0ce;
+  text-decoration: none;
+}
+footer a:hover,
+.wide a:hover {
+  text-decoration: underline;
+}
+.wide {
+  width: min(620px, 95vw);
+  max-height: 90dvh;
+  overflow: auto;
+  padding: 24px 28px;
+  scrollbar-width: thin;
+}
+.wide .cap,
+.wide h3 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.wide .cap button {
+  font-size: 17px;
+}
+.wide h2 {
+  margin: 6px 0 15px;
+  font-size: 24px;
+  overflow-wrap: anywhere;
+}
+.wide h3 {
+  padding: 0;
+  border: none;
+  margin: 22px 0 5px;
+}
+.wide p,
+.wide li {
+  font-size: 13px;
+  line-height: 1.65;
+  margin: 6px 0 14px;
+  overflow-wrap: anywhere;
+}
+.wide .row {
+  flex-wrap: wrap;
+}
+.wide .row label {
+  flex: 1;
+}
+.wide label {
+  color: #c4cfcb;
+  letter-spacing: 0;
+  font-size: 13px;
+  display: block;
+  min-width: 125px;
+}
+.wide input,
+.wide textarea,
+.wide select {
+  font:
+    14px Inter,
+    sans-serif;
+  display: block;
+  width: 100%;
+  background: #161a1d;
+  color: #eef3ef;
+  border: 1px solid #374043;
+  border-radius: 7px;
+  padding: 12px;
+  margin: 7px 0 14px;
+}
+.wide input[type="file"] {
+  padding: 20px 12px;
+  border: 1px dashed #648478;
+}
+.wide textarea {
+  min-height: 88px;
+  line-height: 1.55;
+  resize: vertical;
+}
+.wide details {
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+.controls button {
+  background: #30483e;
+  color: #acf0cf;
+  padding: 12px 14px;
+}
+#checkStatus,
+#buildStatus {
+  font-size: 13px;
+  color: #f3ce97;
+  margin: 18px 0;
+}
+.wide button:disabled {
+  opacity: 0.55;
+}
+@media (max-width: 950px) {
+  .jacket b {
+    font-size: 32px;
+  }
+}
+@media (max-width: 680px) {
+  footer {
+    flex-direction: column;
+    gap: 6px;
+  }
+  .home #add,
+  .home #create {
+    padding: 9px 8px;
+    font-size: 12px;
+  }
+  .home header .row {
+    gap: 4px;
+  }
+  #shelfTitle {
+    margin: 22px 0;
+  }
+  #shelfTitle h1 {
+    font-size: 26px;
+  }
+  #shelfTitle small {
+    font-size: 11px;
+  }
+  #search {
+    width: 38%;
+    padding: 10px;
+  }
+  #grid {
+    grid-template-columns: 1fr;
+  }
+  .wide {
+    padding: 16px;
+  }
+  .wide h3 {
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .jacket b {
+    font-size: clamp(27px, 8vw, 37px);
+  }
+  .jacket em {
+    max-width: 54%;
+  }
+}
+.jacket b {
+  text-wrap: balance;
+}
+.wide h3 small {
+  font-weight: 500;
+  color: #99dcbc;
+}

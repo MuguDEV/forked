@@ -1,0 +1,44 @@
+# Forked · Caruana’s Ruy Lopez
+
+Extract the full ZIP, keep the folders together and open index.html in a current desktop browser. No account or network connection is needed. If your browser limits file storage or scripts, serve the folder with a static web server. For example, from this folder run python3 -m http.server 3000 --bind 127.0.0.1 and open http://127.0.0.1:3000.
+
+## Study
+
+This edition ships with a single course adapted from Fabiano Caruana’s Ruy Lopez (New In Chess, 2021). Its 95 training lines follow the variation index. The notes are independent explanations. Master games includes one complete game and two excerpts. View checks opens the report, with 10 depth-12 engine swings flagged for study. Open the report before interpreting these flags as mistakes.
+
+Choose a chapter, resume study or start practice. Move pieces by clicking or dragging. Use the arrow keys to step through the moves, V for variations and the speed button to change the animation and autoplay pace. The interface respects reduced motion. Save a position and reopen it from Saved positions. Use the book icon again to remove it.
+
+Practice plays the opponent's replies. Review schedules practice, Journal records missed moves and hints, and Analyze compares a legal candidate with the selected line. Analysis uses Stockfish 17.1 Lite at depth 13.
+
+## Tools
+
+Tools contains course creation, imports, JSON export and downloadable PGN. Only your own explicit imports or creations add books. Each book requires its own title and ID. If you add books, switch between them in Tools. Study progress, personal courses, bookmarks and mistakes are kept locally by this browser. Exported JSON backs up the course only. Moving the folder or changing browsers can hide previous progress.
+
+Read AUTHORING.md for supported source formats and review limits. Source material and dependencies are credited in Sources & licenses. See LICENSES.txt for license terms.
+
+## Files
+
+- index.html and styles/ provide the book overview, reader and dialogs.
+- app/ separates course validation, navigation, board interaction, animation, sound, practice, lessons, games, tree, analysis, extraction, generation and verification. The classic scripts share a page scope to run from disk.
+- books/ contains the Ruy Lopez lessons, extracted index reference and cached engine scores. ruy-lopez-report.json contains the initial audit.
+- vendor/ and engine/ contain local dependencies. PDF.js and Stockfish are loaded on demand.
+
+## Contributor quick start
+
+[Open Forked](https://mugudev.github.io/forked/) · [Course creation](AUTHORING.md) · [Marker, AI and Stockfish workflow](docs/workflow.md)
+
+Node 20+ is sufficient for the test tools. No npm installation is required.
+
+```sh
+node --test tests/*.test.cjs
+node scripts/check.cjs
+node scripts/check.cjs course.json reference.md
+```
+
+The check command uses cached engine results, without running a new search. Exit 0 means no automated flags, 1 indicates invalid data or execution error, 2 indicates incomplete source coverage or source warnings, and 3 indicates pending engine work or review flags. The included repertoire currently returns 3 because ten evaluation swings are deliberately surfaced. Use View checks in the browser to run new analysis.
+
+The browser accepts forked-1 JSON and migrates legacy tempo-1 course files on import. It reads Marker-style Markdown locally. See the workflow for extraction limitations. Content is stored per browser origin, so local progress is not transferred automatically to Pages.
+
+## Hosting
+
+GitHub Pages serves the root of the Main branch. The .nojekyll file preserves the static assets. Keep secrets, PDFs and raw Markdown out of this public tree. The app loads PDF.js and Stockfish on demand. Source and dependency licenses are linked in the app and LICENSES.txt.

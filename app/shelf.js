@@ -1,0 +1,266 @@
+const uploads = read(libraryKey, []);
+catalog.push(...uploads);
+const active = catalog.find((b) => b.id === location.hash.slice(1));
+window.onhashchange = () => location.reload();
+function openBook(id) {
+  location.hash = id;
+}
+function downloadBook(b) {
+  let a = document.createElement("a");
+  a.download = b.id + ".json";
+  a.href = URL.createObjectURL(
+    new Blob([JSON.stringify(b, null, 2)], { type: "application/json" }),
+  );
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+const normalizeTitle = (t) =>
+  t
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[^\p{L}\p{N}]/gu, "");
+function uniqueBook(b) {
+  ensure(
+    !catalog.some(
+      (other) =>
+        other.id === b.id ||
+        normalizeTitle(other.title) === normalizeTitle(b.title),
+    ),
+    "This book already has a course. Open it from Tools instead.",
+  );
+}
+function shelf() {
+  document.body.className = "home";
+  get("shelf").hidden = false;
+  const grid = get("grid"),
+    menu = get("toolsMenu");
+  let book =
+      catalog.find((x) => x.id === read("forked.selected", "")) || catalog[0],
+    tab = "chapters";
+  function select(b) {
+    book = b;
+    try {
+      localStorage.setItem("forked.selected", JSON.stringify(b.id));
+    } catch {}
+    tab = "chapters";
+    get("search").value = "";
+    menu.close();
+    draw();
+  }
+  function enter(params = {}) {
+    try {
+      sessionStorage.setItem("forked.launch", JSON.stringify(params));
+    } catch {}
+    openBook(book.id);
+  }
+  function draw() {
+    const lines = book.chapters.flatMap((x) => x.lines),
+      prefix = packKey(book.id),
+      done = read(prefix + ".done", {}),
+      last = read(prefix + ".last", null);
+    const marks = read(prefix + ".marks", []);
+    get("switcher").replaceChildren();
+    if (catalog.length > 1)
+      for (let other of catalog) {
+        let b = document.createElement("button");
+        b.textContent = (book === other ? "✓ " : "") + other.title;
+        b.onclick = () => select(other);
+        get("switcher").append(b);
+      }
+    const jacket = document.querySelector(".jacket");
+    jacket.querySelector("span").textContent =
+      book.side.toUpperCase() + "  /  01";
+    jacket.querySelector("b").textContent = book.title;
+    jacket.querySelector("em").textContent = book.author;
+    get("titleHome").textContent = book.title;
+    get("authorHome").textContent = book.author;
+    get("kicker").textContent = book.side.toUpperCase() + " REPERTOIRE";
+    const count = (n, word) => n + " " + word + (n === 1 ? "" : "s");
+    get("numbers").textContent = [
+      count(book.chapters.length, "chapter"),
+      count(lines.length, "line"),
+      count(book.games?.length || 0, "game"),
+    ].join("   ·   ");
+    get("completion").max = lines.length;
+    get("completion").value = Object.keys(done).length;
+    get("countDone").textContent =
+      Object.keys(done).length + " / " + lines.length + " lines";
+    const primary = document.querySelector(".enter");
+    primary.textContent = (last ? "Continue study" : "Start studying") + "  →";
+    primary.onclick = jacket.onclick = () => enter();
+    get("drill").onclick = () => enter({ practice: true });
+    get("checks").onclick = () => showAudit(book);
+    get("export").onclick = () => downloadBook(book);
+    get("pgn").onclick = () => {
+      let games = book.chapters.flatMap((ch) =>
+        ch.lines.map((line, i) => {
+          let g = new Chess();
+          g.header(
+            "Event",
+            ch.name.replaceAll('"', "'") + " · Line " + (i + 1),
+            "Result",
+            "*",
+          );
+          line.moves.forEach((m, j) => {
+            g.move(m);
+            if (line.notes?.[j]) g.setComment(line.notes[j]);
+          });
+          return g.pgn();
+        }),
+      );
+      let a = document.createElement("a");
+      a.href = URL.createObjectURL(
+        new Blob([games.join("\n\n")], { type: "application/x-chess-pgn" }),
+      );
+      a.download = book.id + ".pgn";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    };
+    get("matches").hidden = !book.games?.length;
+    get("saved").textContent =
+      "Saved positions" + (marks.length ? " (" + marks.length + ")" : "");
+    for (let t of ["chapters", "matches", "saved"]) {
+      get(t).className = t === tab ? "current" : "";
+      get(t).onclick = () => {
+        tab = t;
+        get("search").value = "";
+        draw();
+      };
+    }
+    get("search").placeholder =
+      "Search " +
+      { chapters: "chapters", matches: "games", saved: "positions" }[tab];
+    grid.replaceChildren();
+    function preview(ch) {
+      const seq = ch.lines[0].moves;
+      let pivot = book.start;
+      while (
+        pivot < seq.length - 1 &&
+        book.chapters.some(
+          (x) =>
+            x !== ch &&
+            x.lines.some((y) =>
+              seq.slice(0, pivot + 1).every((m, j) => y.moves[j] === m),
+            ),
+        )
+      )
+        pivot++;
+      return seq
+        .slice(pivot, pivot + 5)
+        .map(
+          (m, j) =>
+            ((j + pivot) % 2
+              ? j
+                ? ""
+                : 1 + Math.floor(pivot / 2) + "…"
+              : 1 + (j + pivot) / 2 + ".") + m,
+        )
+        .join("  ");
+    }
+    let entries =
+      tab === "chapters"
+        ? book.chapters
+        : tab === "matches"
+          ? book.games
+          : marks;
+    entries.forEach((entry, i) => {
+      let ch = tab === "chapters" ? entry : book.chapters[entry.c],
+        title = entry.who || ch.name;
+      if (tab === "saved" && entry.game != null)
+        title = book.games[entry.game].who;
+      let text = entry.event || entry.label || preview(ch);
+      if (
+        !(title + " " + text)
+          .toLowerCase()
+          .includes(get("search").value.toLowerCase())
+      )
+        return;
+      let row = document.createElement("button");
+      row.className = "unit";
+      let tally = ch.lines.filter((_, j) => done[i + "-" + j]).length;
+      row.innerHTML =
+        "<span>" +
+        String(i + 1).padStart(2, "0") +
+        "</span><b>" +
+        esc(title) +
+        "</b><small>" +
+        esc(text) +
+        "</small><span>" +
+        (tab === "chapters"
+          ? (tally ? tally + " / " : "") + count(ch.lines.length, "line")
+          : "Open") +
+        "</span><span>›</span>";
+      row.onclick = () =>
+        enter(
+          tab === "chapters"
+            ? { c: i, l: 0, n: book.start }
+            : tab === "matches"
+              ? { game: i }
+              : entry,
+        );
+      grid.append(row);
+    });
+    if (!grid.childElementCount)
+      grid.textContent =
+        tab === "saved" && !marks.length
+          ? "Use Save on the study board to collect positions here."
+          : "No results. Try a different search.";
+  }
+  setupStudio(() => select(catalog.at(-1)));
+  draw();
+  get("search").oninput = draw;
+  get("toolmenu").onclick = () => menu.showModal();
+  get("about").onclick = () => get("credits").showModal();
+  get("add").onclick = () => {
+    menu.close();
+    get("importer").showModal();
+  };
+  get("create").onclick = () => {
+    menu.close();
+    get("studio").showModal();
+  };
+  get("upload").onchange = () => {
+    get("sidepick").hidden = !get("upload")
+      .files[0]?.name.toLowerCase()
+      .endsWith(".pgn");
+    get("error").textContent = "";
+  };
+  get("importForm").onsubmit = async (e) => {
+    e.preventDefault();
+    let f = get("upload").files[0];
+    try {
+      ensure(f && f.size < 3000000, "Choose a JSON or PGN file under 3 MB.");
+      let raw = await f.text(),
+        b = validate(
+          /\.pgn$/i.test(f.name)
+            ? draft(
+                pgnSource(raw, f.name.slice(0, -4), get("side").value),
+                f.name.slice(0, -4),
+                "PGN study",
+                get("side").value,
+              )
+            : JSON.parse(raw),
+        );
+      uniqueBook(b);
+      localStorage.setItem(libraryKey, JSON.stringify([...uploads, b]));
+      uploads.push(b);
+      catalog.push(b);
+      get("search").value = "";
+      select(b);
+      get("importer").close();
+      window.scrollTo(0, 0);
+    } catch (err) {
+      get("error").textContent = err.message;
+    }
+  };
+}
+if (!active) shelf();
+else {
+  get("reader").hidden = false;
+  get("back").onclick = () => {
+    location.hash = "";
+  };
+  document.title = active.title + " · Forked";
+  get("booktitle").textContent = active.title;
+  get("author").textContent = active.author + " · Play as " + active.side;
+}

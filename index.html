@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>Forked · Course overview</title>
+  <link rel="stylesheet" href="styles/reader.css" /><link
+    rel="stylesheet"
+    href="styles/library.css"
+  />
+  <link rel="stylesheet" href="styles/studio.css" />
+  <link rel="stylesheet" href="styles/edition.css" /><link
+    rel="icon"
+    href="assets/pieces/bN.svg"
+  />
+  <body>
+    <div id="shelf" hidden>
+      <header>
+        <strong
+          ><svg viewBox="0 0 32 32">
+            <path
+              d="M6 26h21v3H6zm2-3c0-6 8-6 8-13l-6 6-5-3L15 3l1-3 4 3q8 3 6 20z"
+              fill="currentColor"
+            />
+            <circle cx="15" cy="7" r="1.5" fill="#94e3bd" /></svg
+          >Forked</strong
+        >
+        <div class="row">
+          <button id="toolmenu">Tools <span>⌄</span></button>
+          <button id="about">Sources &amp; licenses</button>
+        </div>
+      </header>
+      <main>
+        <div class="feature">
+          <button class="jacket tone0" aria-label="Open book">
+            <span></span><b></b><em></em>
+          </button>
+          <div class="summary">
+            <label id="kicker"></label>
+            <h1 id="titleHome"></h1>
+            <p id="authorHome"></p>
+            <div class="row" id="numbers"></div>
+            <div class="row" id="stat">
+              <span>Practice progress</span><span id="countDone"></span>
+            </div>
+            <progress id="completion"></progress>
+            <div class="row heroActions">
+              <button class="enter"></button><button id="drill">Practice</button
+              ><button id="checks">View checks</button>
+            </div>
+          </div>
+        </div>
+        <div id="catalogBar">
+          <div class="row" id="tabs">
+            <button id="chapters">Chapters</button
+            ><button id="matches">Master games</button
+            ><button id="saved">Saved positions</button>
+          </div>
+          <input
+            type="search"
+            id="search"
+            placeholder="Search chapters"
+            aria-label="Search course"
+          />
+        </div>
+        <div id="grid"></div>
+        <footer>
+          <span>Forked · Personal chess study</span
+          ><a href="AUTHORING.md" target="_blank">Authoring guide →</a>
+        </footer>
+      </main>
+      <dialog class="wide" id="toolsMenu">
+        <div class="row cap">
+          <h2>Course tools</h2>
+          <button onclick="get('toolsMenu').close()">✕</button>
+        </div>
+        <div id="switcher"></div>
+        <button id="create">Create from Markdown, PDF or PGN</button
+        ><button id="add">Import a course</button
+        ><button id="export">Export course JSON</button
+        ><button id="pgn">Download repertoire PGN</button>
+        <p>
+          Courses and practice history stay in this browser. Keep a copy of each
+          course before moving the folder.
+        </p>
+      </dialog>
+      <dialog id="studio" class="wide">
+        <div class="row cap">
+          <label>COURSE STUDIO</label
+          ><button onclick="get('studio').close()">✕</button>
+        </div>
+        <h2>Create a course</h2>
+        <p>
+          Import Marker Markdown, a text PDF with an English variation index, complete
+          numbered lines or one PGN. Convert scans with OCR first. Check diagrams separately. Source files stay
+          on this device.
+        </p>
+        <form id="builder">
+          <input type="file" id="inputFile" accept=".md,.markdown,.pdf,.txt,.pgn" />
+          <details>
+            <summary>Or paste numbered lines</summary>
+            <p>
+              Leave the file field empty. Begin each line with move 1. Use # for
+              chapter headings.
+            </p>
+            <textarea
+              id="pasted"
+              placeholder="# Open games&#10;1.e4 e5 2.Nf3 Nc6 3.Bc4"
+            ></textarea>
+          </details>
+          <label
+            >Title<input id="courseTitle" required placeholder="Course title"
+          /></label>
+          <div class="row">
+            <label
+              >Source or author<input
+                id="byline"
+                placeholder="Personal study" /></label
+            ><label
+              >Practice side<select id="practiceSide">
+                <option value="white">White</option>
+                <option value="black">Black</option>
+              </select></label
+            >
+          </div>
+          <button class="cta" id="build">Extract &amp; generate</button>
+        </form>
+        <p id="buildStatus" role="status"></p>
+        <div id="preview" hidden>
+          <div id="skipped"></div>
+          <label>Review a line<select id="pickLine"></select></label>
+          <p id="rawRow"></p>
+          <label>Chapter plan<textarea id="editPlan"></textarea></label
+          ><label>Move<select id="pickPly"></select></label
+          ><label>Move note<textarea id="editNote"></textarea></label>
+          <p>
+            Draft notes describe board facts. Check the author’s intent and add
+            strategic context before sharing.
+          </p>
+          <div class="row controls">
+            <button id="auditDraft">View checks</button
+            ><button id="exportDraft">Save JSON</button
+            ><button id="publish">Open course</button>
+          </div>
+        </div>
+      </dialog>
+      <dialog class="wide" id="audit"></dialog>
+      <dialog class="wide" id="credits">
+        <div class="row cap">
+          <label>ABOUT FORKED</label
+          ><button onclick="get('credits').close()">✕</button>
+        </div>
+        <h2>Sources &amp; licenses</h2>
+        <h3>Course material</h3>
+        <p>
+          The Ruy Lopez repertoire follows the variation index in
+          <i>Caruana’s Ruy Lopez</i>, Fabiano Caruana, New In Chess, 2021. The
+          book remains the publisher’s and author’s copyrighted work. The
+          explanations are independent teaching notes.
+        </p>
+        <h3>Software &amp; artwork</h3>
+        <p>
+          Chess.js · BSD-2-Clause<br />Lucide · ISC and MIT<br />Inter · SIL
+          Open Font License 1.1<br />Mozilla PDF.js 4.10.38 · Apache 2.0<br /><a
+            href="https://github.com/nmrugg/stockfish.js/tree/602fd7e1a571a2be71f242942db90483731f2a1f"
+            >Stockfish.js 17.1 Lite source</a
+          >
+          · GPLv3<br /><a
+            href="https://github.com/lichess-org/lila/tree/master/public/piece/cburnett"
+            >Chess pieces by Cburnett</a
+          >
+          ·
+          <a href="https://creativecommons.org/licenses/by-sa/3.0/"
+            >CC BY-SA 3.0</a
+          >. Cover silhouettes are recolored adaptations under the same license.
+        </p>
+        <a href="LICENSES.txt" target="_blank">Full license texts →</a>
+        <h3>Local storage</h3>
+        <p>
+          Imports, extracted line references and progress are stored in this
+          browser. Export courses before moving the folder. Only share material
+          you have permission to distribute.
+        </p>
+      </dialog>
+      <dialog id="importer">
+        <form id="importForm">
+          <div class="row">
+            <h2>Import a book</h2>
+            <button type="button" onclick="this.closest('dialog').close()">
+              ✕
+            </button>
+          </div>
+          <p>
+            Choose a Forked JSON course or a PGN with one or more main lines.
+            Books and progress stay in this browser. Keep a copy of your file.
+          </p>
+          <input required type="file" id="upload" accept=".json,.pgn" />
+          <div id="sidepick" hidden>
+            <p>Practice side</p>
+            <select id="side">
+              <option value="white">White</option>
+              <option value="black">Black</option>
+            </select>
+          </div>
+          <p>
+            <a href="AUTHORING.md" download>Authoring guide</a>
+          </p>
+          <p id="error" role="alert"></p>
+          <button class="cta">Open course</button>
+        </form>
+      </dialog>
+    </div>
+    <div id="reader" hidden>
+      <header>
+        <button id="back" title="Course overview">‹ Overview</button>
+        <nav id="nav"></nav>
+        <button id="sound"></button><button id="help" title="Help"></button>
+      </header>
+      <main>
+        <div class="row" id="intro">
+          <div>
+            <h1 id="booktitle"></h1>
+            <small id="author"></small>
+          </div>
+          <div id="progress"></div>
+          <button id="mark" title="Save this position">Save</button
+          ><button id="speed" title="Movement speed">1×</button
+          ><button id="open" style="display: none" title="Chapters"></button>
+        </div>
+        <div id="layout">
+          <dialog id="drawer">
+            <aside>
+              <h3 class="row" id="chap"></h3>
+              <div id="list"></div>
+            </aside>
+          </dialog>
+          <section>
+            <div id="board"></div>
+            <div class="bar" id="bar"></div>
+            <div id="forks"></div>
+          </section>
+          <article>
+            <div id="head"></div>
+            <div id="moves"></div>
+            <div id="note" aria-live="polite"></div>
+          </article>
+        </div>
+      </main>
+      <dialog>
+        <h2>Using Forked</h2>
+        <p>
+          Click a move or use ← and → to step through a line. Click two squares
+          or drag a piece to play the next move. In Study, use the branch icons
+          or play a listed alternative on the board to change lines. Press V to
+          browse replies. Lesson explains the position. Practice asks you to
+          play the side selected for this book. Each finished practice line
+          counts once on this device.
+        </p>
+        <p>
+          Save bookmarks the current position. The speed button cycles through
+          1×, 1.5×, 2× and 0.75×. Use Overview to return to the book. Use Review
+          to revisit scheduled lines. The journal saves practice mistakes
+          locally.
+        </p>
+        <small
+          >Pieces by Cburnett · CC BY-SA 3.0<br />Chess.js · Inter ·
+          Lucide</small
+        >
+        <form method="dialog"><button class="cta">Got it</button></form>
+      </dialog>
+      <dialog id="chooser"></dialog>
+      <dialog id="panel"></dialog>
+    </div>
+    <script src="vendor/chess.js"></script>
+    <script src="vendor/icons.js"></script>
+    <script src="app/catalog.js"></script>
+    <script src="books/ruy-lopez.js"></script>
+
+    <script src="books/reference.js"></script>
+    <script src="books/results.js"></script>
+    <script src="app/extract.js"></script>
+    <script src="app/markdown.js"></script>
+    <script src="app/generate.js"></script>
+    <script src="app/audit.js"></script>
+    <script src="app/studio.js"></script>
+    <script src="app/shelf.js"></script>
+    <script src="app/bootstrap.js"></script>
+  </body>
+</html>
