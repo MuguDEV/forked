@@ -99,6 +99,8 @@ function setupLayoutStudio(select) {
       status(error.message);
     }
   };
+  get("layoutDraftEdit").onclick = () =>
+    showBookEditor(draft.book, current.id, draft.reference);
   get("layoutDraftVerify").onclick = () =>
     showLayoutVerification(draft.book, draft.reference, (id) => {
       lessonPicker.value = id;

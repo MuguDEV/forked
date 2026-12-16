@@ -38,6 +38,8 @@ Select a move to advance or expand its sources to open the original lesson. Choo
 
 ## Tools
 
+Open book editor lets you assemble and revise layout books visually. See the [editor guide](sdk/docs/BOOK_EDITOR.md).
+
 Build a book from Markdown generates a layout-book draft from Marker Markdown, numbered moves and explicit FENs. Preview the boards, add a reviewed AI teaching note and export a .forked archive. See the [generation guide](sdk/docs/AI_GENERATION_GUIDE.md).
 
 Tools contains course creation, imports, JSON export and downloadable PGN. Only your own explicit imports or creations add books. Each book requires its own title and ID. Use Library to switch books or search by author, title, playing side and progress. Study progress, personal courses, bookmarks and mistakes are kept locally by this browser. Exported JSON backs up the course only. Moving the folder or changing browsers can hide previous progress.

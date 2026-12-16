@@ -210,6 +210,7 @@
           <button onclick="get('toolsMenu').close()">✕</button>
         </div>
         <div id="switcher"></div>
+        <button id="openBookEditor">Open book editor</button>
         <button id="createLayout">Build a book from Markdown</button>
         <button id="create">Create from Markdown, PDF or PGN</button
         ><button id="add">Import a course</button
@@ -317,6 +318,7 @@
             </div>
           </div>
           <div class="row controls">
+            <button id="layoutDraftEdit">Edit visually</button>
             <button id="layoutDraftVerify">Verify book</button>
             <button id="layoutDraftExport">Export draft .forked</button>
             <button id="layoutDraftInstall">Open draft locally</button>
@@ -460,6 +462,11 @@
       </dialog>
     </div>
     <dialog
+      id="bookEditor"
+      class="wide"
+      aria-labelledby="bookEditorTitle"
+    ></dialog>
+    <dialog
       id="layoutVerification"
       class="wide"
       aria-labelledby="layoutVerificationTitle"
@@ -554,6 +561,8 @@
     <script src="app/layout-studio.js"></script>
     <script src="app/layout-verify.js"></script>
     <script src="app/layout-verify-view.js"></script>
+    <script src="app/book-editor-fields.js"></script>
+    <script src="app/book-editor.js"></script>
     <script src="app/shelf.js"></script>
     <script src="app/bootstrap.js"></script>
   </body>

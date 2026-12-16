@@ -98,6 +98,7 @@ function showLayoutBook(book, linkedId) {
   const back = bookElement("a", "‹ Library", header);
   back.href = "#/library";
   bookElement("strong", book.title, header);
+  bookButton("Edit book", header, () => showBookEditor(book, current.id));
   bookButton("Verify", header, () =>
     showLayoutVerification(book, null, (id) => {
       location.hash = "#/" + book.id + "/" + id;

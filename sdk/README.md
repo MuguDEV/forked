@@ -9,3 +9,5 @@ Start with the [package specification](docs/PACKAGE_SPEC.md) and [example endgam
 - [Verification rules](docs/VERIFICATION_RULES.md)
 - [Design system](docs/DESIGN_SYSTEM.md)
 - [Migration guide](docs/MIGRATION_GUIDE.md)
+
+- [Visual book editor](docs/BOOK_EDITOR.md)

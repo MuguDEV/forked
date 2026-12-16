@@ -247,6 +247,10 @@ function shelf() {
   }
   setupStudio(() => select(catalog.at(-1)));
   setupLayoutStudio(select);
+  get("openBookEditor").onclick = () => {
+    menu.close();
+    showBookEditor();
+  };
   draw();
   setupHome(select, enter, book);
   get("search").oninput = draw;

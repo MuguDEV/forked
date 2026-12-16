@@ -345,3 +345,108 @@
 :root[data-theme="dark"] #layoutVerification :is(p, li, label, small) {
   color: var(--ink);
 }
+#bookEditor {
+  width: min(1120px, 96vw);
+  max-width: 96vw;
+}
+#bookEditor .cap h2 {
+  margin: 0;
+}
+.book-editor-toolbar {
+  flex-wrap: wrap;
+  margin: 8px 0 14px;
+}
+#bookEditor button:not(.cta) {
+  border: 1px solid var(--border);
+}
+#bookEditor button[aria-pressed="true"] {
+  color: var(--pine);
+  background: var(--mist);
+}
+#bookEditor button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.book-editor-outline,
+.book-editor-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+}
+.book-editor-columns {
+  grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+  align-items: start;
+}
+.book-editor-panel {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  min-width: 0;
+}
+#bookEditor .book-editor-panel h3 {
+  padding: 0;
+  border: 0;
+}
+.book-editor-preview {
+  margin: 10px auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.book-editor-preview h4 {
+  font-size: 20px;
+  margin: 12px 0;
+}
+.book-editor-preview.preview-narrow {
+  max-width: 360px;
+}
+.book-editor-preview.preview-narrow .book-blocks {
+  grid-template-columns: minmax(0, 1fr);
+}
+.book-editor-form {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0;
+}
+.book-editor-form label,
+.book-editor-outline label {
+  min-width: 0;
+}
+.book-editor-form button {
+  justify-self: start;
+}
+[data-theme="dark"] #bookEditor {
+  background: #202c28;
+  color: var(--ink);
+}
+[data-theme="dark"] #bookEditor :is(p, label) {
+  color: var(--ink);
+}
+[data-theme="dark"] #bookEditor :is(input, textarea, select) {
+  background: var(--paper);
+  color: var(--ink);
+}
+@media (max-width: 760px) {
+  .book-editor-columns,
+  .book-editor-outline {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .book-reader-header {
+    gap: 4px;
+    padding-inline: 10px;
+  }
+  .book-reader-header button {
+    font-size: 12px;
+    padding-inline: 5px;
+  }
+}
+#bookEditor .book-editor-files {
+  padding: 10px 12px;
+}
+#bookEditor .book-editor-files summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+#bookEditor [role="status"] {
+  min-height: 1.4em;
+  margin: 10px 0;
+}
