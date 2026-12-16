@@ -814,3 +814,17 @@ dialog h2 {
     display: none;
   }
 }
+
+/* Hint dots must not take space from neighboring ranks. */
+#board {
+  grid-template-rows:repeat(8,minmax(0,1fr));
+  grid-template-columns:repeat(8,minmax(0,1fr));
+}
+#board button{min-height:0;min-width:0}
+#board .dot::after{position:absolute;inset:36%;width:auto}
+#board > svg{inset:0}
+#moves{position:relative;overflow-anchor:none;scrollbar-gutter:stable;scroll-behavior:auto}
+#moves button:disabled{cursor:default}
+#note .cta:disabled{cursor:wait;opacity:.6}
+#reader #note>p{height:7.75em;overflow-y:auto;scrollbar-width:thin}
+@media(max-width:825px){#reader #note>p{height:6.2em}}

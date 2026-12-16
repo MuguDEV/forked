@@ -79,11 +79,18 @@ function choose(k) {
     d.querySelector(".chosen")?.scrollIntoView({ block: "center" });
 }
 function arrow() {
-  let old = $("board").querySelector("svg");
-  if (old) {
-    old.remove();
-    return;
+  if (timer) {
+    stop();
+    render();
   }
+  finishMotion();
+  hintVisible = !hintVisible;
+  drawHint();
+}
+function drawHint() {
+  $("board").querySelector("svg")?.remove();
+  $("hint")?.setAttribute("aria-pressed", String(hintVisible));
+  if (!hintVisible) return;
   let m = game.moves({ verbose: true }).find((x) => x.san === moves[n]);
   if (!m) return;
   let xy = (s) =>

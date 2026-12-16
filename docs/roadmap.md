@@ -1,0 +1,53 @@
+# Forked development plan
+
+Keep Caruana’s Ruy Lopez as the only public course throughout these phases. Preserve its cover, saved progress, direct links and offline study. Each phase should ship and pass its checks before the next begins.
+
+## 1. Stabilize the reader
+
+Keep the board and notation in place as the position changes. Animate a single move, finish interrupted transitions immediately and skip animation during keyboard repeats and long jumps. Keep hints aligned after a board flip. Count a hint once per turn.
+
+Run the following from the repository root with the site served on port 3000. Playwright is a development dependency only.
+
+```sh
+npm install --no-save --package-lock=false playwright
+npx playwright install chromium
+node --test tests/*.test.cjs
+node tests/reader.browser.cjs
+node scripts/check.cjs
+```
+
+Set FORKED_URL to test a deployment and CHROMIUM to use an installed browser. The course checker reports editorial review separately from browser failures. Investigate every flagged position before claiming engine approval.
+
+## 2. Build Home and Library
+
+Start Home with the real cover, a resume button showing the saved chapter and line, and reviews due today. Show Start studying on a fresh device. Add Home, Library, Train, My Repertoire and Tools as their pages become usable. Read library entries from course metadata. Add title and author search, then filters for side, topic, difficulty, ECO and progress as the collection grows.
+
+Check fresh, returning and completed states on mobile and desktop. Resume must restore the exact position. Hide empty sections and keep unavailable titles out of the collection.
+
+## 3. Make each book independent
+
+Version the course format. Give books, chapters and lines stable IDs. Package the cover, introduction, lesson data, source references and verification report together. Migrate index-based progress with a backup and explicit mapping.
+
+Test with a temporary local fixture. Reordering lines must preserve bookmarks and reviews. Reject duplicate IDs and incompatible versions before changing saved data.
+
+## 4. Connect daily practice
+
+Combine due positions, mistakes and bookmarked lines in Train. Explain why each position is due. Offer a short session with a summary and links back to the lesson.
+
+Test hints, retries, skipped positions, date changes and reloads. One attempt must produce one review result.
+
+## 5. Build a private authoring workspace
+
+Follow the [course workflow](workflow.md). Import Marker Markdown with page boundaries and diagram references. Display source, generated explanation and board together. Separate author recommendations, AI teaching notes and Stockfish alternatives. Record engine settings and review decisions.
+
+Block publication on illegal lines, unresolved source mismatches, missing rights or unreviewed claims. Keep source documents private. Test OCR errors, nested variations and ambiguous diagrams.
+
+## 6. Expand lesson types
+
+Add annotated games, tactics, endgames and strategy through distinct lesson templates. Reuse the board and progress system. Check that each template supports a meaningful exercise and feedback without requiring an opening line.
+
+## 7. Connect positions across books
+
+Build My Repertoire from saved positions. Compare transpositions by piece placement, side to move, castling and legal en passant rights. Keep conflicting recommendations visible with their sources. Add position search, learning paths and light and dark themes.
+
+Verify that equivalent positions link correctly, different castling rights stay separate and every result opens the original lesson.

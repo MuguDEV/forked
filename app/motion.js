@@ -29,7 +29,15 @@ function identities(history) {
   }
   return map;
 }
+function finishMotion() {
+  const board = $("board");
+  const running = board.getAnimations({ subtree: true });
+  for (const effect of running) effect.cancel();
+  board.querySelectorAll(".leaving").forEach((node) => node.remove());
+  return running.length > 0;
+}
 function captureFrame() {
+  const interrupted = finishMotion();
   if (!game) return null;
   const history = played.slice(),
     ids = identities(history),
@@ -38,14 +46,26 @@ function captureFrame() {
     const sq = node.parentNode.dataset.s;
     pieces.set(ids.get(sq), { sq, node, rect: node.getBoundingClientRect() });
   }
-  return { history, pieces };
+  return { history, pieces, interrupted };
 }
-function animate(prev, rotating = false) {
+function animate(prev, rotating = false, instant = false) {
   if (!prev) return;
   const history = played.slice(),
     back = prev.history.length > history.length;
   const last = (back ? prev.history : history).at(-1);
   if (!rotating && last && prev.history.length !== history.length) tick(last);
+  // Scrubbing shouldn't replay several turns at once or restart an unfinished slide.
+  if (!rotating) {
+    const shorter = back ? history : prev.history,
+      longer = back ? prev.history : history;
+    if (
+      instant ||
+      prev.interrupted ||
+      longer.length - shorter.length !== 1 ||
+      !shorter.every((m, i) => m.san === longer[i].san)
+    )
+      return;
+  }
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const ids = identities(history),
     target = $("board").getBoundingClientRect();

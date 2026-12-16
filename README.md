@@ -1,5 +1,7 @@
 # Forked · Caruana’s Ruy Lopez
 
+[Phased development plan and browser tests](docs/roadmap.md)
+
 Extract the full ZIP, keep the folders together and open index.html in a current desktop browser. No account or network connection is needed. If your browser limits file storage or scripts, serve the folder with a static web server. For example, from this folder run python3 -m http.server 3000 --bind 127.0.0.1 and open http://127.0.0.1:3000.
 
 ## Study

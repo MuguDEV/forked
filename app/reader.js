@@ -54,7 +54,8 @@ const key = () => c + "-" + l,
     clearTimeout(timer);
     timer = null;
   };
-function go(i, auto = false) {
+function go(i, auto = false, instant = false) {
+  hintUsed = hintVisible = false;
   let prev = captureFrame();
   stop();
   sel = msg = attempt = "";
@@ -73,7 +74,7 @@ function go(i, auto = false) {
       practice ? Math.max(440, 580 / speed) : 1350 / speed,
     );
   render();
-  animate(prev);
+  animate(prev, false, instant);
   if (!practice && !master)
     try {
       localStorage.setItem(prefix + ".last", JSON.stringify({ c, l, n }));
@@ -236,45 +237,6 @@ function render() {
   for (let i = shared; i < n; i++) played.push(game.move(moves[i]));
 
   board();
-  let visible = practice ? moves.slice(0, n) : moves;
-  $("moves").innerHTML = visible
-    .map(
-      (m, i) =>
-        (i % 2 ? "" : "<div><span>" + (1 + i / 2) + ".</span>") +
-        '<button class="' +
-        (i + 1 === n ? "chosen" : "") +
-        '">' +
-        m +
-        "</button>" +
-        (i % 2 ? "</div>" : ""),
-    )
-    .join("");
-  [...$("moves").querySelectorAll("button")].forEach(
-    (b, i) =>
-      (b.onclick = () => {
-        if (!practice) go(i + 1);
-      }),
-  );
-  if (!practice && !master)
-    [...$("moves").querySelectorAll("button")].forEach((b, i) => {
-      if (options(i).size > 1) {
-        let f = document.createElement("span");
-        f.innerHTML = icon(GitFork);
-        f.title = "Switch variation";
-        f.onclick = (e) => {
-          e.stopPropagation();
-          choose(i);
-        };
-        b.append(f);
-      }
-    });
-  let active = $("moves").querySelector(".chosen");
-  if (active)
-    $("moves").scrollTop =
-      active.parentElement.getBoundingClientRect().top -
-      $("moves").getBoundingClientRect().top -
-      $("moves").clientHeight / 2 +
-      20;
   controls(
     "bar",
     practice
@@ -303,6 +265,7 @@ function render() {
   );
   note();
   syncBookmark();
+  updateNotation();
 }
 function invert() {
   let previous = captureFrame();
@@ -351,6 +314,7 @@ function note() {
         : "Next move") +
     icon(practice && !end ? Lightbulb : ArrowRight) +
     "</button>";
+  if (practice && !end) $("note").lastChild.disabled = opponent();
   if ($("topic")) $("topic").onclick = deep;
   if (!practice || msg || end) {
     let b = document.createElement("button");
@@ -378,13 +342,86 @@ function note() {
       $("list").scrollTop = c * 45;
     } else if (practice) {
       if (opponent()) return;
-      record("Hint");
+      finishMotion();
+      if (!hintUsed) record("Hint");
+      hintUsed = hintVisible = true;
       let x = game.moves({ verbose: true }).find((x) => x.san === moves[n]);
       sel = x.from;
       msg = "Play " + x.san + " from " + x.from + " to " + x.to + ".";
       board();
-      arrow();
       note();
     } else go(n + 1);
   };
 }
+
+// Scroll only this pane, after the note and toolbar have their final size.
+let notationLine,
+  notationPractice,
+  notationGame,
+  buttons = [];
+function updateNotation() {
+  const pane = $("moves");
+  if (
+    notationLine !== moves ||
+    notationPractice !== practice ||
+    notationGame !== master
+  ) {
+    pane.replaceChildren();
+    buttons = [];
+    notationLine = moves;
+    notationPractice = practice;
+    notationGame = master;
+  }
+  const limit = practice ? n : moves.length;
+  while (buttons.length > limit) {
+    let button = buttons.pop(),
+      row = button.parentElement;
+    button.remove();
+    if (row.childElementCount === 1) row.remove();
+  }
+  for (let i = buttons.length; i < limit; i++) {
+    if (i % 2 === 0) {
+      const row = document.createElement("div"),
+        num = document.createElement("span");
+      num.textContent = 1 + i / 2 + ".";
+      row.append(num);
+      pane.append(row);
+    }
+    const button = document.createElement("button");
+    button.textContent = moves[i];
+    button.disabled = practice;
+    button.onclick = () => go(i + 1);
+    if (!practice && !master && options(i).size > 1) {
+      const fork = document.createElement("span");
+      fork.innerHTML = icon(GitFork);
+      fork.title = "Switch variation";
+      fork.onclick = (e) => {
+        e.stopPropagation();
+        choose(i);
+      };
+      button.append(fork);
+    }
+    pane.lastChild.append(button);
+    buttons.push(button);
+  }
+  const old = pane.querySelector(".chosen"),
+    current = buttons[n - 1];
+  if (old !== current) {
+    old?.classList.remove("chosen");
+    old?.removeAttribute("aria-current");
+    current?.classList.add("chosen");
+    current?.setAttribute("aria-current", "step");
+  }
+  if (!current) {
+    pane.scrollTop = 0;
+    return;
+  }
+  const top = current.parentElement.offsetTop,
+    bottom = top + current.parentElement.offsetHeight;
+  if (top < pane.scrollTop) pane.scrollTop = top;
+  else if (bottom > pane.scrollTop + pane.clientHeight)
+    pane.scrollTop = bottom - pane.clientHeight;
+}
+new ResizeObserver(() => {
+  if (notationLine) updateNotation();
+}).observe($("moves"));
