@@ -15,6 +15,7 @@ node --test tests/*.test.cjs
 node tests/reader.browser.cjs
 node tests/home.browser.cjs
 node tests/packages.browser.cjs
+node tests/exercises.browser.cjs
 node scripts/check.cjs
 ```
 
@@ -50,7 +51,7 @@ Block publication on illegal lines, unresolved source mismatches, missing rights
 
 ## 6. Expand lesson types
 
-Add annotated games, tactics, endgames and strategy through distinct lesson templates. Reuse the board and progress system. Check that each template supports a meaningful exercise and feedback without requiring an opening line.
+Home and Train offer six exercises across strategy, endgames and tactics. Each starts from a diagram with feedback, hints, replay and local completion tracking. Master games remain available on Home.
 
 ## 7. Connect positions across books
 

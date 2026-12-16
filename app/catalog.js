@@ -113,7 +113,11 @@ function validate(book) {
       prose(t);
     }
   }
-  return upgradeBook(book);
+  if (book.format !== "forked-2") {
+    upgradeBook(book);
+    indexBook(book);
+  }
+  return book;
 }
 function fromPGN(raw, title, side) {
   ensure(

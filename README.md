@@ -6,6 +6,8 @@ Extract the full ZIP, keep the folders together and open index.html in a current
 
 ## Study
 
+Choose Strategy, Endgame or Tactics on Home or Train to work through six interactive exercises. Choose a plan or play directly on the board. After solving, use the arrows to replay the line. Solved exercises are tracked separately from opening practice. See [exercise authoring](docs/packages.md#strategy-endgame-and-tactics-exercises).
+
 Home previews the first position or your last study move. Select the board to resume. Open [Library](https://mugudev.github.io/forked/#/library) to browse your courses or [Train](https://mugudev.github.io/forked/#/train) to practice a new line or retry a scheduled position. Review times use the device clock.
 
 This edition ships with a single course adapted from Fabiano Caruana’s Ruy Lopez (New In Chess, 2021). Its 95 training lines follow the variation index. The notes are independent explanations. Master games includes one complete game and two excerpts. Open View checks → Reviewed moves for all ten depth-12 findings. Each includes a source page, a teaching note and a depth-19 comparison. Four swings remained at least 0.80 pawns, two opening traps and two moves played by Giri. All original moves are preserved.

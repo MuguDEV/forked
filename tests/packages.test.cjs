@@ -51,3 +51,21 @@ test("package includes a replayable index and refreshed evidence without raw sou
   assert(!JSON.stringify(pack).includes("private test text"));
   assert.equal(api.validate(pack).format, "forked-2");
 });
+test("Exercise diagrams, solutions and strategy choices are validated", () => {
+  const b = fixture();
+  const pack = api.packageBook(b, api.originalIndex);
+  assert.equal(pack.verification.exercises, 6);
+  assert.equal(api.validate(pack).exercises.length, 6);
+  const ending = b.exercises.find((e) => e.id === "rook-promotion");
+  const g = new api.Chess(ending.fen);
+  g.move("c8=Q");
+  assert(g.isStalemate());
+  g.undo();
+  g.move(ending.moves[0]);
+  assert.equal(g.moves().join(), "Ka6");
+  b.exercises[0].correct = 10;
+  assert.throws(() => api.validate(b), /strategy/);
+  b.exercises[0].correct = 1;
+  ending.moves = ["h4"];
+  assert.throws(() => api.validate(b), /move/);
+});

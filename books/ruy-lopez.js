@@ -4521,5 +4521,127 @@ catalog.push({
   "cover": {
     "tone": 0
   },
-  "introduction": "Learn the Ruy Lopez from White’s side. Start with 1.e4 e5 2.Nf3 Nc6 3.Bb5, explore how Black can respond, then practice the lines and compare them with Caruana’s games."
+  "introduction": "Learn the Ruy Lopez from White’s side. Start with 1.e4 e5 2.Nf3 Nc6 3.Bb5, explore how Black can respond, then practice the lines and compare them with Caruana’s games.",
+  "exercises": [
+    {
+      "id": "open-file",
+      "type": "strategy",
+      "title": "Which file matters?",
+      "source": "Caruana–Giri · St. Louis 2016 · 11th move",
+      "fen": "r2qkb1r/2p2ppp/p1n1b3/1p1pP3/8/1n3N2/PPP1QPPP/RNBR2K1 w kq - 0 11",
+      "prompt": "Black’s knight has just taken your bishop on b3. Which pawn should recapture?",
+      "options": [
+        "Open the a-file to attack a6.",
+        "Open the c-file to pressure c6."
+      ],
+      "correct": 1,
+      "feedback": [
+        "The pawn on a6 is backed up by the rook on a8. Look for a target you can pressure more easily.",
+        "Exactly. The knight on c6 can become a target. Play the recapture that clears the c-file."
+      ],
+      "moves": [
+        "cxb3"
+      ],
+      "hints": [
+        "Which pawn is blocking a future rook on c1?"
+      ],
+      "explanation": "11.cxb3 clears c2. Once the knight and bishop develop, a rook can come to c1. An open file is most useful when there is something to attack on it."
+    },
+    {
+      "id": "double-rooks",
+      "type": "strategy",
+      "title": "A race against …f6",
+      "source": "Caruana–Giri · Analysis before 14.h3 · PDF page 128",
+      "fen": "r4rk1/2pqbppp/p1n1b3/1p1pP3/8/1PN1BN2/PP2QPPP/R2R2K1 w - - 5 14",
+      "prompt": "Black wants to break with …f6. How can you make that harder?",
+      "options": [
+        "Prepare to double rooks against d5.",
+        "Give the king an escape square with h3."
+      ],
+      "correct": 0,
+      "feedback": [
+        "The d5-pawn holds Black’s center together. Make room for the other rook on d1.",
+        "Caruana played h3, but after …f6 and exf6, Black’s rook can attack f3. Seek activity first."
+      ],
+      "moves": [
+        "Rd2"
+      ],
+      "hints": [
+        "Lift the d1-rook just one square."
+      ],
+      "explanation": "14.Rd2 prepares Rad1. Now Black has to reckon with two rooks on the d-file. Caruana recommended this improvement after the game."
+    },
+    {
+      "id": "bishop-check",
+      "type": "tactics",
+      "title": "A check and a fork",
+      "source": "Anti-Marshall · Line 2 · PDF page 18",
+      "fen": "r1bq1rk1/2ppbppp/p4n2/4p3/Pp1nP3/1B3N2/1PP2PPP/RNBQR1K1 w - - 0 10",
+      "prompt": "Black’s knight has taken on d4. Find the forcing check, then attack two pieces at once.",
+      "moves": [
+        "Bxf7+",
+        "Rxf7",
+        "Nxe5"
+      ],
+      "hints": [
+        "The bishop on b3 looks all the way to f7.",
+        "Which knight move hits both f7 and d4?"
+      ],
+      "explanation": "10.Bxf7+ draws the rook to f7 in this variation. Now 11.Nxe5 forks the rook and knight. Black could also take with the king, when Nxe5 comes with check."
+    },
+    {
+      "id": "checking-route",
+      "type": "tactics",
+      "title": "Escape with tempo",
+      "source": "Caruana–Giri · St. Louis 2016 · 39th move",
+      "fen": "7k/3r1Qp1/8/6P1/3r3P/7K/5P2/8 w - - 2 39",
+      "prompt": "The rook attacks your queen. Give two checks to drive the king to g8, then advance the pawn that will support Qh7+.",
+      "moves": [
+        "Qe8+",
+        "Kh7",
+        "Qh5+",
+        "Kg8",
+        "g6"
+      ],
+      "hints": [
+        "Check along the eighth rank from the e-file.",
+        "Check down the h-file from the fifth rank.",
+        "Put the g-pawn where it protects h7."
+      ],
+      "explanation": "The two checks let the queen escape with tempo. After g6 the pawn covers h7, so the king cannot capture the queen there. Caruana followed with Qh7+ after …Re4."
+    },
+    {
+      "id": "loose-pawn",
+      "type": "endgame",
+      "title": "A pawn for the taking",
+      "source": "Caruana–Tomashevsky · Dubai 2014 · 27th move",
+      "fen": "r7/2p2ppk/p2nr2p/Pb2pN2/1p2P3/1P5P/2PB1PP1/R3R1K1 w - - 0 27",
+      "prompt": "The queens are gone. Win the loose b-pawn, then answer the knight exchange by creating an advanced pawn on f5.",
+      "moves": [
+        "Bxb4",
+        "Nxf5",
+        "exf5"
+      ],
+      "hints": [
+        "Follow the bishop’s diagonal from d2 through c3.",
+        "Which central pawn can recapture on f5?"
+      ],
+      "explanation": "27.Bxb4 removes Black’s advanced pawn. After …Nxf5, 28.exf5 gives White a pawn on the fifth rank. Notice the tempo. The pawn on f5 attacks the rook on e6, so Black has to respond before making a new plan."
+    },
+    {
+      "id": "rook-promotion",
+      "type": "endgame",
+      "title": "Leave one square",
+      "source": "Original Forked exercise · King and pawn",
+      "fen": "8/k1P5/2K5/8/8/8/8/8 w - - 0 1",
+      "prompt": "Promote now. Choose a piece that can force mate with your king while leaving Black a legal move.",
+      "moves": [
+        "c8=R"
+      ],
+      "hints": [
+        "A queen covers a6 along the diagonal. Which powerful piece leaves a6 free?"
+      ],
+      "explanation": "A queen on c8 would cover a6 and a8. Your king already covers b6 and b7, and the queen covers b8. That is stalemate. A rook leaves …Ka6, giving you a winning rook ending."
+    }
+  ]
 })

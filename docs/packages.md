@@ -31,3 +31,27 @@ The reference carries chapter names, moves, page numbers and a count of unresolv
 Revision 1 uses the original storage keys. On an imported update, Forked maps old chapter and line coordinates through the line ID and game bookmarks through the game ID. It copies completion, last position, marks, due cards and mistake history to revision-specific keys. The prior course, state and coordinate mapping remain under the previous storage prefix with the suffix .backup. The library switches last. If storage fills up during the write, Forked cleans up staged keys and keeps the previous course active.
 
 These backups are browser-local and have no automatic restore interface. Clearing site storage removes them. Close other study tabs before updating. Keep the previous JSON file separately. Bundled releases must preserve their original indices until a bundled migration is provided.
+
+## Strategy, endgame and tactics exercises
+
+Add an optional top-level `exercises` array to a forked-2 package. Each exercise loads its own FEN independently of chapter move order. The side to move becomes the learner and appears at the bottom. Use a unique stable ID, title, source attribution, prompt, final explanation and one hint for each learner turn. For example, this original exercise asks the learner to avoid stalemate.
+
+```json
+{
+  "id": "rook-promotion",
+  "type": "endgame",
+  "title": "Leave one square",
+  "source": "Original exercise",
+  "fen": "8/k1P5/2K5/8/8/8/8/8 w - - 0 1",
+  "prompt": "Promote now and keep a winning position.",
+  "moves": ["c8=R"],
+  "hints": ["Leave a6 available."],
+  "explanation": "A queen covers a6 and stalemates Black. A rook leaves Ka6."
+}
+```
+
+- Use `strategy` for a plan followed by a board exercise. Supply two to six plain-text `options`, a zero-based `correct` index and a same-length `feedback` array explaining each choice.
+- Use `tactics` for a forcing sequence. List canonical SAN moves for both players, without move numbers. The app plays the replies automatically.
+- Use `endgame` for a technique or conversion goal. State the goal precisely. A promotion prompts the learner to choose a piece.
+
+Use an odd number of half-moves from 1 to 99. End with a learner move. Only the authored continuation earns completion. Other legal moves can also be good. The validator replays each solution for legality. It does not prove uniqueness, strategy or a forced win. The package verification count is separate from repertoire engine coverage. A change to the diagram, choices, correct answer or moves resets completion for that exercise.

@@ -14,6 +14,7 @@
     href="assets/pieces/bN.svg"
   />
   <link rel="stylesheet" href="styles/home.css" />
+  <link rel="stylesheet" href="styles/exercises.css" />
   <body>
     <div id="shelf" hidden>
       <header>
@@ -64,6 +65,7 @@
         </section>
         <section id="training" hidden>
           <h1>Train</h1>
+          <div id="trainSkills"></div>
           <p id="trainIntro"></p>
           <div id="sessions"></div>
         </section>
@@ -93,6 +95,7 @@
               ><b id="whereStudy"></b><span id="whereLine"></span>
             </button>
           </div>
+          <div id="homeSkills"></div>
           <button id="dueNow" hidden></button>
           <details id="bookInfo">
             <summary>About this course</summary>
@@ -119,6 +122,39 @@
           ><a href="AUTHORING.md" target="_blank">Authoring guide →</a>
         </footer>
       </main>
+      <dialog id="exercise" aria-labelledby="exerciseTitle">
+        <div class="row" id="exerciseTop">
+          <strong id="exerciseType"></strong
+          ><select id="exercisePick" aria-label="Choose lesson"></select
+          ><button
+            aria-label="Close lesson"
+            onclick="this.closest('dialog').close()"
+          >
+            ✕
+          </button>
+        </div>
+        <div id="exerciseLayout">
+          <div id="exerciseBoard" aria-label="Exercise board"></div>
+          <div id="exerciseBody">
+            <small id="exerciseTurn"></small>
+            <h2 id="exerciseTitle"></h2>
+            <p id="exercisePrompt"></p>
+            <div id="choices"></div>
+            <div id="exerciseMoves"></div>
+            <div class="row" id="replaySkill" hidden>
+              <button id="previousPly" aria-label="Previous move">←</button>
+              <span id="plyCount"></span>
+              <button id="followingPly" aria-label="Following move">→</button>
+            </div>
+            <p id="response" aria-live="polite"></p>
+            <div id="exerciseActions" class="row">
+              <button id="clue">Hint</button><button id="retry">Restart</button
+              ><button id="nextSkill">Next lesson →</button>
+            </div>
+            <small id="exerciseSource"></small>
+          </div>
+        </div>
+      </dialog>
       <dialog class="wide" id="toolsMenu">
         <div class="row cap">
           <h2>Course tools</h2>
@@ -340,6 +376,7 @@
     <script src="app/generate.js"></script>
     <script src="app/audit.js"></script>
     <script src="app/studio.js"></script>
+    <script src="app/exercises.js"></script>
     <script src="app/home.js"></script>
     <script src="app/shelf.js"></script>
     <script src="app/bootstrap.js"></script>

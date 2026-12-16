@@ -1,0 +1,231 @@
+#homeSkills,
+#trainSkills {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 30px;
+}
+#homeSkills:empty,
+#trainSkills:empty {
+  display: none;
+}
+:is(#homeSkills, #trainSkills) button {
+  border: 1px solid var(--border);
+  background: #fffefb;
+  border-radius: 12px;
+  padding: 16px 20px;
+  color: var(--pine);
+  font-size: 18px;
+  gap: 16px;
+}
+:is(#homeSkills, #trainSkills) button:hover {
+  background: var(--mist);
+}
+:is(#homeSkills, #trainSkills) span {
+  display: grid;
+  gap: 5px;
+  margin-right: auto;
+  text-align: left;
+}
+:is(#homeSkills, #trainSkills) b {
+  font: 500 22px Georgia;
+}
+:is(#homeSkills, #trainSkills) small {
+  font: 12px Inter;
+  color: #56675f;
+}
+:is(#homeSkills, #trainSkills) img {
+  width: 36px;
+}
+#exercise {
+  padding: 0;
+  width: min(950px, 96vw);
+  max-width: 96vw;
+  max-height: 95dvh;
+  border-radius: 16px;
+  overflow: auto;
+}
+#exerciseTop {
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--border);
+  justify-content: space-between;
+}
+#exercisePick {
+  max-width: 55%;
+  padding: 9px;
+  background: var(--mist);
+  color: var(--pine);
+}
+#exerciseLayout {
+  display: grid;
+  grid-template-columns: 54% 1fr;
+  gap: 24px;
+  padding: 24px;
+}
+#exerciseBody {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  align-self: center;
+}
+#exerciseBody h2 {
+  font: normal 32px/1.1 Georgia;
+  margin: 12px 0;
+}
+#exerciseBody p {
+  line-height: 1.55;
+  font-size: 15px;
+  margin: 14px 0;
+}
+#exerciseTurn {
+  color: var(--pine);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 700;
+}
+#exerciseBoard {
+  display: grid;
+  grid-template: repeat(8, 1fr) / repeat(8, 1fr);
+  aspect-ratio: 1;
+  width: 100%;
+  align-self: start;
+  touch-action: none;
+  user-select: none;
+  isolation: isolate;
+}
+#exerciseBoard button {
+  background: #efe8d2;
+  padding: 0;
+  border-radius: 0;
+  position: relative;
+  display: block;
+  min-width: 0;
+  min-height: 0;
+}
+#exerciseBoard .dark {
+  background: #84a491;
+}
+#exerciseBoard img {
+  width: 100%;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+#exerciseBoard .recent,
+#exerciseBoard .picked {
+  background: #e1d67e;
+}
+#exerciseBoard .target {
+  background-image: radial-gradient(#1a513e77 22%, transparent 24%);
+}
+#exerciseBoard .target:has(img) {
+  box-shadow: inset 0 0 0 4px #28544388;
+}
+#exerciseBoard button:before,
+#exerciseBoard button:after {
+  position: absolute;
+  font-size: clamp(9px, 1vw, 12px);
+  color: #335245;
+  z-index: 3;
+}
+#exerciseBoard button:before {
+  content: attr(data-file);
+  bottom: 1px;
+  right: 2px;
+}
+#exerciseBoard button:after {
+  content: attr(data-rank);
+  top: 1px;
+  left: 2px;
+}
+#choices,
+#exerciseActions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+#choices button,
+#exerciseActions button {
+  border: 1px solid #c6d3cb;
+  color: var(--pine);
+  padding: 10px 13px;
+  text-align: left;
+}
+#exerciseActions #nextSkill {
+  background: var(--pine);
+  color: white;
+}
+#exerciseSource {
+  display: block;
+  margin-top: 18px;
+}
+#exerciseMoves {
+  font-weight: 600;
+  line-height: 1.7;
+  margin-top: 10px;
+}
+#response {
+  background: var(--mist);
+  padding: 12px;
+  border-radius: 8px;
+}
+@media (max-width: 800px) {
+  #exerciseLayout {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 14px;
+  }
+  #exerciseBoard {
+    max-width: min(48dvh, 460px);
+    justify-self: center;
+  }
+  #exerciseBody h2 {
+    font-size: 25px;
+    margin: 6px 0;
+  }
+  #exerciseBody p {
+    font-size: 14px;
+    margin: 9px 0;
+  }
+  #exerciseTop {
+    padding: 8px;
+  }
+  #homeSkills,
+  #trainSkills {
+    gap: 6px;
+  }
+  :is(#homeSkills, #trainSkills) button {
+    flex-direction: column;
+    gap: 4px;
+    padding: 10px 2px;
+    font-size: 0;
+  }
+  :is(#homeSkills, #trainSkills) img {
+    width: 28px;
+  }
+  :is(#homeSkills, #trainSkills) span {
+    margin: 0;
+    text-align: center;
+  }
+  :is(#homeSkills, #trainSkills) b {
+    font-size: 17px;
+  }
+}
+#replaySkill {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--pine);
+}
+#replaySkill button {
+  background: var(--mist);
+  width: 42px;
+  font-size: 16px;
+}
+#replaySkill button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+#exerciseBoard button:focus-visible {
+  outline: 3px solid var(--pine);
+  outline-offset: -3px;
+}

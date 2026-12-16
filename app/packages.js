@@ -52,6 +52,7 @@ function indexBook(b) {
     game.c = target.c;
     game.l = target.l;
   }
+  if (b.exercises != null) checkExercises(b, register);
   if (b.reference) {
     ensure(Array.isArray(b.reference.rows), "Invalid package reference.");
     b.reference = portableReference(b.reference);
@@ -94,6 +95,12 @@ function packageBook(book, source) {
     "format id revision title author side start introduction reference",
   );
   b.cover = { tone: original.cover.tone };
+  b.exercises = (original.exercises || []).map((e) =>
+    pick(
+      e,
+      "id type title source prompt fen options correct feedback moves hints explanation",
+    ),
+  );
   b.chapters = original.chapters.map((ch) => ({
     ...pick(ch, "id name plan"),
     lesson: pick(ch.lesson, "title idea example question answer"),
@@ -108,6 +115,7 @@ function packageBook(book, source) {
     revision: b.revision,
     engine: report.engine,
     plies: report.plies,
+    exercises: b.exercises.length,
     checked: report.checked,
     pending: report.pending.length,
     flags: report.flags,
@@ -257,4 +265,51 @@ function installBook(b) {
     catalog.push(b);
   }
   return true;
+}
+
+// Exercises start directly from a diagram, independently of the repertoire tree.
+function checkExercises(b, register) {
+  ensure(Array.isArray(b.exercises), "Exercises must be an array.");
+  for (const e of b.exercises) {
+    register(e.id);
+    ensure(
+      ["strategy", "endgame", "tactics"].includes(e.type),
+      "Unknown lesson type.",
+    );
+    for (const field of ["title", "source", "prompt", "fen", "explanation"])
+      prose(e[field]);
+    if (e.type === "strategy") {
+      ensure(
+        Array.isArray(e.options) &&
+          e.options.length >= 2 &&
+          e.options.length <= 6 &&
+          Number.isInteger(e.correct) &&
+          e.correct >= 0 &&
+          e.correct < e.options.length &&
+          Array.isArray(e.feedback) &&
+          e.feedback.length === e.options.length,
+        "Check the strategy choices and feedback.",
+      );
+      e.options.forEach(prose);
+      e.feedback.forEach(prose);
+    }
+    ensure(
+      Array.isArray(e.moves) &&
+        e.moves.length % 2 === 1 &&
+        e.moves.length < 100 &&
+        Array.isArray(e.hints) &&
+        e.hints.length === (e.moves.length + 1) / 2,
+      "End on a learner move and give one hint per turn.",
+    );
+    e.hints.forEach(prose);
+    const g = new Chess(e.fen);
+    for (const san of e.moves) {
+      ensure(
+        !g.isGameOver() &&
+          typeof san === "string" &&
+          g.move(san, { strict: true }).san === san,
+        "Invalid exercise move in " + e.id,
+      );
+    }
+  }
 }

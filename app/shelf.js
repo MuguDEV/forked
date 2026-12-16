@@ -60,6 +60,7 @@ function shelf() {
     openBook(target.id);
   }
   function draw() {
+    showExercises(book)
     const lines = book.chapters.flatMap((x) => x.lines),
       prefix = packKey(book.id),
       done = read(prefix + ".done", {}),
