@@ -206,6 +206,7 @@ function createLayoutDraft(raw, metadata) {
   });
   return {
     book,
+    reference: extracted,
     references,
     issues: extracted.issues,
     normal: extracted.normal,

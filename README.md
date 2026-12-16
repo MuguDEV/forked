@@ -63,7 +63,7 @@ node scripts/check.cjs
 node scripts/check.cjs course.json reference.md
 ```
 
-The check command uses cached engine results, without running a new search. Exit 0 means no open automated flags, 1 indicates invalid data or execution error, 2 indicates incomplete source coverage or source warnings, and 3 indicates pending engine work or review flags. The included repertoire returns 0. Reviewed findings remain in the exported report. Use View checks in the browser to run new analysis.
+The check command uses cached engine results for repertoire books. For layout books it reports structural checks, source coverage and the work awaiting Stockfish or editorial review. In both formats, the command does not run a new engine search. Exit 0 means no open automated flags, 1 indicates invalid data or execution error, 2 indicates incomplete source coverage or source warnings, and 3 indicates pending engine work or review flags. The included repertoire returns 0. Reviewed findings remain in the exported report. Use View checks in the browser to run new analysis.
 
 The browser accepts forked-1 JSON and migrates legacy tempo-1 course files on import. It reads Marker-style Markdown locally. See the workflow for extraction limitations. Content is stored per browser origin, so local progress is not transferred automatically to Pages.
 

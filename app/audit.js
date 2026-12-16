@@ -226,12 +226,13 @@ function audit(b, source) {
   };
 }
 let cancelAudit = null;
-async function scan(queue, progress) {
+async function scan(queue, progress, signal) {
   await Promise.all(
     ["network", "stockfish"]
       .filter((k) => !window[k === "network" ? "sfBytes" : "sfSource"])
       .map((k) => loadPart("engine/" + k + ".js")),
   );
+  if (signal?.aborted) return;
   const wasm = URL.createObjectURL(
     new Blob([Uint8Array.from(atob(window.sfBytes), (c) => c.charCodeAt(0))], {
       type: "application/wasm",
@@ -241,6 +242,7 @@ async function scan(queue, progress) {
     new Blob([window.sfSource], { type: "application/javascript" }),
   );
   const w = new Worker(js + "#" + encodeURIComponent(wasm));
+  let stop;
   try {
     await new Promise((resolve, reject) => {
       let i = 0,
@@ -261,10 +263,11 @@ async function scan(queue, progress) {
         w.postMessage("position fen " + fen);
         w.postMessage("go depth 12");
       }
-      cancelAudit = () => {
+      stop = cancelAudit = () => {
         clearTimeout(timer);
         resolve();
       };
+      signal?.addEventListener("abort", stop, { once: true });
       w.onerror = () => {
         clearTimeout(timer);
         reject(Error("Engine could not start. Check the engine folder."));
@@ -298,6 +301,7 @@ async function scan(queue, progress) {
       w.postMessage("uci");
     });
   } finally {
+    signal?.removeEventListener("abort", stop);
     cancelAudit = null;
     w.terminate();
     URL.revokeObjectURL(js);

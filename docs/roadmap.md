@@ -49,7 +49,7 @@ Test hints, retries, skipped positions, date changes and reloads. One attempt mu
 
 ## 5. Build a private authoring workspace
 
-Phases 5A and 5B establish the [book model, compiler and renderer](../sdk/README.md). The first release supports named positions, flexible lesson layouts, book navigation, quizzes, replay and existing exercises. Phase 5C adds shareable lesson URLs, browser history navigation, and collapsible contents on narrow screens. Phase 5D adds piece, square and arrow exercises. Phase 5E adds .forked ZIP import, export and command-line builds. Phase 5F adds Markdown draft generation, board previews and a reviewed AI note workflow. Later milestones cover package verification, the visual editor and repertoire migration.
+Phases 5A and 5B establish the [book model, compiler and renderer](../sdk/README.md). The first release supports named positions, flexible lesson layouts, book navigation, quizzes, replay and existing exercises. Phase 5C adds shareable lesson URLs, browser history navigation, and collapsible contents on narrow screens. Phase 5D adds piece, square and arrow exercises. Phase 5E adds .forked ZIP import, export and command-line builds. Phase 5F adds Markdown draft generation, board previews and a reviewed AI note workflow. Phase 5G adds package verification reports with source comparison, exercise checks in Stockfish and editorial findings. Later milestones cover the visual editor and repertoire migration.
 
 Follow the [course workflow](workflow.md). Import Marker Markdown with page boundaries and diagram references. Display source, generated explanation and board together. Separate author recommendations, AI teaching notes and Stockfish alternatives. Record engine settings and review decisions.
 

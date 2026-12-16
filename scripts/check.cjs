@@ -21,6 +21,7 @@ const names = [
   "app/generate",
   "app/layout-draft",
   "app/audit",
+  "app/layout-verify",
 ];
 const runtime = vm.createContext({ console, TextDecoder, Uint8Array });
 for (const name of names)
@@ -30,7 +31,7 @@ for (const name of names)
     { filename: name },
   );
 const api = vm.runInContext(
-  "({createLayoutDraft,applyLessonNote,lessonAuthorPrompt,assembleBook,encodeBookArchive,decodeBookArchive,dailyQueue,dayKey,nextReview,resolveDaily,buildPositions,positionKey,packageBook,migrateProgress,catalog,originalIndex,validate,audit,markdownSource,draft,Chess})",
+  "({layoutVerification,layoutDraftSource,createLayoutDraft,applyLessonNote,lessonAuthorPrompt,assembleBook,encodeBookArchive,decodeBookArchive,dailyQueue,dayKey,nextReview,resolveDaily,buildPositions,positionKey,packageBook,migrateProgress,catalog,originalIndex,validate,audit,markdownSource,draft,Chess})",
   runtime,
 );
 module.exports = api;
@@ -45,21 +46,23 @@ if (require.main === module) {
       : api.catalog[0],
   );
   if (b.format === "forked-3") {
-    if (reference)
-      throw Error("The layout check expects references in the lesson package.");
-    console.log(
-      JSON.stringify(
-        {
-          book: b.title,
-          sections: b.sections.length,
-          lessons: b.sections.flatMap((s) => s.lessons).length,
-          positions: b.positions.length,
-          exercises: b.exercises.length,
-        },
-        null,
-        2,
-      ),
+    const report = api.layoutVerification(
+      b,
+      reference ? api.layoutDraftSource(read(reference)) : null,
     );
+    report.referenceMode = reference ? "provided-reference" : null;
+    console.log(JSON.stringify(report, null, 2));
+    if (
+      report.source &&
+      (report.source.missing || report.source.unused || report.source.warnings)
+    )
+      process.exitCode = 2;
+    else if (
+      report.findings.length ||
+      report.engine.pending.length ||
+      !reference
+    )
+      process.exitCode = 3;
     return;
   }
   const src = reference

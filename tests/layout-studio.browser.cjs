@@ -44,6 +44,42 @@ const { decodeBookArchive } = require("../scripts/check.cjs");
       .locator("#layoutDraftExplanation")
       .filter({ hasText: "A rook leaves a6" })
       .waitFor();
+    await p.click("#layoutDraftVerify");
+    const report = p.locator("#layoutVerification");
+    await report.getByText("2 of 2 replays match", { exact: false }).waitFor();
+    const referenceFile = report.getByLabel("Compare source Markdown");
+    await referenceFile.setInputFiles({
+      name: "different.md",
+      mimeType: "text/markdown",
+      buffer: Buffer.from("# Opening development\n1.d4 d5"),
+    });
+    await report.getByText("0 of 2 replays match", { exact: false }).waitFor();
+    await referenceFile.setInputFiles("sdk/examples/marker-draft.md");
+    await report.getByText("2 of 2 replays match", { exact: false }).waitFor();
+    await report
+      .getByText("AI teaching note", { exact: false })
+      .first()
+      .waitFor();
+    await report
+      .getByRole("checkbox", { name: "Reviewed in this session" })
+      .first()
+      .check();
+    await report.getByRole("button", { name: "Run Stockfish" }).click();
+    await report
+      .getByText("Stockfish checked 2 of 2", { exact: false })
+      .waitFor({ timeout: 60000 });
+    const [reportDownload] = await Promise.all([
+      p.waitForEvent("download"),
+      report.getByRole("button", { name: "Save report" }).click(),
+    ]);
+    const evidence = JSON.parse(
+      fs.readFileSync(await reportDownload.path(), "utf8"),
+    );
+    assert.equal(evidence.engine.checked, 2);
+    assert.equal(evidence.source.matched, 2);
+    assert.equal(evidence.referenceMode, "provided-reference");
+    assert(evidence.findings.some((item) => item.reviewed));
+    await report.getByRole("button", { name: "Close", exact: true }).click();
     const [file] = await Promise.all([
       p.waitForEvent("download"),
       p.click("#layoutDraftExport"),

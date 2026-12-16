@@ -99,6 +99,12 @@ function setupLayoutStudio(select) {
       status(error.message);
     }
   };
+  get("layoutDraftVerify").onclick = () =>
+    showLayoutVerification(draft.book, draft.reference, (id) => {
+      lessonPicker.value = id;
+      showLesson();
+      lessonPicker.focus();
+    });
   get("layoutDraftExport").onclick = () => {
     try {
       const archive = new Blob([encodeBookArchive(draft.book)], {

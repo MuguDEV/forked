@@ -315,3 +315,33 @@
     grid-template-columns: 1fr;
   }
 }
+#layoutVerification blockquote {
+  margin: 8px 0;
+  padding: 4px 12px;
+  border-left: 3px solid var(--border);
+  overflow-wrap: anywhere;
+}
+#layoutVerification li {
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+#layoutVerification li button {
+  margin-top: 6px;
+}
+#layoutVerification .layout-review-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  letter-spacing: 0;
+}
+#layoutVerification .layout-review-toggle input {
+  width: auto;
+  margin: 0;
+}
+:root[data-theme="dark"] #layoutVerification {
+  background: #202c28;
+  color: var(--ink);
+}
+:root[data-theme="dark"] #layoutVerification :is(p, li, label, small) {
+  color: var(--ink);
+}
