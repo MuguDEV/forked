@@ -156,7 +156,7 @@
   overflow: hidden;
   border-radius: 6px;
 }
-.book-diagram div {
+.book-diagram .book-square {
   position: relative;
   background: #efe8d2;
 }
@@ -240,4 +240,51 @@
   .book-reader-header strong {
     display: none;
   }
+}
+
+.book-diagram button.book-square {
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border-radius: 0;
+}
+.book-diagram button.book-square:hover {
+  box-shadow: inset 0 0 0 3px #275e49;
+}
+.book-diagram button.book-square[aria-pressed="true"] {
+  background: #efd777;
+  box-shadow: inset 0 0 0 3px #795d1c;
+}
+.book-diagram button.book-square:focus-visible {
+  outline: 3px solid #21392f;
+  outline-offset: -3px;
+  z-index: 2;
+}
+.book-component-board-task .book-task-instructions {
+  margin-bottom: 12px;
+}
+.book-component-board-task .book-task-selection,
+.book-component-board-task .book-task-response {
+  margin-top: 10px;
+}
+.book-diagram {
+  position: relative;
+}
+.book-task-arrow {
+  position: absolute;
+  height: 7px;
+  transform-origin: left center;
+  background: #a84422;
+  pointer-events: none;
+  z-index: 3;
+}
+.book-task-arrow::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  border-left: 12px solid #a84422;
+  border-top: 9px solid transparent;
+  border-bottom: 9px solid transparent;
 }

@@ -270,18 +270,24 @@ function shelf() {
     e.preventDefault();
     let f = get("upload").files[0];
     try {
-      ensure(f && f.size < 3000000, "Choose a JSON or PGN file under 3 MB.");
-      let raw = await f.text(),
-        b = validate(
-          /\.pgn$/i.test(f.name)
-            ? draft(
-                pgnSource(raw, f.name.slice(0, -4), get("side").value),
-                f.name.slice(0, -4),
-                "PGN study",
-                get("side").value,
-              )
-            : JSON.parse(raw),
-        );
+      ensure(
+        f && f.size < 3000000,
+        "Choose a .forked, JSON or PGN file under 3 MB.",
+      );
+      const archive = /[.]forked$/i.test(f.name);
+      const raw = archive ? null : await f.text();
+      const b = archive
+        ? decodeBookArchive(new Uint8Array(await f.arrayBuffer()))
+        : validate(
+            /\.pgn$/i.test(f.name)
+              ? draft(
+                  pgnSource(raw, f.name.slice(0, -4), get("side").value),
+                  f.name.slice(0, -4),
+                  "PGN study",
+                  get("side").value,
+                )
+              : JSON.parse(raw),
+          );
       // The attached report is historical. Use local evidence for all live checks.
       delete b.verification;
       if (!installBook(b)) return;

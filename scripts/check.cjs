@@ -5,9 +5,11 @@ const fs = require("node:fs"),
 const root = path.resolve(__dirname, "..");
 const names = [
   "vendor/chess",
+  "vendor/fflate",
   "app/catalog",
   "app/book-model",
   "app/packages",
+  "app/book-archive",
   "app/positions",
   "app/daily",
   "books/ruy-lopez",
@@ -19,7 +21,7 @@ const names = [
   "app/generate",
   "app/audit",
 ];
-const runtime = vm.createContext({ console });
+const runtime = vm.createContext({ console, TextDecoder, Uint8Array });
 for (const name of names)
   vm.runInContext(
     fs.readFileSync(path.join(root, name + ".js"), "utf8"),
@@ -27,7 +29,7 @@ for (const name of names)
     { filename: name },
   );
 const api = vm.runInContext(
-  "({dailyQueue,dayKey,nextReview,resolveDaily,buildPositions,positionKey,packageBook,migrateProgress,catalog,originalIndex,validate,audit,markdownSource,draft,Chess})",
+  "({assembleBook,encodeBookArchive,decodeBookArchive,dailyQueue,dayKey,nextReview,resolveDaily,buildPositions,positionKey,packageBook,migrateProgress,catalog,originalIndex,validate,audit,markdownSource,draft,Chess})",
   runtime,
 );
 module.exports = api;
@@ -36,7 +38,9 @@ if (require.main === module) {
   const read = (f) => fs.readFileSync(f, "utf8");
   const b = api.validate(
     course && course !== "--bundled"
-      ? JSON.parse(read(course))
+      ? /[.]forked$/i.test(course)
+        ? api.decodeBookArchive(fs.readFileSync(course))
+        : JSON.parse(read(course))
       : api.catalog[0],
   );
   if (b.format === "forked-3") {

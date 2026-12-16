@@ -36,3 +36,47 @@ test("Layout validator rejects unsupported fields and components, broken links a
     assert.throws(() => validate(book), message);
   }
 });
+
+test("Archive retains the example and rejects unreferenced or oversized content", () => {
+  const {
+    encodeBookArchive,
+    decodeBookArchive,
+  } = require("../scripts/check.cjs");
+  const { strToU8, zipSync, unzipSync } = require("../vendor/fflate.js");
+  const book = example();
+  const bytes = encodeBookArchive(book);
+  assert.equal(JSON.stringify(decodeBookArchive(bytes)), JSON.stringify(book));
+  const files = unzipSync(bytes);
+  assert.throws(
+    () =>
+      decodeBookArchive(
+        zipSync({ ...files, "layouts/extra.json": strToU8("{}") }),
+      ),
+    /unreferenced/,
+  );
+  assert.throws(
+    () => decodeBookArchive(zipSync({ ...files, "metadata.js": strToU8("") })),
+    /Unsupported file/,
+  );
+  assert.throws(
+    () =>
+      decodeBookArchive(
+        zipSync({ ...files, "positions.json": new Uint8Array(4_000_001) }),
+      ),
+    /expanded/,
+  );
+});
+test("Board exercises reject malformed answers and empty piece squares", () => {
+  const book = example();
+  const task = book.sections[0].lessons[1].blocks.find(
+    (block) => block.component === "board-task",
+  );
+  task.answers = [["b9"]];
+  assert.throws(() => validate(book), /Invalid answer square/);
+  task.mode = "piece";
+  task.answers = [["b6"]];
+  assert.throws(() => validate(book), /contain a piece/);
+  task.mode = "arrow";
+  task.answers = [["a7", "a7"]];
+  assert.throws(() => validate(book), /different squares/);
+});

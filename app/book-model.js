@@ -5,6 +5,15 @@ const layoutTypes = Object.freeze({
   chessboard: ["component", "position", "moves"],
   quiz: ["component", "question", "choices", "answer", "feedback"],
   exercise: ["component", "exercise", "label"],
+  "board-task": [
+    "component",
+    "position",
+    "mode",
+    "question",
+    "answers",
+    "hint",
+    "feedback",
+  ],
 });
 
 function bookFields(value, fields, context) {
@@ -155,6 +164,7 @@ function validateLayoutBook(book) {
           );
           prose(block.feedback);
         }
+        if (type === "board-task") checkBoardTask(block, positions);
         if (type === "exercise") {
           ensure(
             book.exercises.some((e) => e.id === block.exercise),
@@ -166,6 +176,38 @@ function validateLayoutBook(book) {
     }
   }
   return book;
+}
+function checkBoardTask(block, positions) {
+  ensure(positions.has(block.position), "Task refers to an unknown position.");
+  ensure(
+    ["squares", "piece", "arrow"].includes(block.mode),
+    "Unknown board task mode.",
+  );
+  prose(block.question);
+  prose(block.feedback);
+  if (block.hint !== undefined) prose(block.hint);
+  const board = new Chess(positions.get(block.position));
+  bookList(block.answers, 1, 16, "Accepted board answers");
+  for (const answer of block.answers) {
+    const min = block.mode === "arrow" ? 2 : 1;
+    bookList(
+      answer,
+      min,
+      block.mode === "squares" ? 16 : min,
+      "Answer squares",
+    );
+    ensure(
+      new Set(answer).size === answer.length,
+      "Use different squares within an answer.",
+    );
+    for (const square of answer)
+      ensure(
+        typeof square === "string" && /^[a-h][1-8]$/.test(square),
+        "Invalid answer square.",
+      );
+    if (block.mode === "piece")
+      ensure(board.get(answer[0]), "Piece answer must contain a piece.");
+  }
 }
 function layoutProgress(book) {
   const state = read("forked.layout." + book.id, { done: [] });

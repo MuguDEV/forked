@@ -30,11 +30,7 @@ const renderBookBlock = Object.freeze({
     const game = new Chess(
       book.positions.find((p) => p.id === block.position).fen,
     );
-    const board = bookElement("div", undefined, parent, "book-diagram");
-    board.setAttribute("aria-label", "Chess position diagram");
-    const cells = Array.from({ length: 64 }, () =>
-      bookElement("div", undefined, board),
-    );
+    const { draw: drawDiagram } = bookDiagram(parent, game);
     const controls = bookElement(
       "div",
       undefined,
@@ -57,30 +53,7 @@ const renderBookBlock = Object.freeze({
     next.setAttribute("aria-label", "Next move");
     controls.hidden = !block.moves.length;
     function draw() {
-      game
-        .board()
-        .flat()
-        .forEach((piece, i) => {
-          const cell = cells[i];
-          const square = "abcdefgh"[i % 8] + (8 - Math.floor(i / 8));
-          cell.className = (i + Math.floor(i / 8)) % 2 ? "dark" : "";
-          cell.replaceChildren();
-          if (i % 8 === 0 || i >= 56)
-            bookElement(
-              "small",
-              i === 56 ? "a1" : i % 8 === 0 ? square[1] : square[0],
-              cell,
-            );
-          if (!piece) return;
-          const img = bookElement("img", undefined, cell);
-          img.src =
-            "assets/pieces/" + piece.color + piece.type.toUpperCase() + ".svg";
-          img.alt =
-            (piece.color === "w" ? "White " : "Black ") +
-            names[piece.type] +
-            " " +
-            square;
-        });
+      drawDiagram();
       previous.disabled = ply === 0;
       next.disabled = ply === block.moves.length;
       label.textContent =
@@ -92,6 +65,7 @@ const renderBookBlock = Object.freeze({
     }
     draw();
   },
+  "board-task": renderBoardTask,
   quiz(block, parent) {
     bookElement("h3", block.question, parent);
     const options = bookElement("div", undefined, parent, "book-choices");
@@ -124,7 +98,19 @@ function showLayoutBook(book, linkedId) {
   const back = bookElement("a", "‹ Library", header);
   back.href = "#/library";
   bookElement("strong", book.title, header);
-  bookButton("Export book", header, () => saveFile(book.id + ".json", book));
+  const exportButton = bookButton("Export .forked", header, () => {
+    try {
+      const archive = new Blob([encodeBookArchive(book)], {
+        type: "application/zip",
+      });
+      downloadBlob(book.id + ".forked", archive);
+    } catch (error) {
+      exportStatus.textContent = error.message;
+    }
+  });
+  const exportStatus = bookElement("span", "", header);
+  exportStatus.setAttribute("role", "status");
+  exportButton.after(exportStatus);
   const main = bookElement("main", undefined, root, "book-reader");
   const info = bookElement(
     "section",

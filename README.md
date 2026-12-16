@@ -18,7 +18,7 @@ Practice plays the opponent's replies. Review schedules practice, Journal record
 
 ## Book packages
 
-For books organized around concepts, game replay, diagrams and exercises, use the [Forked book SDK](sdk/README.md). It includes a split-file example, a compiler and the declarative lesson contract. Import the compiled JSON from Library.
+For books organized around concepts, game replay, diagrams and exercises, use the [Forked book SDK](sdk/README.md). It includes a split-file example, a compiler and the declarative lesson contract. Import the compiled .forked archive or JSON from Library. The layout reader can export the book as a .forked archive.
 
 Use Tools → Export book package (JSON) to save a versioned course with its cover style, introduction, lessons, source references and current verification summary. [Updating courses and preserving progress](docs/packages.md) covers the command line and browser workflow.
 

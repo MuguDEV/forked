@@ -5,10 +5,14 @@ const esc = (v) =>
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
 function saveFile(name, obj) {
-  let a = document.createElement("a");
-  a.href = URL.createObjectURL(
+  downloadBlob(
+    name,
     new Blob([JSON.stringify(obj, null, 2)], { type: "application/json" }),
   );
+}
+function downloadBlob(name, blob) {
+  let a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
   a.download = name;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);

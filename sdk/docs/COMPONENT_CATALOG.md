@@ -10,3 +10,15 @@
 Use the chessboard with an empty moves array for a static diagram. An annotated game can combine board replay with text. Use multiple boards for comparisons. Square selection, engine opponents and timed tests need additional registered components.
 
 Allowed text roles are author-recommendation, game-move, ai-explanation, engine-analysis and original.
+
+## Board tasks
+
+Use `board-task` with position, mode, question, answers, feedback and an optional hint. The position references a named FEN, and answers is an array of accepted selections. For example, `[["b6","b7"]]` accepts those two squares together.
+
+| Mode | Interaction | Answer shape |
+|---|---|---|
+| squares | Toggle one or more squares | Square list in any order |
+| piece | Choose a piece on the diagram | One occupied square |
+| arrow | Choose the starting square and destination | Two different squares in order |
+
+List multiple answer arrays to accept alternatives. The task checks authored selections and shows feedback. Use the existing exercise component for sequences of chess moves. Board tasks practice visual recognition and use the existing manual lesson completion button.

@@ -1,9 +1,37 @@
 {
-  "id":"test-yourself",
-  "title":"Choose the promotion",
-  "layout":"stack",
-  "blocks":[
-    {"component":"quiz","question":"Which square does the rook leave available?","choices":["a8","a6","b7"],"answer":1,"feedback":"The rook leaves a6 free. The white king still covers b7."},
-    {"component":"exercise","exercise":"underpromotion","label":"Play the move"}
+  "id": "test-yourself",
+  "title": "Choose the promotion",
+  "layout": "stack",
+  "blocks": [
+    {
+      "component": "quiz",
+      "question": "Which square does the rook leave available?",
+      "choices": [
+        "a8",
+        "a6",
+        "b7"
+      ],
+      "answer": 1,
+      "feedback": "The rook leaves a6 free. The white king still covers b7."
+    },
+    {
+      "component": "board-task",
+      "position": "promotion-square",
+      "mode": "squares",
+      "question": "Which two b-file squares does White’s king control next to Black’s king?",
+      "answers": [
+        [
+          "b6",
+          "b7"
+        ]
+      ],
+      "hint": "Look at the king on c6. The question only asks about squares next to a7.",
+      "feedback": "The king on c6 controls b6 and b7. A queen on c8 would cover the remaining escape squares."
+    },
+    {
+      "component": "exercise",
+      "exercise": "underpromotion",
+      "label": "Play the move"
+    }
   ]
 }

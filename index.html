@@ -313,6 +313,11 @@
             >CC BY-SA 3.0</a
           >. Cover silhouettes are recolored adaptations under the same license.
         </p>
+        <p>
+          <a href="vendor/fflate-LICENSE.txt" target="_blank"
+            >fflate 0.8.2 · MIT license</a
+          >
+        </p>
         <a href="LICENSES.txt" target="_blank">Full license texts →</a>
         <h3>Local storage</h3>
         <p>
@@ -330,11 +335,11 @@
             </button>
           </div>
           <p>
-            Choose a Forked JSON package or PGN. A higher revision can update an
-            imported book. Books and progress stay in this browser. Keep a copy
-            of your file.
+            Choose a .forked archive, a JSON book, or a PGN. A higher revision
+            can update an imported book. Books and progress stay in this
+            browser. Keep a copy of your file.
           </p>
-          <input required type="file" id="upload" accept=".json,.pgn" />
+          <input required type="file" id="upload" accept=".forked,.json,.pgn" />
           <div id="sidepick" hidden>
             <p>Practice side</p>
             <select id="side">
@@ -412,6 +417,7 @@
       <dialog id="chooser"></dialog>
       <dialog id="panel"></dialog>
     </div>
+    <script src="vendor/fflate.js"></script>
     <script src="vendor/chess.js"></script>
     <script src="vendor/icons.js"></script>
     <script src="app/catalog.js"></script>
@@ -432,6 +438,8 @@
     <script src="app/repertoire.js"></script>
     <script src="app/daily.js"></script>
     <script src="app/home.js"></script>
+    <script src="app/book-archive.js"></script>
+    <script src="app/book-board.js"></script>
     <script src="app/book-renderer.js"></script>
     <script src="app/shelf.js"></script>
     <script src="app/bootstrap.js"></script>
