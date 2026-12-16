@@ -16,6 +16,7 @@ node tests/reader.browser.cjs
 node tests/home.browser.cjs
 node tests/packages.browser.cjs
 node tests/exercises.browser.cjs
+node tests/repertoire.browser.cjs
 node scripts/check.cjs
 ```
 
@@ -55,6 +56,6 @@ Home and Train offer six exercises across strategy, endgames and tactics. Each s
 
 ## 7. Connect positions across books
 
-Build My Repertoire from saved positions. Compare transpositions by piece placement, side to move, castling and legal en passant rights. Keep conflicting recommendations visible with their sources. Add position search, learning paths and light and dark themes.
+My Repertoire connects saved positions, move and FEN search, source comparisons and ordered learning paths. Each path step stores the book ID, line, game or exercise ID and ply. Light and dark themes apply across the shelf and reader.
 
 Verify that equivalent positions link correctly, different castling rights stay separate and every result opens the original lesson.

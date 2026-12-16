@@ -43,12 +43,31 @@ function previewPosition(book, last) {
 function setupHome(select, enter, current) {
   const route = location.hash,
     library = route === "#/library",
-    train = route === "#/train";
-  get("overview").hidden = library || train;
+    train = route === "#/train",
+    repertoire = route === "#/repertoire";
+  get("repertoire").hidden = !repertoire;
+  if (repertoire) setupRepertoire(enter);
+  const theme = get("theme");
+  function themeLabel() {
+    const dark = document.documentElement.dataset.theme === "dark";
+    theme.textContent = dark ? "☀" : "☾";
+    theme.title = "Switch to " + (dark ? "light" : "dark") + " theme";
+    theme.setAttribute("aria-label", theme.title);
+  }
+  themeLabel();
+  theme.onclick = () => {
+    const root = document.documentElement;
+    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+    try {
+      localStorage.setItem("forked.theme", root.dataset.theme);
+    } catch {}
+    themeLabel();
+  };
+  get("overview").hidden = library || train || repertoire;
   get("collection").hidden = !library;
   get("training").hidden = !train;
   const links = get("destinations").querySelectorAll("a");
-  const page = links[library ? 1 : train ? 2 : 0];
+  const page = links[library ? 1 : train ? 2 : repertoire ? 3 : 0];
   page.setAttribute("aria-current", "page");
   document.title = page.textContent + " · Forked";
   function listBooks() {

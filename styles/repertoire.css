@@ -1,0 +1,384 @@
+#theme {
+  font-size: 23px;
+  width: 40px;
+  height: 40px;
+  color: var(--pine);
+}
+#repertoire {
+  padding: 36px 0;
+}
+#repertoire h1 {
+  font: normal 44px Georgia;
+  letter-spacing: -1.5px;
+  margin: 0 0 22px;
+}
+#findPosition button {
+  background: var(--pine);
+  color: var(--paper);
+  padding: 12px 20px;
+}
+#positionStatus {
+  color: var(--dim);
+  font-size: 14px;
+  margin: 16px 0;
+}
+#repLayout {
+  display: grid;
+  grid-template-columns: min(48%, 56vh) 1fr;
+  gap: 36px;
+  align-items: start;
+}
+#repBoard {
+  display: grid;
+  grid-template: repeat(8, 1fr) / repeat(8, 1fr);
+  aspect-ratio: 1;
+  border-radius: 10px;
+  overflow: hidden;
+  isolation: isolate;
+}
+#repBoard div {
+  position: relative;
+  background: #efe8d2;
+  color: #305043;
+}
+#repBoard .dark {
+  background: #84a491;
+}
+#repBoard img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+}
+#repBoard small,
+#repBoard span {
+  position: absolute;
+  font-size: 11px;
+  font-weight: 600;
+  z-index: 1;
+}
+#repBoard small {
+  top: 2px;
+  left: 3px;
+}
+#repBoard span {
+  bottom: 1px;
+  right: 3px;
+}
+#repControls,
+#repTabs,
+.repGroup > div:first-child,
+.pathControls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+#repControls {
+  margin: 10px 0;
+  color: var(--pine);
+  gap: 0;
+}
+#repControls button:disabled,
+#repRight button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+#repHistory {
+  line-height: 1.7;
+  max-height: 85px;
+  overflow: auto;
+}
+#repRight {
+  min-width: 0;
+}
+#repTabs {
+  border-bottom: 1px solid var(--border);
+  justify-content: start;
+  gap: 20px;
+}
+#repTabs button {
+  border-radius: 0;
+  border-bottom: 3px solid transparent;
+  padding: 8px 0 15px;
+}
+#repTabs button[aria-pressed="true"] {
+  border-color: var(--pine);
+  color: var(--pine);
+  font-weight: 700;
+}
+#repResults {
+  overflow: auto;
+  max-height: 61vh;
+  padding-right: 5px;
+}
+#repResults p {
+  line-height: 1.55;
+  color: var(--dim);
+  overflow-wrap: anywhere;
+}
+.repGroup {
+  background: #fffefa;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin: 10px 0;
+  padding: 8px 12px;
+}
+.repGroup > div:first-child {
+  color: var(--pine);
+}
+.repGroup > div:first-child button:first-child {
+  font-size: 19px;
+  font-weight: 650;
+}
+.repGroup button[aria-expanded]:after {
+  content: "⌄";
+}
+.repGroup button[aria-expanded="true"]:after {
+  content: "⌃";
+}
+#repResults section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+  padding: 8px 0;
+}
+#repResults section > div {
+  display: flex;
+  color: var(--pine);
+  font-size: 13px;
+}
+.repSource {
+  display: grid;
+  text-align: left;
+  justify-content: start;
+  gap: 5px;
+  padding: 11px 5px;
+  overflow-wrap: anywhere;
+  flex: 1;
+  min-width: min(210px, 100%);
+}
+.repSource small {
+  color: var(--dim);
+  line-height: 1.45;
+}
+.pathControls {
+  margin-top: 16px;
+  gap: 6px;
+}
+.pathControls select {
+  background: var(--mist);
+  padding: 12px;
+  max-width: 65%;
+}
+@media (max-width: 900px) {
+  #destinations {
+    gap: 16px;
+    margin-left: 0;
+  }
+  #repLayout {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  #repBoard {
+    max-width: min(44vh, 410px);
+    margin: auto;
+  }
+  #repControls {
+    max-width: 420px;
+    margin: 6px auto;
+  }
+  #repResults {
+    max-height: none;
+  }
+  #repTabs {
+    gap: 10px;
+    justify-content: space-between;
+  }
+}
+@media (max-width: 720px) {
+  #destinations {
+    font-size: 13px;
+    gap: 6px;
+  }
+  #repertoire {
+    padding-top: 20px;
+  }
+  #repertoire h1 {
+    font-size: 34px;
+  }
+  #findPosition input {
+    flex: 1;
+    min-width: 0;
+    font-size: 14px;
+  }
+  #findPosition button {
+    font-size: 13px;
+    padding: 10px;
+  }
+  #repTabs,
+  #repControls {
+    font-size: 13px;
+  }
+  #repLayout {
+    gap: 12px;
+  }
+}
+@media (max-width: 370px) {
+  #destinations {
+    font-size: 12px;
+  }
+  #repTabs {
+    font-size: 12px;
+  }
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #151d1b;
+  --ink: #eff4ee;
+  --pine: #9ed9b7;
+  --border: #394941;
+  --mist: #2b4239;
+}
+[data-theme="dark"] body {
+  --dim: #acc0b6;
+}
+[data-theme="dark"]
+  :is(#shelf, #reader)
+  :is(
+    header,
+    dialog,
+    article,
+    aside,
+    .bar,
+    .paneltop,
+    #moves div,
+    .repGroup,
+    #toolmenu,
+    #search,
+    input,
+    textarea,
+    select,
+    #drill,
+    #mark,
+    #speed,
+    #open,
+    #choices button,
+    #sessions button,
+    #homeSkills button,
+    #trainSkills button,
+    #forks button,
+    #line,
+    #shuffle,
+    #topic,
+    #analyze,
+    #drawer,
+    #panel,
+    #chooser,
+    .pathControls select
+  ) {
+  background: #202c28 !important;
+  color: var(--ink) !important;
+  border-color: var(--border) !important;
+}
+[data-theme="dark"]
+  :is(#shelf, #reader)
+  :is(
+    p,
+    small,
+    footer,
+    label,
+    #authorHome,
+    #numbers,
+    #countDone,
+    #whereLine,
+    #positionHeading,
+    .unit span,
+    #moves div,
+    #note p,
+    #sessions span,
+    #content,
+    #progress,
+    #exerciseSource,
+    #destinations a:not([aria-current]),
+    #tabs button:not(.current),
+    nav button:not(.active)
+  ) {
+  color: var(--dim) !important;
+}
+[data-theme="dark"]
+  :is(#shelf, #reader)
+  :is(
+    h1,
+    h2,
+    h3,
+    #sessions b,
+    #moves button,
+    .unit b,
+    .bar button,
+    #head button,
+    #list button
+  ) {
+  color: var(--ink) !important;
+}
+[data-theme="dark"]
+  :is(#shelf, #reader)
+  :is(.cta, .enter, #publish, #create, #importLibrary, #nextSkill, #add) {
+  background: #9ed9b7 !important;
+  color: #142f23 !important;
+}
+[data-theme="dark"]
+  :is(#shelf, #reader)
+  :is(
+    .chosen,
+    #moves button.chosen,
+    button:not(.jacket):not(#board button):not(#exerciseBoard button):hover,
+    #response,
+    #dueNow,
+    #forks button.chosen,
+    .unit:hover,
+    #head button,
+    #list button:hover
+  ) {
+  background: var(--mist) !important;
+  color: var(--pine) !important;
+}
+[data-theme="dark"] .home header strong svg {
+  background: #195748;
+}
+[data-theme="dark"] #grid .unit {
+  border-color: var(--border);
+}
+[data-theme="dark"] progress::-webkit-progress-bar {
+  background: #364740;
+}
+:is(#homeSkills, #trainSkills) img {
+  position: static;
+}
+[data-theme="dark"] :is(#homeSkills, #trainSkills) img {
+  filter: invert(1);
+}
+[data-theme="dark"]
+  :is(#reader, #shelf)
+  :is(details, .callout, .controls button, #run, .log button, .bar .play) {
+  background: var(--mist) !important;
+  color: var(--pine) !important;
+}
+[data-theme="dark"] #shelf #repBoard small {
+  color: #305043 !important;
+}
+[data-theme="dark"] #shelf #error {
+  color: #ffb598;
+}
+#repBoard img {
+  height: 100%;
+}
+.pathControls {
+  flex-wrap: wrap;
+}
+#repResults .pathContinue {
+  background: var(--pine);
+  color: var(--paper);
+  padding: 11px 16px;
+  margin-bottom: 14px;
+}

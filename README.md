@@ -20,6 +20,12 @@ Practice plays the opponent's replies. Review schedules practice, Journal record
 
 Use Tools → Export book package (JSON) to save a versioned course with its cover style, introduction, lessons, source references and current verification summary. [Updating courses and preserving progress](docs/packages.md) covers the command line and browser workflow.
 
+## My repertoire
+
+Open [Repertoire](https://mugudev.github.io/forked/#/repertoire) to explore saved boards and compare continuations across installed books. Enter moves like `1.e4 e5 2.Nf3 Nc6 3.Bb5` or paste a four- or six-field FEN. The board starts at your first available bookmark or the first course position. Matching ignores move counters and distinguishes side to move, castling and legal en passant rights. Opening lines and game moves are grouped by continuation. Exercise starting diagrams have their own group.
+
+Select a move to advance or expand its sources to open the original lesson. Choose **+ Path** beside a source to add that exact position to the selected learning path. In Learning paths, create another path, move a step up, mark it done or continue to the first unfinished step. Completion is manual and independent of practice scheduling. Paths and theme preferences stay in this browser. Use the moon or sun in the main header to switch themes.
+
 ## Tools
 
 Tools contains course creation, imports, JSON export and downloadable PGN. Only your own explicit imports or creations add books. Each book requires its own title and ID. Use Library to switch books or search by author, title, playing side and progress. Study progress, personal courses, bookmarks and mistakes are kept locally by this browser. Exported JSON backs up the course only. Moving the folder or changing browsers can hide previous progress.

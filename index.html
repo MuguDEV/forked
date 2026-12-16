@@ -15,6 +15,13 @@
   />
   <link rel="stylesheet" href="styles/home.css" />
   <link rel="stylesheet" href="styles/exercises.css" />
+  <link rel="stylesheet" href="styles/repertoire.css" />
+  <script>
+    try {
+      if (localStorage.getItem("forked.theme") === "dark")
+        document.documentElement.dataset.theme = "dark";
+    } catch {}
+  </script>
   <body>
     <div id="shelf" hidden>
       <header>
@@ -29,13 +36,45 @@
         >
         <div id="destinations" role="navigation" aria-label="Main">
           <a href="#">Home</a><a href="#/library">Library</a
-          ><a href="#/train">Train</a>
+          ><a href="#/train">Train</a><a href="#/repertoire">Repertoire</a>
         </div>
         <div class="row">
+          <button id="theme"></button>
           <button id="toolmenu">Tools <span>⌄</span></button>
         </div>
       </header>
       <main>
+        <section id="repertoire" hidden>
+          <h1>My repertoire</h1>
+          <form id="findPosition" class="filters">
+            <input
+              id="positionQuery"
+              type="search"
+              placeholder="Moves or FEN"
+              aria-label="Moves or FEN"
+            /><button>Find position</button>
+          </form>
+          <p id="positionStatus" role="status"></p>
+          <div id="repLayout">
+            <div>
+              <div id="repBoard"></div>
+              <div class="row" id="repControls">
+                <button id="repStart">Start</button
+                ><button id="repPrev">← Back</button
+                ><button id="repFlip">Flip</button
+                ><button id="repFen">Copy FEN</button>
+              </div>
+              <div id="repHistory"></div>
+            </div>
+            <div id="repRight">
+              <div id="repTabs">
+                <button>Explore</button><button>Saved</button
+                ><button>Learning paths</button>
+              </div>
+              <div id="repResults"></div>
+            </div>
+          </div>
+        </section>
         <section id="collection" hidden>
           <div class="collectionHeading">
             <h1>Library</h1>
@@ -377,6 +416,8 @@
     <script src="app/audit.js"></script>
     <script src="app/studio.js"></script>
     <script src="app/exercises.js"></script>
+    <script src="app/positions.js"></script>
+    <script src="app/repertoire.js"></script>
     <script src="app/home.js"></script>
     <script src="app/shelf.js"></script>
     <script src="app/bootstrap.js"></script>
