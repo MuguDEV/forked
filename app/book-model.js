@@ -2,7 +2,7 @@
 const isLayoutBook = (book) => book?.format === "forked-3";
 const layoutTypes = Object.freeze({
   text: ["component", "heading", "text", "source", "role"],
-  chessboard: ["component", "position", "moves"],
+  chessboard: ["component", "position", "moves", "notes"],
   quiz: ["component", "question", "choices", "answer", "feedback"],
   exercise: ["component", "exercise", "label"],
   "board-task": [
@@ -148,6 +148,14 @@ function validateLayoutBook(book) {
             "Board refers to an unknown position.",
           );
           bookList(block.moves, 0, 400, "Board moves");
+          if (block.notes !== undefined) {
+            ensure(
+              Array.isArray(block.notes) &&
+                block.notes.length === block.moves.length,
+              "Move notes must align with the replay.",
+            );
+            for (const note of block.notes) if (note !== "") prose(note);
+          }
           const board = new Chess(positions.get(block.position));
           for (const san of block.moves)
             board.move(prose(san), { strict: true });

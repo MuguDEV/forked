@@ -1,28 +1,34 @@
-const uploads = read(libraryKey, []);
+const uploads = [];
 let librarySnapshot = null;
 try {
   librarySnapshot = localStorage.getItem(libraryKey);
 } catch {}
-uploads.forEach((b, i) => {
-  if (!isLayoutBook(b)) upgradeBook(b, i + 1);
-});
-catalog.push(...uploads);
+function registerUploads(books) {
+  uploads.push(...books);
+  uploads.forEach((book, index) => {
+    if (!isLayoutBook(book)) upgradeBook(book, index + 1);
+  });
+  catalog.push(...uploads);
+}
 window.addEventListener("storage", (event) => {
-  if (event.key === libraryKey) location.reload();
+  if ([libraryKey, libraryChangeKey].includes(event.key)) location.reload();
 });
 function lessonRoute(hash) {
   const match = /^#\/([a-z0-9-]+)\/([a-z0-9-]+)$/.exec(hash);
   return match && { book: match[1], lesson: match[2] };
 }
 const linkedLesson = lessonRoute(location.hash);
-const active = linkedLesson
-  ? catalog.find((book) => isLayoutBook(book) && book.id === linkedLesson.book)
-  : catalog.find((book) => book.id === location.hash.slice(1));
+let active;
 let changeLesson;
 window.onhashchange = () => {
   const route = lessonRoute(location.hash);
   if (changeLesson && route?.book === active.id) changeLesson(route.lesson);
-  else if (changeLesson && location.hash === "#" + active.id) changeLesson();
+  else if (
+    changeLesson &&
+    active.id !== "ruy-lopez" &&
+    location.hash === "#" + active.id
+  )
+    changeLesson();
   else location.reload();
 };
 function openBook(id) {
@@ -84,19 +90,14 @@ function shelf() {
   }
   function draw() {
     showExercises(book);
+    const readLessons = get("readLessons");
+    readLessons.hidden = book.id !== "ruy-lopez";
+    readLessons.href = "#/" + book.id + "/lessons";
     const lines = book.chapters.flatMap((x) => x.lines),
       prefix = packKey(book.id),
       done = read(prefix + ".done", {}),
       last = read(prefix + ".last", null);
     const marks = read(prefix + ".marks", []);
-    get("switcher").replaceChildren();
-    if (catalog.length > 1)
-      for (let other of catalog) {
-        let b = document.createElement("button");
-        b.textContent = (book === other ? "✓ " : "") + other.title;
-        b.onclick = () => select(other);
-        get("switcher").append(b);
-      }
     const jacket = document.querySelector(".jacket");
     jacket.querySelector("b").textContent = book.title;
     jacket.querySelector("em").textContent = book.author;
@@ -255,7 +256,28 @@ function shelf() {
   setupHome(select, enter, book);
   get("search").oninput = draw;
   get("importLibrary").onclick = () => get("importer").showModal();
-  get("toolmenu").onclick = () => menu.showModal();
+  get("toolmenu").onclick = () => {
+    const switcher = get("switcher");
+    switcher.replaceChildren();
+    if (catalog.length > 1) {
+      const label = document.createElement("label");
+      label.textContent = "Switch book";
+      const picker = document.createElement("select");
+      picker.add(new Option("Choose a book", ""));
+      for (const other of catalog)
+        if (other !== book) picker.add(new Option(other.title, other.id));
+      picker.onchange = () => {
+        const target = catalog.find((item) => item.id === picker.value);
+        if (target) {
+          menu.close();
+          select(target);
+        }
+      };
+      label.append(picker);
+      switcher.append(label);
+    }
+    menu.showModal();
+  };
   get("about").onclick = () => get("credits").showModal();
   get("add").onclick = () => {
     menu.close();
@@ -273,7 +295,10 @@ function shelf() {
   };
   get("importForm").onsubmit = async (e) => {
     e.preventDefault();
-    let f = get("upload").files[0];
+    const submit = e.currentTarget.querySelector(".cta");
+    if (submit.disabled) return;
+    submit.disabled = true;
+    const f = get("upload").files[0];
     try {
       ensure(
         f && f.size < 3000000,
@@ -295,33 +320,56 @@ function shelf() {
           );
       // The attached report is historical. Use local evidence for all live checks.
       delete b.verification;
-      if (!installBook(b)) return;
+      if (!(await installBook(b))) return;
       get("search").value = "";
       select(b);
       get("importer").close();
       window.scrollTo(0, 0);
     } catch (err) {
       get("error").textContent = err.message;
+    } finally {
+      submit.disabled = false;
     }
   };
 }
-if (!active) {
-  if (linkedLesson) history.replaceState(null, "", "#/library");
-  shelf();
-  if (linkedLesson) {
-    const message = document.createElement("p");
-    message.setAttribute("role", "status");
-    message.textContent = "Import the linked book to open this lesson.";
-    get("bookList").before(message);
+function initializeShelf() {
+  active = linkedLesson
+    ? layoutEdition(catalog.find((book) => book.id === linkedLesson.book))
+    : catalog.find((book) => book.id === location.hash.slice(1));
+  if (!active) {
+    if (linkedLesson) history.replaceState(null, "", "#/library");
+    shelf();
+    if (linkedLesson) {
+      const message = document.createElement("p");
+      message.setAttribute("role", "status");
+      message.textContent = "Import the linked book to open this lesson.";
+      get("bookList").before(message);
+    }
+  } else if (isLayoutBook(active)) {
+    changeLesson = showLayoutBook(active, linkedLesson?.lesson);
+  } else {
+    get("reader").hidden = false;
+    get("back").onclick = () => {
+      location.hash = "";
+    };
+    document.title = active.title + " · Forked";
+    get("booktitle").textContent = active.title;
+    get("author").textContent = active.author + " · Play as " + active.side;
   }
-} else if (isLayoutBook(active)) {
-  changeLesson = showLayoutBook(active, linkedLesson?.lesson);
-} else {
-  get("reader").hidden = false;
-  get("back").onclick = () => {
-    location.hash = "";
-  };
-  document.title = active.title + " · Forked";
-  get("booktitle").textContent = active.title;
-  get("author").textContent = active.author + " · Play as " + active.side;
 }
+const libraryReady = (async () => {
+  if (librarySnapshot === libraryDatabaseMarker) {
+    const loading = document.createElement("p");
+    loading.textContent = "Loading your library…";
+    loading.setAttribute("role", "status");
+    document.body.prepend(loading);
+    try {
+      registerUploads(await readLibraryDatabase());
+    } catch (error) {
+      loading.textContent = error.message;
+      return;
+    }
+    loading.remove();
+  } else registerUploads(read(libraryKey, []));
+  initializeShelf();
+})();

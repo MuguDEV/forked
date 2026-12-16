@@ -38,8 +38,7 @@ const { chromium } = require("playwright"),
     await p.click('button:has-text("Compare")');
     const group = p
       .locator(".repGroup")
-      .filter({ hasText: "Local study" })
-      .first();
+      .filter({ has: p.getByRole("button", { name: "d6 →", exact: true }) });
     await group.locator("button[aria-expanded]").click();
     await group
       .locator("section")

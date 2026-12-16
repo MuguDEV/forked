@@ -310,10 +310,10 @@ function setupStudio(draw) {
     get("editNote").oninput = (e) =>
       (selected.notes[get("pickPly").value] = e.target.value);
   }
-  function valid(fn) {
+  async function valid(fn) {
     try {
       validate(b);
-      fn();
+      await fn();
     } catch (err) {
       status(err.message);
     }
@@ -321,10 +321,10 @@ function setupStudio(draw) {
   get("auditDraft").onclick = () => valid(() => showAudit(b, source));
   get("exportDraft").onclick = () => valid(() => downloadBook(b, source));
   get("publish").onclick = () =>
-    valid(() => {
+    valid(async () => {
       uniqueBook(b);
       b.reference = portableReference(source);
-      installBook(b);
+      if (!(await installBook(b))) return;
       try {
         localStorage.setItem("source." + b.id, JSON.stringify(source));
       } catch {}

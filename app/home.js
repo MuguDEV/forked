@@ -1,9 +1,9 @@
 // The overview and Library share the same course data and local reader state.
-function coverLabel(book) {
+function coverLabel(book, index = catalog.indexOf(book)) {
   return (
     (book.category || book.side).toUpperCase() +
     " / " +
-    String(catalog.indexOf(book) + 1).padStart(2, "0")
+    String(index + 1).padStart(2, "0")
   );
 }
 function previewPosition(book, last) {
@@ -70,63 +70,94 @@ function setupHome(select, enter, current) {
   const page = links[library ? 1 : train ? 2 : repertoire ? 3 : 0];
   page.setAttribute("aria-current", "page");
   document.title = page.textContent + " · Forked";
-  function listBooks() {
-    const q = normalizeTitle(get("findBook").value);
-    const list = get("bookList");
-    list.replaceChildren();
-    for (const b of catalog) {
-      const progress = isLayoutBook(b) ? layoutProgress(b) : null;
-      const key = packKey(b.id),
-        total =
-          progress?.total ?? b.chapters.reduce((n, c) => n + c.lines.length, 0);
-      const done =
-        progress?.count ?? Object.keys(read(key + ".done", {})).length;
-      const status =
-        done === total
-          ? "Completed"
-          : done || progress?.last || read(key + ".last", null)
-            ? "In progress"
-            : "New";
-      if (
-        !normalizeTitle(b.title + " " + b.author).includes(q) ||
-        (get("bySide").value && get("bySide").value !== b.side) ||
-        (get("byProgress").value && get("byProgress").value !== status)
-      )
-        continue;
-      const item = document.createElement("section");
-      const cover = document.querySelector(".feature .jacket").cloneNode(true);
-      cover.className = "jacket tone" + b.cover.tone;
-      cover.querySelector("span").textContent = coverLabel(b);
-      cover.querySelector("b").textContent = b.title;
-      cover.querySelector("em").textContent = b.author;
-      cover.setAttribute("aria-label", "Open " + b.title);
-      cover.onclick = () => select(b);
-      const caption = document.createElement("p");
-      caption.textContent =
-        status +
-        " · " +
-        done +
-        " / " +
-        total +
-        (progress ? " lessons" : " lines");
-      item.append(cover, caption);
-      list.append(item);
-    }
-    const count = list.childElementCount;
-    get("resultCount").textContent = count
-      ? count + (count === 1 ? " book" : " books")
-      : "No matching books. Try another title or clear the filters.";
-  }
   if (library) {
-    for (const id of ["findBook", "bySide", "byProgress"])
-      get(id).oninput = listBooks;
-    listBooks();
+    const list = get("bookList"),
+      query = get("findBook"),
+      side = get("bySide"),
+      progress = get("byProgress");
+    const entries = catalog.map((book, index) => {
+      const lessonState = isLayoutBook(book) ? layoutProgress(book) : null;
+      const key = revisionKey(book);
+      const total =
+        lessonState?.total ??
+        book.chapters.reduce((n, chapter) => n + chapter.lines.length, 0);
+      const done =
+        lessonState?.count ?? Object.keys(read(key + ".done", {})).length;
+      const started =
+        done ||
+        lessonState?.last ||
+        (!lessonState && read(key + ".last", null));
+      return {
+        book,
+        index,
+        search: normalizeTitle(book.title + " " + book.author),
+        total,
+        done,
+        status: done === total ? "Completed" : started ? "In progress" : "New",
+      };
+    });
+    const originalCover = document.querySelector(".feature .jacket");
+    const more = get("moreBooks");
+    let filtered = [],
+      shown = 0;
+    function showNextPage() {
+      for (const item of filtered.slice(shown, shown + 24)) {
+        const { book, index, status, done, total } = item;
+        const card = document.createElement("section");
+        const cover = originalCover.cloneNode(true);
+        cover.className = "jacket tone" + book.cover.tone;
+        cover.querySelector("span").textContent = coverLabel(book, index);
+        cover.querySelector("b").textContent = book.title;
+        cover.querySelector("em").textContent = book.author;
+        cover.setAttribute("aria-label", "Open " + book.title);
+        cover.onclick = () => select(book);
+        const caption = document.createElement("p");
+        caption.textContent =
+          status +
+          " · " +
+          done +
+          " / " +
+          total +
+          (isLayoutBook(book) ? " lessons" : " lines");
+        card.append(cover, caption);
+        if (book.id === "ruy-lopez") {
+          const link = document.createElement("a");
+          link.href = "#/ruy-lopez/lessons";
+          link.className = "book-lesson-link";
+          link.textContent = "Read lessons";
+          card.append(link);
+        }
+        list.append(card);
+      }
+      shown += 24;
+      more.hidden = shown >= filtered.length;
+    }
+    function filterBooks() {
+      const q = normalizeTitle(query.value);
+      filtered = entries.filter(
+        (item) =>
+          item.search.includes(q) &&
+          (!side.value || side.value === item.book.side) &&
+          (!progress.value || progress.value === item.status),
+      );
+      list.replaceChildren();
+      shown = 0;
+      const count = filtered.length;
+      get("resultCount").textContent = count
+        ? count + (count === 1 ? " book" : " books")
+        : "No matching books. Try another title or clear the filters.";
+      showNextPage();
+    }
+    for (const control of [query, side, progress])
+      control.oninput = filterBooks;
+    more.onclick = showNextPage;
+    filterBooks();
   }
   function schedule() {
     const now = Date.now(),
       cards = [];
     for (const b of catalog) {
-      const saved = read(packKey(b.id) + ".review", {});
+      const saved = read(revisionKey(b) + ".review", {});
       for (const [key, card] of Object.entries(saved.cards || {})) {
         const [c, l] = key.split("-").map(Number);
         if (b.chapters[c]?.lines[l]) cards.push({ b, c, l, ...card });

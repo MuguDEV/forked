@@ -1,5 +1,16 @@
-function setupRepertoire(enter) {
-  const { positions, byId } = buildPositions(catalog);
+async function setupRepertoire(enter) {
+  const picker = get("findPosition");
+  picker.onsubmit = (event) => event.preventDefault();
+  get("positionStatus").textContent = "Indexing positions…";
+  let index;
+  try {
+    index = await buildPositionsInBatches(catalog);
+  } catch (error) {
+    get("positionStatus").textContent =
+      "Could not index this library. " + error.message;
+    return;
+  }
+  const { positions, byId } = index;
   const tabs = [...get("repTabs").children],
     results = get("repResults"),
     status = get("positionStatus"),
@@ -108,7 +119,7 @@ function setupRepertoire(enter) {
   function focus(ref) {
     if (ref.type === "Exercise") game = new Chess(ref.fen);
     else {
-      game = new Chess();
+      game = ref.params.start ? new Chess(ref.params.start) : new Chess();
       ref.item.moves.slice(0, ref.n).forEach((move) => game.move(move));
     }
     query.value = "";
@@ -117,6 +128,8 @@ function setupRepertoire(enter) {
   }
   function open(ref) {
     if (ref.type === "Exercise") openExercise(ref.book, ref.item);
+    else if (ref.type === "Lesson")
+      location.hash = "#/" + ref.book.id + "/" + ref.params.lesson;
     else enter(ref.params, ref.book);
   }
   function source(ref, container, mode, index) {
@@ -307,16 +320,27 @@ function setupRepertoire(enter) {
       else el("b", move, head);
       const list = el("div", "", group);
       list.hidden = matches.length > 4;
+      let shown = 0;
       const toggle = button(
         refs.length + (refs.length === 1 ? " source" : " sources"),
         () => {
           list.hidden = !list.hidden;
           toggle.setAttribute("aria-expanded", String(!list.hidden));
+          if (!list.hidden && !shown) appendSources();
         },
         head,
       );
       toggle.setAttribute("aria-expanded", String(!list.hidden));
-      refs.forEach((ref) => source(ref, list, "explore"));
+      function appendSources() {
+        list.querySelector("button.more-sources")?.remove();
+        for (const ref of refs.slice(shown, shown + 24))
+          source(ref, list, "explore");
+        shown += 24;
+        if (shown < refs.length)
+          button("Show more sources", appendSources, list).className =
+            "more-sources";
+      }
+      if (!list.hidden) appendSources();
     }
   }
   tabs.forEach(

@@ -118,9 +118,9 @@ function setupLayoutStudio(select) {
       status(error.message);
     }
   };
-  get("layoutDraftInstall").onclick = () => {
+  get("layoutDraftInstall").onclick = async () => {
     try {
-      if (!installBook(validate(draft.book))) return;
+      if (!(await installBook(validate(draft.book)))) return;
       dialog.close();
       select(draft.book);
     } catch (error) {

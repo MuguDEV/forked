@@ -10,6 +10,7 @@ const names = [
   "app/book-model",
   "app/packages",
   "app/book-archive",
+  "app/ruy-layout",
   "app/positions",
   "app/daily",
   "books/ruy-lopez",
@@ -23,7 +24,12 @@ const names = [
   "app/audit",
   "app/layout-verify",
 ];
-const runtime = vm.createContext({ console, TextDecoder, Uint8Array });
+const runtime = vm.createContext({
+  console,
+  TextDecoder,
+  Uint8Array,
+  structuredClone,
+});
 for (const name of names)
   vm.runInContext(
     fs.readFileSync(path.join(root, name + ".js"), "utf8"),
@@ -31,7 +37,7 @@ for (const name of names)
     { filename: name },
   );
 const api = vm.runInContext(
-  "({layoutVerification,layoutDraftSource,createLayoutDraft,applyLessonNote,lessonAuthorPrompt,assembleBook,encodeBookArchive,decodeBookArchive,dailyQueue,dayKey,nextReview,resolveDaily,buildPositions,positionKey,packageBook,migrateProgress,catalog,originalIndex,validate,audit,markdownSource,draft,Chess})",
+  "({migrateRuyLayout,layoutVerification,layoutDraftSource,createLayoutDraft,applyLessonNote,lessonAuthorPrompt,assembleBook,encodeBookArchive,decodeBookArchive,dailyQueue,dayKey,nextReview,resolveDaily,buildPositions,positionKey,packageBook,migrateProgress,catalog,originalIndex,validate,audit,markdownSource,draft,Chess})",
   runtime,
 );
 module.exports = api;

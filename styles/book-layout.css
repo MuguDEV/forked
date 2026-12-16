@@ -450,3 +450,21 @@
   min-height: 1.4em;
   margin: 10px 0;
 }
+.book-block .book-move-note {
+  margin-top: 12px;
+  line-height: 1.55;
+}
+#shelf #moreBooks {
+  margin: 24px auto 0;
+  width: auto;
+}
+#shelf #bookList .book-lesson-link {
+  display: inline-block;
+}
+@media (max-width: 380px) {
+  .book-reader-header {
+    flex-wrap: wrap;
+    height: auto;
+    min-height: 56px;
+  }
+}

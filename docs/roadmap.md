@@ -21,6 +21,7 @@ node tests/daily.browser.cjs
 node tests/book-layout.browser.cjs
 node tests/layout-studio.browser.cjs
 node tests/book-editor.browser.cjs
+node tests/migration-library.browser.cjs
 node scripts/check.cjs
 ```
 
@@ -50,7 +51,7 @@ Test hints, retries, skipped positions, date changes and reloads. One attempt mu
 
 ## 5. Build a private authoring workspace
 
-Phases 5A and 5B establish the [book model, compiler and renderer](../sdk/README.md). The first release supports named positions, flexible lesson layouts, book navigation, quizzes, replay and existing exercises. Phase 5C adds shareable lesson URLs, browser history navigation, and collapsible contents on narrow screens. Phase 5D adds piece, square and arrow exercises. Phase 5E adds .forked ZIP import, export and command-line builds. Phase 5F adds Markdown draft generation, board previews and a reviewed AI note workflow. Phase 5G adds package verification reports with source comparison, exercise checks in Stockfish and editorial findings. Phase 5H adds a visual editor for arranging lessons, editing resources and exporting revisions. The next milestones cover repertoire migration and large-library optimization.
+Phases 5A and 5B establish the [book model, compiler and renderer](../sdk/README.md). The first release supports named positions, flexible lesson layouts, book navigation, quizzes, replay and existing exercises. Phase 5C adds shareable lesson URLs, browser history navigation, and collapsible contents on narrow screens. Phase 5D adds piece, square and arrow exercises. Phase 5E adds .forked ZIP import, export and command-line builds. Phase 5F adds Markdown draft generation, board previews and a reviewed AI note workflow. Phase 5G adds package verification reports with source comparison, exercise checks in Stockfish and editorial findings. Phase 5H adds a visual editor for arranging lessons, editing resources and exporting revisions. Phase 5I adds the bundled Ruy Lopez lesson edition alongside its repertoire reader. Phase 5J moves larger collections to IndexedDB and bounds the initial render and indexing work.
 
 Follow the [course workflow](workflow.md). Import Marker Markdown with page boundaries and diagram references. Display source, generated explanation and board together. Separate author recommendations, AI teaching notes and Stockfish alternatives. Record engine settings and review decisions.
 

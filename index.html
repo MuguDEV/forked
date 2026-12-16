@@ -103,6 +103,7 @@
           </div>
           <p id="resultCount" role="status"></p>
           <div id="bookList"></div>
+          <button id="moreBooks" class="cta" hidden>Show more books</button>
         </section>
         <section id="training" hidden>
           <h1>Train</h1>
@@ -132,6 +133,9 @@
               </div>
               <progress id="completion"></progress>
               <div class="row heroActions">
+                <a id="readLessons" class="book-lesson-link" hidden
+                  >Read lessons</a
+                >
                 <button class="enter"></button
                 ><button id="drill">Practice</button
                 ><button id="checks">View checks</button>
@@ -563,6 +567,8 @@
     <script src="app/layout-verify-view.js"></script>
     <script src="app/book-editor-fields.js"></script>
     <script src="app/book-editor.js"></script>
+    <script src="app/ruy-layout.js"></script>
+    <script src="app/library-store.js"></script>
     <script src="app/shelf.js"></script>
     <script src="app/bootstrap.js"></script>
   </body>

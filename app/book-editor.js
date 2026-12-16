@@ -162,13 +162,13 @@ function showBookEditor(initialBook = null, lessonId = null, reference = null) {
   function structural(edit, navigate) {
     if (canDiscard()) commit(edit, navigate);
   }
-  function ready(action) {
+  async function ready(action) {
     if (pending) {
       message("Apply the current form before continuing.");
       return;
     }
     try {
-      action();
+      await action();
     } catch (error) {
       message(error.message);
     }
@@ -272,10 +272,16 @@ function showBookEditor(initialBook = null, lessonId = null, reference = null) {
         message("Draft archive exported.");
       }),
     );
-    bookButton("Install revision", actions, () =>
-      ready(() => {
+    bookButton("Install revision", actions, (event) =>
+      ready(async () => {
         const candidate = validate(structuredClone(book));
-        if (!installBook(candidate)) return;
+        event.currentTarget.disabled = true;
+        const button = event.currentTarget;
+        try {
+          if (!(await installBook(candidate))) return;
+        } finally {
+          button.disabled = false;
+        }
         editorSession = null;
         dialog.close();
         const hash = "#/" + book.id + "/" + lessonOf(book).id;

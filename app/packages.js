@@ -245,9 +245,25 @@ function installBook(b) {
     localStorage.getItem(libraryKey) === librarySnapshot,
     "Library changed in another tab. Reload before importing.",
   );
+  const originalSnapshot = librarySnapshot;
+  const serialized =
+    originalSnapshot === libraryDatabaseMarker ? null : JSON.stringify(copy);
+  const useDatabase =
+    serialized === null ||
+    (typeof indexedDB !== "undefined" &&
+      serialized.length > largeLibraryThreshold);
   const written = [];
+  const backups = [];
+  function rollback(error) {
+    for (const key of written) localStorage.removeItem(key);
+    throw error;
+  }
   try {
     for (const [key, value] of writes) {
+      if (useDatabase && key.endsWith(".backup")) {
+        backups.push([key, value]);
+        continue;
+      }
       ensure(
         localStorage.getItem(key) === null,
         "A backup already exists. Update stopped.",
@@ -255,22 +271,31 @@ function installBook(b) {
       localStorage.setItem(key, JSON.stringify(value));
       written.push(key);
     }
-    const serialized = JSON.stringify(copy);
+    if (useDatabase)
+      return writeLibraryDatabase(copy, b, backups, originalSnapshot).then(
+        () => {
+          librarySnapshot = libraryDatabaseMarker;
+          return finish();
+        },
+        rollback,
+      );
     localStorage.setItem(libraryKey, serialized);
     librarySnapshot = serialized;
-  } catch (e) {
-    for (const key of written) localStorage.removeItem(key);
-    throw e;
+    return finish();
+  } catch (error) {
+    return rollback(error);
   }
-  if (old) {
-    uploads[i] = b;
-    catalog[catalog.indexOf(old)] = b;
-    cachedSources.delete(old.id);
-  } else {
-    uploads.push(b);
-    catalog.push(b);
+  function finish() {
+    if (old) {
+      uploads[i] = b;
+      catalog[catalog.indexOf(old)] = b;
+      cachedSources.delete(old.id);
+    } else {
+      uploads.push(b);
+      catalog.push(b);
+    }
+    return true;
   }
-  return true;
 }
 
 // Exercises start directly from a diagram, independently of the repertoire tree.

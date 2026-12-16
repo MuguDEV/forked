@@ -16,6 +16,22 @@ Choose a chapter, resume study or start practice. Move pieces by clicking or dra
 
 Practice plays the opponent's replies. Review schedules practice, Journal records missed moves and hints, and Analyze compares a legal candidate with the selected line. Analysis uses Stockfish 17.1 Lite at depth 13.
 
+## Ruy Lopez lesson edition
+
+Choose **Read lessons** on Home or on the Library card. The lesson edition includes 18 chapter introductions, all 95 repertoire lines with move notes, three annotated games and six exercises. Existing completed repertoire lines appear completed in the lesson edition. **Repertoire board** returns to the existing Study, Practice and review tools and their saved position.
+
+Export the lesson edition from its reader or build it from the bundled data.
+
+    node scripts/migrate-ruy-lopez.cjs --archive > ruy-lopez.forked
+
+Both readers use the same bundled book identity.
+
+## Large libraries
+
+Library displays 24 covers at a time. Search and filters cover the full installed collection. Repertoire shares replayed move transitions, indexes in small batches and expands matched sources 24 at a time.
+
+When a successful import grows the package collection past roughly 750,000 JSON characters, the app copies installed books into IndexedDB and switches the library pointer. Later updates write the changed book and retain a backup there. Progress stays in its existing browser storage. Browser quota still applies, and the current collection is read into memory when opening Forked. Export copies before clearing site data or moving to another browser.
+
 ## Book packages
 
 For books organized around concepts, game replay, diagrams and exercises, use the [Forked book SDK](sdk/README.md). It includes a split-file example, a compiler and the declarative lesson contract. Import the compiled .forked archive or JSON from Library. The layout reader can export the book as a .forked archive.

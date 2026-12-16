@@ -51,9 +51,17 @@ const renderBookBlock = Object.freeze({
       draw();
     });
     next.setAttribute("aria-label", "Next move");
+    const moveNote = block.notes?.length
+      ? bookElement("p", "", parent, "book-move-note")
+      : null;
+    moveNote?.setAttribute("aria-live", "polite");
     controls.hidden = !block.moves.length;
     function draw() {
       drawDiagram();
+      if (moveNote) {
+        moveNote.textContent = block.notes[ply - 1] || "";
+        moveNote.hidden = !moveNote.textContent;
+      }
       previous.disabled = ply === 0;
       next.disabled = ply === block.moves.length;
       label.textContent =
@@ -98,7 +106,12 @@ function showLayoutBook(book, linkedId) {
   const back = bookElement("a", "‹ Library", header);
   back.href = "#/library";
   bookElement("strong", book.title, header);
-  bookButton("Edit book", header, () => showBookEditor(book, current.id));
+  if (book.id === "ruy-lopez") {
+    const practice = bookElement("a", "Repertoire board", header);
+    practice.href = "#ruy-lopez";
+  }
+  if (book.id !== "ruy-lopez")
+    bookButton("Edit book", header, () => showBookEditor(book, current.id));
   bookButton("Verify", header, () =>
     showLayoutVerification(book, null, (id) => {
       location.hash = "#/" + book.id + "/" + id;
@@ -134,6 +147,9 @@ function showLayoutBook(book, linkedId) {
   navigation.setAttribute("aria-label", "Book contents");
   const lessonView = bookElement("section", undefined, content, "book-lesson");
   const state = layoutProgress(book);
+  const practiceState = editionPracticeState(book);
+  const completedLesson = (id) =>
+    state.done.includes(id) || practiceState.done.includes(id);
   const lessons = book.sections.flatMap((section) => section.lessons);
   const byId = new Map(lessons.map((lesson) => [lesson.id, lesson]));
   const compact = matchMedia("(max-width: 750px)");
@@ -143,7 +159,8 @@ function showLayoutBook(book, linkedId) {
   });
 
   const lessonUrl = (lesson) => "#/" + book.id + "/" + lesson.id;
-  const resume = byId.get(state.last) || lessons[0];
+  const resume =
+    byId.get(state.last) || byId.get(practiceState.last) || lessons[0];
   let current = resume;
 
   function lessonLink(label, parent, lesson, className) {
@@ -164,7 +181,7 @@ function showLayoutBook(book, linkedId) {
   }
   function renderContents() {
     const completed = lessons.filter((lesson) =>
-      state.done.includes(lesson.id),
+      completedLesson(lesson.id),
     ).length;
     summary.textContent =
       "Contents · " + completed + " / " + lessons.length + " complete";
@@ -173,7 +190,7 @@ function showLayoutBook(book, linkedId) {
       bookElement("h2", section.title, navigation);
       for (const lesson of section.lessons) {
         const entry = lessonLink(
-          (state.done.includes(lesson.id) ? "✓ " : "") + lesson.title,
+          (completedLesson(lesson.id) ? "✓ " : "") + lesson.title,
           navigation,
           lesson,
         );
@@ -247,7 +264,7 @@ function showLayoutBook(book, linkedId) {
         book,
       );
     const actions = bookElement("div", undefined, lessonView, "book-actions");
-    const complete = state.done.includes(current.id);
+    const complete = completedLesson(current.id);
     const mark = bookButton(
       complete ? "✓ Completed" : "Mark complete",
       actions,
@@ -281,6 +298,7 @@ function showLayoutBook(book, linkedId) {
     if (focus) title.focus();
   }
   function open(id, focus = true) {
+    if (book.id === "ruy-lopez" && id === "lessons") id = undefined;
     const missing = id && !byId.has(id);
     current = id ? byId.get(id) || byId.get(state.last) || resume : resume;
     if (!missing) {
@@ -291,6 +309,9 @@ function showLayoutBook(book, linkedId) {
     document.title = current.title + " · " + book.title + " · Forked";
     render(focus, missing);
   }
-  open(linkedId, Boolean(linkedId));
+  open(
+    book.id === "ruy-lopez" && linkedId === "lessons" ? undefined : linkedId,
+    Boolean(linkedId),
+  );
   return open;
 }

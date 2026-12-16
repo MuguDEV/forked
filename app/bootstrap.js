@@ -23,7 +23,8 @@ async function boot() {
   ])
     await loadPart("app/" + name + ".js");
 }
-if (active && !isLayoutBook(active))
-  boot().catch(() =>
-    alert("Extract all files from the ZIP before opening Forked."),
-  );
+libraryReady
+  .then(() => {
+    if (active && !isLayoutBook(active)) return boot();
+  })
+  .catch(() => alert("Could not start the Forked reader."));
