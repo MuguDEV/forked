@@ -2,6 +2,7 @@
 function markdownSource(raw) {
   const pages = [""],
     pageLabels = [1],
+    lineMaps = [[]],
     warnings = [];
   let foundMarker = false,
     page = 0,
@@ -14,10 +15,16 @@ function markdownSource(raw) {
     let text = original.trim();
     const marker = text.match(/^\{(\d+)\}-{8,}$/);
     if (marker) {
-      if (foundMarker || pages[page].trim()) pages[++page] = "";
+      if (foundMarker || pages[page].trim()) {
+        pages[++page] = "";
+        lineMaps[page] = [];
+      }
       foundMarker = true;
       pageLabels[page] = Number(marker[1]) + 1;
-      if (heading && !sawIndex) pages[page] += heading + "\n";
+      if (heading && !sawIndex) {
+        pages[page] += heading + "\n";
+        lineMaps[page].push(i);
+      }
       continue;
     }
     const warn = (reason) =>
@@ -57,10 +64,13 @@ function markdownSource(raw) {
       continue;
     }
     pages[page] += text + "\n";
+    lineMaps[page].push(i);
   }
   const parsed = extract(pages);
-  for (const row of parsed.rows)
+  for (const row of parsed.rows) {
+    row.sourceLine = lineMaps[row.sourcePage - 1][row.lineIndex] + 1;
     row.sourcePage = pageLabels[row.sourcePage - 1];
+  }
   for (const row of [...parsed.issues, ...parsed.normal])
     row.page = pageLabels[row.page - 1];
   parsed.issues.push(...warnings);

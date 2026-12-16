@@ -19,6 +19,7 @@ const names = [
   "app/extract",
   "app/markdown",
   "app/generate",
+  "app/layout-draft",
   "app/audit",
 ];
 const runtime = vm.createContext({ console, TextDecoder, Uint8Array });
@@ -29,7 +30,7 @@ for (const name of names)
     { filename: name },
   );
 const api = vm.runInContext(
-  "({assembleBook,encodeBookArchive,decodeBookArchive,dailyQueue,dayKey,nextReview,resolveDaily,buildPositions,positionKey,packageBook,migrateProgress,catalog,originalIndex,validate,audit,markdownSource,draft,Chess})",
+  "({createLayoutDraft,applyLessonNote,lessonAuthorPrompt,assembleBook,encodeBookArchive,decodeBookArchive,dailyQueue,dayKey,nextReview,resolveDaily,buildPositions,positionKey,packageBook,migrateProgress,catalog,originalIndex,validate,audit,markdownSource,draft,Chess})",
   runtime,
 );
 module.exports = api;

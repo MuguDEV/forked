@@ -246,6 +246,7 @@ function shelf() {
           : "No results. Try a different search.";
   }
   setupStudio(() => select(catalog.at(-1)));
+  setupLayoutStudio(select);
   draw();
   setupHome(select, enter, book);
   get("search").oninput = draw;

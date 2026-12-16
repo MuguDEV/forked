@@ -210,6 +210,7 @@
           <button onclick="get('toolsMenu').close()">✕</button>
         </div>
         <div id="switcher"></div>
+        <button id="createLayout">Build a book from Markdown</button>
         <button id="create">Create from Markdown, PDF or PGN</button
         ><button id="add">Import a course</button
         ><button id="export">Export book package (JSON)</button
@@ -218,6 +219,108 @@
           Courses and practice history stay in this browser. Keep a copy of each
           course before moving the folder.
         </p>
+      </dialog>
+      <dialog
+        id="layoutStudio"
+        class="wide"
+        aria-labelledby="layoutStudioTitle"
+      >
+        <div class="row cap">
+          <h2 id="layoutStudioTitle">Book studio</h2>
+          <button
+            aria-label="Close studio"
+            onclick="get('layoutStudio').close()"
+          >
+            ✕
+          </button>
+        </div>
+        <form id="layoutDraftForm">
+          <div class="layout-studio-fields">
+            <label
+              >Title<input id="layoutDraftTitle" required maxlength="120"
+            /></label>
+            <label
+              >Author or source<input
+                id="layoutDraftAuthor"
+                required
+                maxlength="120"
+            /></label>
+            <label
+              >Book ID<input
+                id="layoutDraftId"
+                required
+                pattern="[a-z0-9][a-z0-9\-]{0,63}"
+                placeholder="my-chess-book"
+            /></label>
+            <label
+              >Book type<select id="layoutDraftCategory">
+                <option value="mixed">Mixed</option>
+                <option value="opening">Opening</option>
+                <option value="strategy">Strategy</option>
+                <option value="endgame">Endgame</option>
+                <option value="tactics">Tactics</option>
+                <option value="games">Games</option>
+                <option value="calculation">Calculation</option>
+                <option value="fundamentals">Fundamentals</option>
+              </select></label
+            >
+          </div>
+          <label
+            >Marker Markdown file<input
+              type="file"
+              id="layoutDraftFile"
+              accept=".md,.markdown,.txt"
+          /></label>
+          <label
+            >Or paste Markdown<textarea
+              id="layoutDraftText"
+              rows="4"
+              placeholder="# Endgame&#10;FEN: 8/k1P5/2K5/8/8/8/8/8 w - - 0 1&#10;Line: c8=R Ka6"
+            ></textarea>
+          </label>
+          <p>
+            Use numbered moves or add a FEN below a diagram. A Line after a FEN
+            is optional.
+          </p>
+          <button id="layoutDraftBuild" class="cta">Generate draft</button>
+        </form>
+        <p id="layoutDraftStatus" role="status"></p>
+        <div id="layoutDraftReview" hidden>
+          <div id="layoutDraftWarnings"></div>
+          <label>Review lesson<select id="layoutDraftLesson"></select></label>
+          <p id="layoutDraftSource"></p>
+          <div class="layout-studio-preview">
+            <div id="layoutDraftBoard"></div>
+            <div>
+              <p id="layoutDraftExplanation"></p>
+              <details>
+                <summary>Write a note with your AI assistant</summary>
+                <p>
+                  Copy the prompt to your assistant. Paste its JSON response
+                  below and check the note against the board.
+                </p>
+                <label
+                  >Prompt<textarea
+                    id="layoutDraftPrompt"
+                    readonly
+                    rows="6"
+                  ></textarea>
+                </label>
+                <label
+                  >Teaching note JSON<textarea
+                    id="layoutDraftNote"
+                    rows="5"
+                  ></textarea>
+                </label>
+                <button id="layoutDraftApply">Apply note</button>
+              </details>
+            </div>
+          </div>
+          <div class="row controls">
+            <button id="layoutDraftExport">Export draft .forked</button>
+            <button id="layoutDraftInstall">Open draft locally</button>
+          </div>
+        </div>
       </dialog>
       <dialog id="studio" class="wide">
         <div class="row cap">
@@ -441,6 +544,8 @@
     <script src="app/book-archive.js"></script>
     <script src="app/book-board.js"></script>
     <script src="app/book-renderer.js"></script>
+    <script src="app/layout-draft.js"></script>
+    <script src="app/layout-studio.js"></script>
     <script src="app/shelf.js"></script>
     <script src="app/bootstrap.js"></script>
   </body>

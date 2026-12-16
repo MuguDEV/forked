@@ -46,8 +46,8 @@ function extract(pages) {
         .size
     : 0;
   outer: for (let page = Math.max(0, first); page < pages.length; page++) {
-    for (let raw of pages[page].split(/\r?\n/)) {
-      raw = raw.trim();
+    for (const [lineIndex, lineText] of pages[page].split(/\r?\n/).entries()) {
+      const raw = lineText.trim();
       if (first >= 0 && /^(index of names|table of contents)$/i.test(raw))
         break outer;
       if (!raw || /^\d+$/.test(raw) || /^index of/i.test(raw)) continue;
@@ -105,6 +105,7 @@ function extract(pages) {
             moves: path,
             page: ref,
             sourcePage: page + 1,
+            lineIndex,
             raw,
           });
         } catch (e) {

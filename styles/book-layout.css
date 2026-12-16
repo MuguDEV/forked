@@ -288,3 +288,30 @@
   border-top: 9px solid transparent;
   border-bottom: 9px solid transparent;
 }
+.layout-studio-fields,
+.layout-studio-preview {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.layout-studio-preview {
+  margin-bottom: 18px;
+  align-items: start;
+}
+.layout-studio-preview details {
+  padding: 12px;
+}
+#layoutDraftBoard .book-board-controls {
+  gap: 4px;
+}
+#layoutDraftExplanation {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin-top: 0;
+}
+@media (max-width: 650px) {
+  .layout-studio-fields,
+  .layout-studio-preview {
+    grid-template-columns: 1fr;
+  }
+}
