@@ -42,3 +42,7 @@ The browser accepts forked-1 JSON and migrates legacy tempo-1 course files on im
 ## Hosting
 
 GitHub Pages serves the root of the Main branch. The .nojekyll file preserves the static assets. Keep secrets, PDFs and raw Markdown out of this public tree. The app loads PDF.js and Stockfish on demand. Source and dependency licenses are linked in the app and LICENSES.txt.
+
+### First-time Pages setup
+
+After pushing the site, a repository administrator can open [Pages settings](https://github.com/MuguDEV/forked/settings/pages), choose **Deploy from a branch**, select **Main** and **/ (root)**, then save. Alternatively run `node scripts/pages.cjs --enable` from a computer signed into GitHub CLI with Pages administration permission. The script targets MuguDEV/forked only and leaves existing configurations unchanged. Run it without the flag to inspect status.

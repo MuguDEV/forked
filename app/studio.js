@@ -116,9 +116,13 @@ function showAudit(
     try {
       let f = get("reference").files[0];
       if (!f) return;
-      let src = /\.(md|markdown)$/i.test(f.name) ? markdownSource(await f.text()) : extract(
-        /\.pdf$/i.test(f.name) ? await pdfPages(f, status) : [await f.text()],
-      );
+      let src = /\.(md|markdown)$/i.test(f.name)
+        ? markdownSource(await f.text())
+        : extract(
+            /\.pdf$/i.test(f.name)
+              ? await pdfPages(f, status)
+              : [await f.text()],
+          );
       ensure(src.rows.length, "No supported lines in this source.");
       if (!d.open) return;
       cachedSources.set(b.id, src);
@@ -188,7 +192,9 @@ function setupStudio(draw) {
         : get("pasted").value;
       if (f && /\.pgn$/i.test(f.name)) {
         source = pgnSource(raw, title, side);
-      } else if(f && /\.(md|markdown)$/i.test(f.name)) source=markdownSource(raw); else source = extract(raw === null ? await pdfPages(f, status) : [raw]);
+      } else if (f && /\.(md|markdown)$/i.test(f.name))
+        source = markdownSource(raw);
+      else source = extract(raw === null ? await pdfPages(f, status) : [raw]);
       b = draft(
         source,
         title,
