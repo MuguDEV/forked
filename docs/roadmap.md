@@ -14,6 +14,7 @@ npx playwright install chromium
 node --test tests/*.test.cjs
 node tests/reader.browser.cjs
 node tests/home.browser.cjs
+node tests/packages.browser.cjs
 node scripts/check.cjs
 ```
 
@@ -27,7 +28,9 @@ Start Home with the real cover, a resume button showing the saved chapter and li
 
 Check fresh, returning and completed states on mobile and desktop. Resume must restore the exact position. Hide empty sections and keep unavailable titles out of the collection.
 
-## 3. Make each book independent
+## 3. Independent book packages
+
+Implemented in [forked-2](packages.md). Imported courses support additive updates and reordering. The bundled course retains its original order and storage keys.
 
 Version the course format. Give books, chapters and lines stable IDs. Package the cover, introduction, lesson data, source references and verification report together. Migrate index-based progress with a backup and explicit mapping.
 

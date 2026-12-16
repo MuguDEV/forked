@@ -24,10 +24,14 @@ const details = (title, items) =>
       "</ol></details>"
     : "";
 const cachedSources = new Map([["ruy-lopez", originalIndex]]);
-function showAudit(
-  b,
-  source = cachedSources.get(b.id) || read("source." + b.id, null),
-) {
+function bookSource(b) {
+  return (
+    cachedSources.get(b.id) ||
+    b.reference ||
+    (b.revision === 1 ? read("source." + b.id, null) : null)
+  );
+}
+function showAudit(b, source = bookSource(b)) {
   const d = get("audit"),
     a = audit(b, source),
     s = a.sourceCheck;
@@ -311,17 +315,17 @@ function setupStudio(draw) {
     }
   }
   get("auditDraft").onclick = () => valid(() => showAudit(b, source));
-  get("exportDraft").onclick = () => valid(() => downloadBook(b));
+  get("exportDraft").onclick = () => valid(() => downloadBook(b, source));
   get("publish").onclick = () =>
     valid(() => {
       uniqueBook(b);
-      localStorage.setItem(libraryKey, JSON.stringify([...uploads, b]));
+      b.reference = portableReference(source);
+      installBook(b);
       try {
         localStorage.setItem("source." + b.id, JSON.stringify(source));
       } catch {}
       cachedSources.set(b.id, source);
-      uploads.push(b);
-      catalog.push(b);
+
       get("search").value = "";
       draw();
       box.close();

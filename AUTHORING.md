@@ -9,7 +9,7 @@ You can use this guide and the exported course JSON as attachments when asking a
 3. Choose a side, then Extract & generate. Review the source row, chapter plan and notes. Edit notes and plans in the preview. Export JSON to edit chapter questions, game studies or moves externally. Changing the source and regenerating replaces draft edits.
 4. Open View checks. Review the coverage, notation changes, legal replay, engine swings and wording alerts. Compare source allows another reference Markdown, PDF or TXT for this session. Exact matching uses chapter name, normalized complete move order and printed page. It cannot determine the author's intent. If the same extraction generated the draft and reference, matching confirms transfer only.
 5. Run Stockfish for positions without cached scores. Allow time for large books. Scores for new positions stay in memory until reload. Save report downloads the findings, FENs, scores and best lines in UCI notation. A shared move in multiple lines appears once in the engine data. An empty flag list does not certify strategy or narrative accuracy. Read the source and independently review before distribution.
-6. Open course stores the course and, when space permits, its extracted reference. Export a JSON backup separately. Course exports do not include the reference or review progress.
+6. Open course stores the course and, when space permits, its extracted reference. Export a JSON backup separately. Exports include a compact move index when available and a verification summary. Personal progress stays on the device.
 
 The generator uses chess rules, piece attacks and legal moves to draft short positional notes and recall questions. It does not infer strategic intentions from the author's prose. Use the following prompt for assisted editing.
 
@@ -21,9 +21,9 @@ For each chapter, start with a decision the player must make. Explain the oppone
 
 ## Format
 
-Use the exported course JSON as the editable template. Use Tools → Export course JSON to see a full example. Choose a distinct title and ID for each new book.
+Use the exported course JSON as the editable template. Use Tools → Export book package (JSON) to see a full example. Choose a distinct title and ID for each new book.
 
-- format is "forked-1". id is 1–64 lowercase letters, digits or hyphens. title and author are plain text.
+- For a new draft use "forked-1". Forked assigns stable IDs during import. For updates use the [forked-2 package guide](docs/packages.md). id is 1–64 lowercase letters, digits or hyphens. title and author are plain text.
 - side is "white" or "black". start counts half-moves skipped at the beginning of practice. Set it to 0 to learn from the very first move. For 1.e4 e5 2.Nf3 Nc6 3.Bb5, start 5 shows the board after Bb5. Opponent moves play automatically.
 - chapters is an ordered list. Each entry has name, plan, lesson and lines. A lesson contains title, idea, example, question and answer.
 - Each line has an array of SAN moves such as ["e4","c5","Nf3","d6"]. Use O-O for castling. Each line starts from the standard position, up to 400 half-moves. Optional notes correspond to those moves in order. Use null for a gap. Optional page is a printed page number.

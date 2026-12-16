@@ -303,6 +303,25 @@
   }
 }
 @media (max-width: 390px) {
-  #collection .collectionHeading h1 {font-size: 36px}
-  #shelf #importLibrary {padding: 12px}
+  #collection .collectionHeading h1 {
+    font-size: 36px;
+  }
+  #shelf #importLibrary {
+    padding: 12px;
+  }
+}
+#bookInfo {
+  margin: 0 0 24px;
+  color: var(--pine);
+  font-size: 13px;
+}
+#bookInfo summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+#bookInfo p {
+  line-height: 1.65;
+  max-width: 72ch;
+  color: var(--ink);
+  overflow-wrap: anywhere;
 }

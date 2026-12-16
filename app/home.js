@@ -73,7 +73,7 @@ function setupHome(select, enter, current) {
         continue;
       const item = document.createElement("section");
       const cover = document.querySelector(".feature .jacket").cloneNode(true);
-      cover.className = "jacket tone" + (catalog.indexOf(b) % 4);
+      cover.className = "jacket tone" + b.cover.tone;
       cover.querySelector("span").textContent = coverLabel(b);
       cover.querySelector("b").textContent = b.title;
       cover.querySelector("em").textContent = b.author;

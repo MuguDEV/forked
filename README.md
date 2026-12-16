@@ -14,6 +14,10 @@ Choose a chapter, resume study or start practice. Move pieces by clicking or dra
 
 Practice plays the opponent's replies. Review schedules practice, Journal records missed moves and hints, and Analyze compares a legal candidate with the selected line. Analysis uses Stockfish 17.1 Lite at depth 13.
 
+## Book packages
+
+Use Tools → Export book package (JSON) to save a versioned course with its cover style, introduction, lessons, source references and current verification summary. [Updating courses and preserving progress](docs/packages.md) covers the command line and browser workflow.
+
 ## Tools
 
 Tools contains course creation, imports, JSON export and downloadable PGN. Only your own explicit imports or creations add books. Each book requires its own title and ID. Use Library to switch books or search by author, title, playing side and progress. Study progress, personal courses, bookmarks and mistakes are kept locally by this browser. Exported JSON backs up the course only. Moving the folder or changing browsers can hide previous progress.

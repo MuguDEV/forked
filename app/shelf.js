@@ -1,18 +1,20 @@
 const uploads = read(libraryKey, []);
+let librarySnapshot = null;
+try {
+  librarySnapshot = localStorage.getItem(libraryKey);
+} catch {}
+uploads.forEach((b, i) => upgradeBook(b, i + 1));
 catalog.push(...uploads);
+window.addEventListener("storage", (event) => {
+  if (event.key === libraryKey) location.reload();
+});
 const active = catalog.find((b) => b.id === location.hash.slice(1));
 window.onhashchange = () => location.reload();
 function openBook(id) {
   location.hash = id;
 }
-function downloadBook(b) {
-  let a = document.createElement("a");
-  a.download = b.id + ".json";
-  a.href = URL.createObjectURL(
-    new Blob([JSON.stringify(b, null, 2)], { type: "application/json" }),
-  );
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+function downloadBook(b, source = bookSource(b)) {
+  saveFile(b.id + ".json", packageBook(b, source));
 }
 const normalizeTitle = (t) =>
   t
@@ -74,6 +76,9 @@ function shelf() {
     const jacket = document.querySelector(".jacket");
     jacket.querySelector("b").textContent = book.title;
     jacket.querySelector("em").textContent = book.author;
+    get("bookInfo").querySelector("p").textContent = book.introduction;
+    get("bookInfo").querySelector("summary").textContent =
+      "About this course · Revision " + book.revision;
     get("titleHome").textContent = book.title;
     get("authorHome").textContent = book.author;
     get("kicker").textContent = book.side.toUpperCase() + " REPERTOIRE";
@@ -94,7 +99,7 @@ function shelf() {
       get("positionCard").onclick =
         () => enter();
     previewPosition(book, last);
-    jacket.className = "jacket tone" + (catalog.indexOf(book) % 4);
+    jacket.className = "jacket tone" + book.cover.tone;
     jacket.querySelector("span").textContent = coverLabel(book);
     if (get("completion").value === lines.length)
       get("countDone").textContent += " · Complete";
@@ -253,10 +258,9 @@ function shelf() {
               )
             : JSON.parse(raw),
         );
-      uniqueBook(b);
-      localStorage.setItem(libraryKey, JSON.stringify([...uploads, b]));
-      uploads.push(b);
-      catalog.push(b);
+      // The attached report is historical. Use local evidence for all live checks.
+      delete b.verification;
+      if (!installBook(b)) return;
       get("search").value = "";
       select(b);
       get("importer").close();

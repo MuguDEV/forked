@@ -1,5 +1,5 @@
 catalog.push({
-  "format": "forked-1",
+  "format": "forked-2",
   "id": "ruy-lopez",
   "title": "Caruana’s Ruy Lopez",
   "author": "Fabiano Caruana",
@@ -54,7 +54,8 @@ catalog.push({
             "Black supports e5 and frees the c8 bishop. The pawn on d6 can become a target if the e-pawn moves.",
             "Support e4 and open the c1 bishop’s diagonal. You can delay d4 until the rest of your pieces are ready.",
             "Black challenges the bishop on b3. Consider whether exchanging helps Black open a useful file."
-          ]
+          ],
+          "id": "line-1-1"
         },
         {
           "moves": [
@@ -99,7 +100,8 @@ catalog.push({
             "Threaten to open the center while the b4 pawn sits far from the action. If Black takes with the knight, check f7 before taking back.",
             "The knight takes the central pawn. Before recapturing, look for forcing checks against f7.",
             "The book gives 10…Rxf7 11.Nxe5. Now the knight forks the rook on f7 and the knight on d4. What if the king takes instead? Stockfish gives 10…Kxf7 11.Nxe5+ Kg8 12.Qxd4. White recovers the knight with the black king exposed."
-          ]
+          ],
+          "id": "line-1-2"
         },
         {
           "moves": [
@@ -144,7 +146,8 @@ catalog.push({
             "Threaten to open the center while the b4 pawn sits far from the action. If Black takes with the knight, check f7 before taking back.",
             "Black opens the e-file by capturing on d4. Compare taking back immediately with pushing e5.",
             "Drive the knight away from f6. The extra tempo gives White time to recover material or finish development."
-          ]
+          ],
+          "id": "line-1-3"
         },
         {
           "moves": [
@@ -191,7 +194,8 @@ catalog.push({
             "Black supports e5 and frees the c8 bishop. The pawn on d6 can become a target if the e-pawn moves.",
             "Remove Black’s central pawn. Compare a piece recapture with a pawn recapture and check which files open for your rooks.",
             "The d-pawn restores Black’s presence on e5. The d-file is now a route for the heavy pieces."
-          ]
+          ],
+          "id": "line-1-4"
         },
         {
           "moves": [
@@ -242,7 +246,8 @@ catalog.push({
             "Black centralizes a knight with an attack on f3. Compare exchanging it with defending your knight.",
             "Plant the knight in the center. It attacks f7 and c6, so check whether Black can safely leave it there.",
             "The d-pawn restores Black’s presence on e5. The d-file is now a route for the heavy pieces."
-          ]
+          ],
+          "id": "line-1-5"
         },
         {
           "moves": [
@@ -287,7 +292,8 @@ catalog.push({
             "Support e4 and open the c1 bishop’s diagonal. You can delay d4 until the rest of your pieces are ready.",
             "Black supports e5 and frees the c8 bishop. The pawn on d6 can become a target if the e-pawn moves.",
             "Keep the c-pawn free and support e4. Once the rook leaves f1, the knight can head through f1 toward g3."
-          ]
+          ],
+          "id": "line-1-6"
         }
       ],
       "plan": "Challenge b5 with a4 before Black can launch the Marshall with …d5. If the pawn advances, look for play in the center.",
@@ -297,7 +303,8 @@ catalog.push({
         "example": "Compare 8…b4 9.d4 with 8…Bb7 9.d3. In the first case c4 is available and d4 becomes a possible outpost for Black. In the second, the bishop on b7 will see e4 when the knight moves. Support e4 first, then prepare Nbd2–f1–g3.",
         "question": "After …b4, which square did the b-pawn stop controlling?",
         "answer": "c4. A queen or knight can use it to attack e5 or a6. Black still controls c3, so developing the b1 knight needs care."
-      }
+      },
+      "id": "chapter-1"
     },
     {
       "name": "Anti-Classical",
@@ -349,7 +356,8 @@ catalog.push({
             "Remove Black’s central pawn. Compare a piece recapture with a pawn recapture and check which files open for your rooks.",
             "The d-pawn restores Black’s presence on e5. The d-file is now a route for the heavy pieces.",
             "Keep the c-pawn free and support e4. Once the rook leaves f1, the knight can head through f1 toward g3."
-          ]
+          ],
+          "id": "line-2-1"
         },
         {
           "moves": [
@@ -394,7 +402,8 @@ catalog.push({
             "Support a future d4 and clear c2 as a retreat for the bishop. The trade-off is that the b1 knight needs another route.",
             "The pawn takes c3 away from the knight but gives up c4. White can use that square for a knight or queen.",
             "Fix the pawn on a6 and take b6 away from Black’s pieces. The advanced pawn also needs protection, so check the a-file before moving the rook."
-          ]
+          ],
+          "id": "line-2-2"
         },
         {
           "moves": [
@@ -443,7 +452,8 @@ catalog.push({
             "Preserve the bishop pair and defend e4 along the c2–d3–e4 diagonal. The bishop can later point toward h7.",
             "Black brings the king to safety and the rook toward the center. Check whether …d5 is now possible.",
             "Attack the knight on a5. Use the time it needs to retreat to gain more space in the center."
-          ]
+          ],
+          "id": "line-2-3"
         },
         {
           "moves": [
@@ -492,7 +502,8 @@ catalog.push({
             "Preserve the bishop pair and defend e4 along the c2–d3–e4 diagonal. The bishop can later point toward h7.",
             "Black takes control of d4 and b4. Decide whether to keep the central tension or close the position.",
             "Remove the pawn that chased the bishop. Check the a-file for a rook exchange before making another pawn move."
-          ]
+          ],
+          "id": "line-2-4"
         },
         {
           "moves": [
@@ -541,7 +552,8 @@ catalog.push({
             "Preserve the bishop pair and defend e4 along the c2–d3–e4 diagonal. The bishop can later point toward h7.",
             "The pawn takes c3 away from the knight but gives up c4. White can use that square for a knight or queen.",
             "Challenge e5 and free the c1 bishop. Before recapturing on d4, check whether pushing e5 would attack a knight with tempo."
-          ]
+          ],
+          "id": "line-2-5"
         },
         {
           "moves": [
@@ -598,7 +610,8 @@ catalog.push({
             "Preserve the bishop pair and defend e4 along the c2–d3–e4 diagonal. The bishop can later point toward h7.",
             "The pawn takes c3 away from the knight but gives up c4. White can use that square for a knight or queen.",
             "Challenge e5 and free the c1 bishop. Before recapturing on d4, check whether pushing e5 would attack a knight with tempo."
-          ]
+          ],
+          "id": "line-2-6"
         },
         {
           "moves": [
@@ -659,7 +672,8 @@ catalog.push({
             "Remove the pawn that chased the bishop. Check the a-file for a rook exchange before making another pawn move.",
             "Black restores the pawn on b5. Check the now open a-file for rook exchanges.",
             "Support e4 and open the c1 bishop’s diagonal. You can delay d4 until the rest of your pieces are ready."
-          ]
+          ],
+          "id": "line-2-7"
         }
       ],
       "plan": "With Black’s pawn already on d6, a4 asks how Black will defend b5. Watch for a pin on f3.",
@@ -669,7 +683,8 @@ catalog.push({
         "example": "After 8…Bg4 9.c3 Na5 10.Bc2, distinguish 10…b4 11.d4 from 10…O-O 11.b4. In the second position the b-pawn can drive the knight off a5. In the first, Black’s b-pawn already occupies b4, so take space in the center.",
         "question": "Why put the bishop on c2?",
         "answer": "It keeps an eye on e4, stays out of the knight’s reach and leaves the b-pawn free to advance."
-      }
+      },
+      "id": "chapter-2"
     },
     {
       "name": "Chigorin Variation",
@@ -723,7 +738,8 @@ catalog.push({
             "Black takes control of d4 and b4. Decide whether to keep the central tension or close the position.",
             "Challenge e5 and free the c1 bishop. Before recapturing on d4, check whether pushing e5 would attack a knight with tempo.",
             "Black brings another knight toward the center. Watch for pressure on e5 or a jump to c5."
-          ]
+          ],
+          "id": "line-3-1"
         },
         {
           "moves": [
@@ -780,7 +796,8 @@ catalog.push({
             "Close the center and take c6 and e6 away from Black. With fewer central exchanges, the next battle is often on a wing.",
             "Black develops the bishop and connects the queenside pieces. Watch for a pawn break on that wing.",
             "Control c4 and make room for the bishop on b2. Check whether Black’s knight has a good retreat."
-          ]
+          ],
+          "id": "line-3-2"
         },
         {
           "moves": [
@@ -841,7 +858,8 @@ catalog.push({
             "Control c4 and make room for the bishop on b2. Check whether Black’s knight has a good retreat.",
             "The knight attacks d5 and defends c4. Look for a way to challenge the b5 pawn.",
             "Challenge b5. If Black pushes to b4, the pawn gives up control of c4. If Black holds the tension, axb5 can open the a-file for your rook."
-          ]
+          ],
+          "id": "line-3-3"
         }
       ],
       "plan": "The knight on a5 chases your bishop. Retreat to c2, where it supports e4 as you prepare d4.",
@@ -851,7 +869,8 @@ catalog.push({
         "example": "After 11…Qc7 12.d5, the pawn takes c6 away from the a5 knight. If it jumps to c4, 13.b3 sends it to b6 and 14.a4 opens a second front. After 11…Nd7, reassess the pressure on e5 before using the same plan.",
         "question": "What does b3 achieve besides attacking c4?",
         "answer": "It makes the c4 square harder to use again and prepares a queenside expansion without abandoning the closed center."
-      }
+      },
+      "id": "chapter-3"
     },
     {
       "name": "Breyer Variation",
@@ -921,7 +940,8 @@ catalog.push({
             "Black plans to develop the bishop on g7. That bishop can put pressure on the long diagonal toward a1.",
             "Challenge b5. If Black pushes to b4, the pawn gives up control of c4. If Black holds the tension, axb5 can open the a-file for your rook.",
             "The bishop takes the long diagonal. Watch the effect of central exchanges on d4."
-          ]
+          ],
+          "id": "line-4-1"
         },
         {
           "moves": [
@@ -988,7 +1008,8 @@ catalog.push({
             "Black plans to develop the bishop on g7. That bishop can put pressure on the long diagonal toward a1.",
             "Challenge b5. If Black pushes to b4, the pawn gives up control of c4. If Black holds the tension, axb5 can open the a-file for your rook.",
             "Black takes control of d4 and b4. Decide whether to keep the central tension or close the position."
-          ]
+          ],
+          "id": "line-4-2"
         }
       ],
       "plan": "Black’s knight heads from b8 to d7. Use the time to build a pawn center and reroute your own knight via f1.",
@@ -998,7 +1019,8 @@ catalog.push({
         "example": "After 10.d4 Nbd7 11.Nbd2 Bb7 12.Bc2 Re8, route the knight through f1 to g3. The bishop on c2 keeps e4 safe during the journey. After a4, …Bg7 adds long-range pressure while …c5 challenges d4 immediately.",
         "question": "Why move the rook to e1 first?",
         "answer": "It supports e4 and vacates f1. A knight can now cross the back rank without interrupting the rook’s work."
-      }
+      },
+      "id": "chapter-4"
     },
     {
       "name": "Zaitsev Variation",
@@ -1076,7 +1098,8 @@ catalog.push({
             "Black brings another knight toward the center. Watch for pressure on e5 or a jump to c5.",
             "Lift the rook along the cleared a-file. It can now move across the third rank to defend or join an attack.",
             "Black challenges e4 from the wing. Opening the f-file can activate a rook but can also expose the king."
-          ]
+          ],
+          "id": "line-5-1"
         },
         {
           "moves": [
@@ -1151,7 +1174,8 @@ catalog.push({
             "Black brings another knight toward the center. Watch for pressure on e5 or a jump to c5.",
             "Lift the rook along the cleared a-file. It can now move across the third rank to defend or join an attack.",
             "Black closes the queenside and controls b3, limiting the rook’s mobility."
-          ]
+          ],
+          "id": "line-5-2"
         }
       ],
       "plan": "The bishop on b7 bears down on e4. Support the center with Nbd2 and look for a rook lift via a3.",
@@ -1161,7 +1185,8 @@ catalog.push({
         "example": "After 13…exd4 14.cxd4 Nb4 15.Bb1, the bishop still protects e4. The move 16.d5 closes the center. Then 17.Ra3 uses the space created by a4 to bring a rook across the third rank. Check …c4, which controls b3, before choosing a route.",
         "question": "Why keep the bishop on b1?",
         "answer": "It escapes the attack while remaining on the b1–h7 diagonal. If the e-pawn advances later, the bishop can join a kingside attack."
-      }
+      },
+      "id": "chapter-5"
     },
     {
       "name": "Open Variation",
@@ -1209,7 +1234,8 @@ catalog.push({
             "Support the pawn on e5 and clear d1 for the rook. The queen and rook can now work on adjacent files.",
             "Black’s bishop points at f2. A well-timed d4 can attack the bishop while taking central space.",
             "Challenge the bishop on c5. Exchanging it would reduce the pressure on f2."
-          ]
+          ],
+          "id": "line-6-1"
         },
         {
           "moves": [
@@ -1254,7 +1280,8 @@ catalog.push({
             "Support the pawn on e5 and clear d1 for the rook. The queen and rook can now work on adjacent files.",
             "The knight eyes b3 and d3. White can use the time to bring a rook to d1.",
             "Place the rook opposite Black’s queen. The d5 pawn can become a target if the center opens."
-          ]
+          ],
+          "id": "line-6-2"
         },
         {
           "moves": [
@@ -1299,7 +1326,8 @@ catalog.push({
             "Support the pawn on e5 and clear d1 for the rook. The queen and rook can now work on adjacent files.",
             "Black clears the way to castle. White has time to reinforce e4 before starting queenside play.",
             "Place the rook opposite Black’s queen. The d5 pawn can become a target if the center opens."
-          ]
+          ],
+          "id": "line-6-3"
         }
       ],
       "plan": "Black takes e4 early. Strike with d4 to open the center while Black’s king is still on e8.",
@@ -1309,7 +1337,8 @@ catalog.push({
         "example": "Against …Bc5, Be3 challenges a bishop aiming at f2. Against …Nc5, Rd1 adds pressure to d5. In the Giri game after …Nxb3, cxb3 opened the c-file toward a real target on c6. The tempting axb3 opened a file too, but a6 was defended.",
         "question": "What should you ask before choosing a recapture?",
         "answer": "Name the first target on each newly opened file. If the rook would have nothing to attack, the open file alone is a poor reason for the move."
-      }
+      },
+      "id": "chapter-6"
     },
     {
       "name": "Berlin Defence",
@@ -1357,7 +1386,8 @@ catalog.push({
             "Take space with the d-pawn and protect the e5 square. The e-pawns have disappeared, so the open e-file gives your rook room to work.",
             "Black takes central space and controls c4 and e4. Look for pressure on the d-file as pieces come into play.",
             "Reinforce the d4 pawn so that your pieces are free to develop. White can now bring the b1 knight out through d2."
-          ]
+          ],
+          "id": "line-7-1"
         },
         {
           "moves": [
@@ -1402,7 +1432,8 @@ catalog.push({
             "Take space with the d-pawn and protect the e5 square. The e-pawns have disappeared, so the open e-file gives your rook room to work.",
             "Black takes central space and controls c4 and e4. Look for pressure on the d-file as pieces come into play.",
             "Develop with control over d5 and e4. This commits the knight to c3, so a later d4 will need piece support."
-          ]
+          ],
+          "id": "line-7-2"
         },
         {
           "moves": [
@@ -1443,7 +1474,8 @@ catalog.push({
             "Recover the knight and activate the rook. Watch for attacks on it along the fifth rank.",
             "Black brings the king to safety and the rook toward the center. Check whether …d5 is now possible.",
             "Develop with control over d5 and e4. This commits the knight to c3, so a later d4 will need piece support."
-          ]
+          ],
+          "id": "line-7-3"
         },
         {
           "moves": [
@@ -1486,7 +1518,8 @@ catalog.push({
             "Black brings the king to safety and the rook toward the center. Check whether …d5 is now possible.",
             "Take space with the d-pawn and protect the e5 square. The e-pawns have disappeared, so the open e-file gives your rook room to work.",
             "Black lines up the rook with e4. Check the pressure on the e-file before exchanging pawns."
-          ]
+          ],
+          "id": "line-7-4"
         },
         {
           "moves": [
@@ -1529,7 +1562,8 @@ catalog.push({
             "Black brings the king to safety and the rook toward the center. Check whether …d5 is now possible.",
             "Take space with the d-pawn and protect the e5 square. The e-pawns have disappeared, so the open e-file gives your rook room to work.",
             "Black prepares …Bb7 to challenge the rook on e5 along the long diagonal."
-          ]
+          ],
+          "id": "line-7-5"
         },
         {
           "moves": [
@@ -1572,7 +1606,8 @@ catalog.push({
             "Black brings the king to safety and the rook toward the center. Check whether …d5 is now possible.",
             "Take space with the d-pawn and protect the e5 square. The e-pawns have disappeared, so the open e-file gives your rook room to work.",
             "Black retreats to reorganize the knight. White has time to develop before Black challenges the center."
-          ]
+          ],
+          "id": "line-7-6"
         },
         {
           "moves": [
@@ -1617,7 +1652,8 @@ catalog.push({
             "Take space with the d-pawn and protect the e5 square. The e-pawns have disappeared, so the open e-file gives your rook room to work.",
             "Black attacks the rook on e5. Move it to a file where it can stay useful.",
             "Attack the e4 knight and line up the rook with the king on e8. After …Nd6 attacks your bishop, Nxe5 puts Black under pressure first."
-          ]
+          ],
+          "id": "line-7-7"
         }
       ],
       "plan": "Bring the rook to e1 to challenge the knight on e4. The bishop can retreat to f1 once the rook moves.",
@@ -1627,7 +1663,8 @@ catalog.push({
         "example": "After 7…Nf5 the knight on e5 can return to f3 to support d4. After 7…Nxe5 the rook recaptures instead. It is active but exposed, so watch for …Bf6 forcing it back to e1. Development matters more than holding the fifth rank.",
         "question": "Why is 7.Bf1 possible now?",
         "answer": "The rook moved from f1 to e1 on move five. The bishop goes directly from b5 through c4, d3 and e2."
-      }
+      },
+      "id": "chapter-7"
     },
     {
       "name": "Modern Arkhangelsk",
@@ -1665,7 +1702,8 @@ catalog.push({
             "Black’s bishop points at f2. A well-timed d4 can attack the bishop while taking central space.",
             "Support a future d4 and clear c2 as a retreat for the bishop. The trade-off is that the b1 knight needs another route.",
             "Black takes the e-pawn before castling. Open the center quickly to turn the exposed king into a target."
-          ]
+          ],
+          "id": "line-8-1"
         },
         {
           "moves": [
@@ -1708,7 +1746,8 @@ catalog.push({
             "Black saves the bishop and maintains the pressure on f2. White can develop while defending that square.",
             "Challenge the bishop on c5. Exchanging it would reduce the pressure on f2.",
             "Black pins the knight to the queen. Count the defenders of d4 before opening the center."
-          ]
+          ],
+          "id": "line-8-2"
         },
         {
           "moves": [
@@ -1755,7 +1794,8 @@ catalog.push({
             "Black brings the king to safety and the rook toward the center. Check whether …d5 is now possible.",
             "Keep the c-pawn free and support e4. Once the rook leaves f1, the knight can head through f1 toward g3.",
             "Black pins the knight to the queen. Count the defenders of d4 before opening the center."
-          ]
+          ],
+          "id": "line-8-3"
         },
         {
           "moves": [
@@ -1802,7 +1842,8 @@ catalog.push({
             "Black brings the king to safety and the rook toward the center. Check whether …d5 is now possible.",
             "Keep the c-pawn free and support e4. Once the rook leaves f1, the knight can head through f1 toward g3.",
             "Black aims the bishop toward e4. Even if the c6 knight blocks it now, moving that knight can uncover an attack."
-          ]
+          ],
+          "id": "line-8-4"
         },
         {
           "moves": [
@@ -1849,7 +1890,8 @@ catalog.push({
             "Black brings the king to safety and the rook toward the center. Check whether …d5 is now possible.",
             "Keep the c-pawn free and support e4. Once the rook leaves f1, the knight can head through f1 toward g3.",
             "Black denies White the g5 square. This gives White a moment to improve a less active piece."
-          ]
+          ],
+          "id": "line-8-5"
         },
         {
           "moves": [
@@ -1896,7 +1938,8 @@ catalog.push({
             "Black brings the king to safety and the rook toward the center. Check whether …d5 is now possible.",
             "Keep the c-pawn free and support e4. Once the rook leaves f1, the knight can head through f1 toward g3.",
             "Black lines up the rook with e4. Check the pressure on the e-file before exchanging pawns."
-          ]
+          ],
+          "id": "line-8-6"
         }
       ],
       "plan": "Black’s active bishop eyes f2. Build a center with c3 and d4 to gain time against it.",
@@ -1906,7 +1949,8 @@ catalog.push({
         "example": "After …d6 and d4, …Bb6 preserves the bishop. Be3 blocks its diagonal and develops with purpose. If Black castles, Nbd2 adds support to e4. If …Bg4 arrives first, count the defenders again with the f3 knight pinned.",
         "question": "Why develop the bishop before the b1 knight?",
         "answer": "A knight on d2 would block the c1 bishop. Moving the bishop to e3 first handles f2 and clears the back rank."
-      }
+      },
+      "id": "chapter-8"
     },
     {
       "name": "Averbakh Variation",
@@ -1950,7 +1994,8 @@ catalog.push({
             "Challenge e5 and free the c1 bishop. Before recapturing on d4, check whether pushing e5 would attack a knight with tempo.",
             "Black brings another knight toward the center. Watch for pressure on e5 or a jump to c5.",
             "The knight can reach c4 without blocking the c-pawn. On c4 it attacks d6 and e5."
-          ]
+          ],
+          "id": "line-9-1"
         },
         {
           "moves": [
@@ -1995,7 +2040,8 @@ catalog.push({
             "Use the knight to take on d4. It now controls c6 and f5, but a pawn advance to c5 could drive it away.",
             "Black develops the bishop and connects the queenside pieces. Watch for a pawn break on that wing.",
             "Take control of d5 with a pawn. Black will have to work harder to free the position with …d5."
-          ]
+          ],
+          "id": "line-9-2"
         }
       ],
       "plan": "Trading on c6 changes Black’s pawn structure. Follow up by opening the center with d4.",
@@ -2005,7 +2051,8 @@ catalog.push({
         "example": "After 8.d4 Nd7, Na3 keeps the c-pawn free and prepares Nc4 with pressure on d6. After 8…exd4 9.Nxd4 Bd7, c4 clamps down on d5. The right square for the knight depends on which central pawns remain.",
         "question": "Why avoid an automatic Nc3?",
         "answer": "A knight there blocks c4. In these positions the c-pawn can be the best piece for restricting Black’s central break."
-      }
+      },
+      "id": "chapter-9"
     },
     {
       "name": "Classical Defence",
@@ -2033,7 +2080,8 @@ catalog.push({
             "Support a future d4 and clear c2 as a retreat for the bishop. The trade-off is that the b1 knight needs another route.",
             "Black challenges e4 from the wing. Opening the f-file can activate a rook but can also expose the king.",
             "Challenge e5 and free the c1 bishop. Before recapturing on d4, check whether pushing e5 would attack a knight with tempo."
-          ]
+          ],
+          "id": "line-10-1"
         },
         {
           "moves": [
@@ -2062,7 +2110,8 @@ catalog.push({
             "Challenge e5 and free the c1 bishop. Before recapturing on d4, check whether pushing e5 would attack a knight with tempo.",
             "Black saves the bishop and maintains the pressure on f2. White can develop while defending that square.",
             "Remove Black’s central pawn. Compare a piece recapture with a pawn recapture and check which files open for your rooks."
-          ]
+          ],
+          "id": "line-10-2"
         },
         {
           "moves": [
@@ -2095,7 +2144,8 @@ catalog.push({
             "Drive the knight away from f6. The extra tempo gives White time to recover material or finish development.",
             "Black’s knight blocks the d-file and controls e3. Look for a chance to gain time by attacking it.",
             "Bring the king to safety and put the rook on f1. From there it can reach the open or half-open files in the center."
-          ]
+          ],
+          "id": "line-10-3"
         },
         {
           "moves": [
@@ -2128,7 +2178,8 @@ catalog.push({
             "Drive the knight away from f6. The extra tempo gives White time to recover material or finish development.",
             "The knight enters the center and attacks f2. Castling lets a rook help defend that pawn.",
             "Bring the king to safety and put the rook on f1. From there it can reach the open or half-open files in the center."
-          ]
+          ],
+          "id": "line-10-4"
         }
       ],
       "plan": "Prepare d4 with c3. The pawn advance hits the bishop on c5 and challenges e5 at once.",
@@ -2138,7 +2189,8 @@ catalog.push({
         "example": "After 4…Nf6 5.d4 Bb6, White can take on e5. If 5…exd4, look at 6.e5 before recapturing. The knight must move and White can castle while Black’s king is still in the center.",
         "question": "What changes when the bishop retreats to b6?",
         "answer": "The bishop still eyes f2, but the pawn on e5 no longer has time to capture on d4 before White acts."
-      }
+      },
+      "id": "chapter-10"
     },
     {
       "name": "Bird Variation",
@@ -2170,7 +2222,8 @@ catalog.push({
             "Bring the king to safety and put the rook on f1. From there it can reach the open or half-open files in the center.",
             "The knight attacks e4. Before defending automatically, check whether opening the e-file would leave Black’s king exposed.",
             "Drive the knight away from f6. The extra tempo gives White time to recover material or finish development."
-          ]
+          ],
+          "id": "line-11-1"
         },
         {
           "moves": [
@@ -2199,7 +2252,8 @@ catalog.push({
             "Bring the king to safety and put the rook on f1. From there it can reach the open or half-open files in the center.",
             "The pawn takes aim at the bishop on b5 and prepares …d5. Find a retreat that keeps pressure on f7.",
             "Keep pressure on f7 from a safer diagonal. Watch for …d5, which can block the bishop with tempo."
-          ]
+          ],
+          "id": "line-11-2"
         },
         {
           "moves": [
@@ -2228,7 +2282,8 @@ catalog.push({
             "Bring the king to safety and put the rook on f1. From there it can reach the open or half-open files in the center.",
             "Black asks the bishop to make a decision. Retreating keeps the bishop pair and may draw the b-pawn forward.",
             "Keep pressure on f7 from a safer diagonal. Watch for …d5, which can block the bishop with tempo."
-          ]
+          ],
+          "id": "line-11-3"
         },
         {
           "moves": [
@@ -2261,7 +2316,8 @@ catalog.push({
             "Keep pressure on f7 from a safer diagonal. Watch for …d5, which can block the bishop with tempo.",
             "Black wants to develop with tempo against e4. Play 7.e5! The knight has to move or Black must counter in the center. Caruana also examines 6…d6, which gives the c5-bishop pawn support before developing the knight.",
             "Drive the knight away from f6. The extra tempo gives White time to recover material or finish development."
-          ]
+          ],
+          "id": "line-11-4"
         },
         {
           "moves": [
@@ -2294,7 +2350,8 @@ catalog.push({
             "Keep pressure on f7 from a safer diagonal. Watch for …d5, which can block the bishop with tempo.",
             "Black supports e5 and frees the c8 bishop. The pawn on d6 can become a target if the e-pawn moves.",
             "Support e4 and open the c1 bishop’s diagonal. You can delay d4 until the rest of your pieces are ready."
-          ]
+          ],
+          "id": "line-11-5"
         },
         {
           "moves": [
@@ -2327,7 +2384,8 @@ catalog.push({
             "Keep pressure on f7 from a safer diagonal. Watch for …d5, which can block the bishop with tempo.",
             "Black attacks e4 and eyes f2. Defend the center while opening a diagonal for the c1 bishop.",
             "Support e4 and open the c1 bishop’s diagonal. You can delay d4 until the rest of your pieces are ready."
-          ]
+          ],
+          "id": "line-11-6"
         }
       ],
       "plan": "Exchange knights on d4 and castle. Watch for e5 to chase a knight from f6.",
@@ -2337,7 +2395,8 @@ catalog.push({
         "example": "If …Nf6 comes immediately, e5 gains time against the knight. After …c6 or …a6, Bc4 moves away and keeps pressure on f7. Against …Qh4, d3 protects e4 and lets the c1 bishop develop.",
         "question": "Why delay capturing d4?",
         "answer": "Black would like White to spend time recovering a pawn while the king is exposed. Castle and see whether the pawn can be attacked during development."
-      }
+      },
+      "id": "chapter-11"
     },
     {
       "name": "Schliemann Defence",
@@ -2365,7 +2424,8 @@ catalog.push({
             "Back up e4 so that …fxe4 can be answered with dxe4. White keeps a central pawn and opens a path for the c1 bishop.",
             "The knight attacks e4. Before defending automatically, check whether opening the e-file would leave Black’s king exposed.",
             "Accept the pawn challenge. The e-file is now clearer for a rook, but Black can develop the c8 bishop toward f5."
-          ]
+          ],
+          "id": "line-12-1"
         },
         {
           "moves": [
@@ -2396,7 +2456,8 @@ catalog.push({
             "The knight attacks e4. Before defending automatically, check whether opening the e-file would leave Black’s king exposed.",
             "Develop with control over d5 and e4. This commits the knight to c3, so a later d4 will need piece support.",
             "Black pins the c3 knight to the king. Castling would release the pin."
-          ]
+          ],
+          "id": "line-12-2"
         },
         {
           "moves": [
@@ -2425,7 +2486,8 @@ catalog.push({
             "Replace the lost e-pawn with the d-pawn. This opens the d-file and gives your bishop on c1 room to develop.",
             "The knight attacks e4. Before defending automatically, check whether opening the e-file would leave Black’s king exposed.",
             "Protect e4 while clearing d1. Watch for a knight jump that could attack the queen."
-          ]
+          ],
+          "id": "line-12-3"
         },
         {
           "moves": [
@@ -2458,7 +2520,8 @@ catalog.push({
             "Bring the king to safety and put the rook on f1. From there it can reach the open or half-open files in the center.",
             "Black takes the e-pawn before castling. Open the center quickly to turn the exposed king into a target.",
             "Back up the e-pawn with the rook. With e4 protected, Black has to take the idea of Bxc6 followed by Nxe5 seriously."
-          ]
+          ],
+          "id": "line-12-4"
         },
         {
           "moves": [
@@ -2495,7 +2558,8 @@ catalog.push({
             "Keep pressure on f7 from a safer diagonal. Watch for …d5, which can block the bishop with tempo.",
             "Black attacks the bishop on c4. Keep the bishop pair by retreating along the diagonal toward e2.",
             "Step away from the knight and preserve the bishop pair. From e2 the bishop also controls g4."
-          ]
+          ],
+          "id": "line-12-5"
         },
         {
           "moves": [
@@ -2532,7 +2596,8 @@ catalog.push({
             "Keep pressure on f7 from a safer diagonal. Watch for …d5, which can block the bishop with tempo.",
             "Black wants to castle, but the f-pawn is gone. Play 8.Ng5 and look at f7. The book shows 8…Rf8 9.Nxh7 Nxh7 10.Qh5+, winning a pawn. Stockfish prefers 7…Bg4, pinning the f3-knight to the queen.",
             "Attack f7 with the knight and bishop together. Check how Black can defend before committing to a sacrifice."
-          ]
+          ],
+          "id": "line-12-6"
         },
         {
           "moves": [
@@ -2573,7 +2638,8 @@ catalog.push({
             "Ask the bishop on g4 to decide. If it takes on f3, the queen can recapture. A retreat to h5 keeps the pin but gives White another tempo to develop.",
             "Black keeps the pin along the diagonal toward d1. Check what happens if the f3 knight moves.",
             "Develop with control over d5 and e4. This commits the knight to c3, so a later d4 will need piece support."
-          ]
+          ],
+          "id": "line-12-7"
         },
         {
           "moves": [
@@ -2614,7 +2680,8 @@ catalog.push({
             "Plant the knight in the center. It attacks f7 and c6, so check whether Black can safely leave it there.",
             "Black brings the king to safety and the rook toward the center. Check whether …d5 is now possible.",
             "Develop with control over d5 and e4. This commits the knight to c3, so a later d4 will need piece support."
-          ]
+          ],
+          "id": "line-12-8"
         }
       ],
       "plan": "Use d3 to secure e4 against the early f-pawn thrust. Watch how the f-file opens after exchanges.",
@@ -2624,7 +2691,8 @@ catalog.push({
         "example": "Against …Bc5, the sequence Bxc6, …bxc6 and Nxe5 accepts a pawn at the price of the bishop pair. Black needs quick play. In the Radjabov game Na4 attacked the c5 bishop and eventually forced three black pawns onto one file.",
         "question": "Which attacker would you trade first?",
         "answer": "The bishop on c5. It and a rook on f8 can combine against f2. Once the bishop disappears, the structural weaknesses matter more."
-      }
+      },
+      "id": "chapter-12"
     },
     {
       "name": "Cozio Defence",
@@ -2652,7 +2720,8 @@ catalog.push({
             "Develop with control over d5 and e4. This commits the knight to c3, so a later d4 will need piece support.",
             "The knight reinforces e5 but moves away from the center. Consider a direct challenge with d4.",
             "Challenge e5 and free the c1 bishop. Before recapturing on d4, check whether pushing e5 would attack a knight with tempo."
-          ]
+          ],
+          "id": "line-13-1"
         },
         {
           "moves": [
@@ -2681,7 +2750,8 @@ catalog.push({
             "Keep pressure on f7 from a safer diagonal. Watch for …d5, which can block the bishop with tempo.",
             "The knight reinforces e5 but moves away from the center. Consider a direct challenge with d4.",
             "Challenge e5 and free the c1 bishop. Before recapturing on d4, check whether pushing e5 would attack a knight with tempo."
-          ]
+          ],
+          "id": "line-13-2"
         },
         {
           "moves": [
@@ -2714,7 +2784,8 @@ catalog.push({
             "Use the knight to take on d4. It now controls c6 and f5, but a pawn advance to c5 could drive it away.",
             "Black asks the bishop to make a decision. Retreating keeps the bishop pair and may draw the b-pawn forward.",
             "Step away from the knight and preserve the bishop pair. From e2 the bishop also controls g4."
-          ]
+          ],
+          "id": "line-13-3"
         },
         {
           "moves": [
@@ -2743,7 +2814,8 @@ catalog.push({
             "Challenge e5 and free the c1 bishop. Before recapturing on d4, check whether pushing e5 would attack a knight with tempo.",
             "The bishop takes the long diagonal. Watch the effect of central exchanges on d4.",
             "Remove Black’s central pawn. Compare a piece recapture with a pawn recapture and check which files open for your rooks."
-          ]
+          ],
+          "id": "line-13-4"
         },
         {
           "moves": [
@@ -2772,7 +2844,8 @@ catalog.push({
             "Challenge e5 and free the c1 bishop. Before recapturing on d4, check whether pushing e5 would attack a knight with tempo.",
             "Black opens the e-file by capturing on d4. Compare taking back immediately with pushing e5.",
             "Take a central outpost and put pressure on c7 and e7. Check what happens if Black exchanges the knight."
-          ]
+          ],
+          "id": "line-13-5"
         }
       ],
       "plan": "Develop the queen’s knight to c3. Look for a chance to open the center with d4.",
@@ -2782,7 +2855,8 @@ catalog.push({
         "example": "After 4…g6 5.d4, …Bg7 permits dxe5. If …exd4 comes first, Nd5 uses the square the pawn abandoned. A knight on d5 pressures c7 and e7 while Black is still uncastled.",
         "question": "Why consider Nd5 before recovering the pawn?",
         "answer": "It creates threats against undeveloped pieces. Black may have to spend the next move meeting those threats."
-      }
+      },
+      "id": "chapter-13"
     },
     {
       "name": "Cozio Defence Deferred",
@@ -2818,7 +2892,8 @@ catalog.push({
             "Plant the knight in the center. It attacks f7 and c6, so check whether Black can safely leave it there.",
             "Black takes on e4. Look for a counterattack that forces Black to defend more than one pawn.",
             "Attack b7 and look along the diagonal toward f7. Black may struggle to answer both threats while developing."
-          ]
+          ],
+          "id": "line-14-1"
         },
         {
           "moves": [
@@ -2851,7 +2926,8 @@ catalog.push({
             "Save the bishop and point it toward f7. Watch for …Na5, which can force a second retreat or an exchange.",
             "The knight reinforces e5 but moves away from the center. Consider a direct challenge with d4.",
             "Challenge e5 and free the c1 bishop. Before recapturing on d4, check whether pushing e5 would attack a knight with tempo."
-          ]
+          ],
+          "id": "line-14-2"
         },
         {
           "moves": [
@@ -2880,7 +2956,8 @@ catalog.push({
             "Support a future d4 and clear c2 as a retreat for the bishop. The trade-off is that the b1 knight needs another route.",
             "The knight reinforces e5 but moves away from the center. Consider a direct challenge with d4.",
             "Challenge e5 and free the c1 bishop. Before recapturing on d4, check whether pushing e5 would attack a knight with tempo."
-          ]
+          ],
+          "id": "line-14-3"
         },
         {
           "moves": [
@@ -2917,7 +2994,8 @@ catalog.push({
             "Rebuild the pawn center. The pawns on e4 and d4 control four squares on the fifth rank.",
             "The bishop takes the long diagonal. Watch the effect of central exchanges on d4.",
             "Close the center and take c6 and e6 away from Black. With fewer central exchanges, the next battle is often on a wing."
-          ]
+          ],
+          "id": "line-14-4"
         },
         {
           "moves": [
@@ -2962,7 +3040,8 @@ catalog.push({
             "Bring the king to safety and put the rook on f1. From there it can reach the open or half-open files in the center.",
             "The bishop takes the long diagonal. Watch the effect of central exchanges on d4.",
             "Develop the bishop actively. Trace the diagonal through f6 and e7 to see how it affects Black’s queen."
-          ]
+          ],
+          "id": "line-14-5"
         },
         {
           "moves": [
@@ -2999,7 +3078,8 @@ catalog.push({
             "Rebuild the pawn center. The pawns on e4 and d4 control four squares on the fifth rank.",
             "Black gains space by attacking the bishop. Remember the pawn on b5 as a potential target for a4.",
             "Preserve the bishop pair and defend e4 along the c2–d3–e4 diagonal. The bishop can later point toward h7."
-          ]
+          ],
+          "id": "line-14-6"
         }
       ],
       "plan": "The bishop is already on a4. Use c3 to support d4 and give the bishop a retreat to c2.",
@@ -3009,7 +3089,8 @@ catalog.push({
         "example": "After 5…g6 6.d4 exd4 7.cxd4 Bg7 8.d5, the c6 knight must move. But after 7…d5, exchange on d5 and castle before pinning with Bg5. Black’s central break changes the order of priorities.",
         "question": "What makes d5 a forcing move?",
         "answer": "A white pawn on d5 attacks c6. With a knight still there, Black must respond to that threat."
-      }
+      },
+      "id": "chapter-14"
     },
     {
       "name": "Smyslov Defence",
@@ -3041,7 +3122,8 @@ catalog.push({
             "Keep the bishop and the pressure on c6. If Black plays …b5, the pawns that chase the bishop can become targets.",
             "The bishop takes the long diagonal. Watch the effect of central exchanges on d4.",
             "Challenge e5 and free the c1 bishop. Before recapturing on d4, check whether pushing e5 would attack a knight with tempo."
-          ]
+          ],
+          "id": "line-15-1"
         },
         {
           "moves": [
@@ -3066,7 +3148,8 @@ catalog.push({
             "Challenge e5 and free the c1 bishop. Before recapturing on d4, check whether pushing e5 would attack a knight with tempo.",
             "Black opens the e-file by capturing on d4. Compare taking back immediately with pushing e5.",
             "Use the knight to take on d4. It now controls c6 and f5, but a pawn advance to c5 could drive it away."
-          ]
+          ],
+          "id": "line-15-2"
         },
         {
           "moves": [
@@ -3091,7 +3174,8 @@ catalog.push({
             "Challenge e5 and free the c1 bishop. Before recapturing on d4, check whether pushing e5 would attack a knight with tempo.",
             "Black opens the e-file by capturing on d4. Compare taking back immediately with pushing e5.",
             "Develop the bishop actively. Trace the diagonal through f6 and e7 to see how it affects Black’s queen."
-          ]
+          ],
+          "id": "line-15-3"
         },
         {
           "moves": [
@@ -3120,7 +3204,8 @@ catalog.push({
             "Challenge the pawn on d4. If Black takes on c3, the b1 knight can recapture and develop at the same time.",
             "The bishop takes the long diagonal. Watch the effect of central exchanges on d4.",
             "Rebuild the pawn center. The pawns on e4 and d4 control four squares on the fifth rank."
-          ]
+          ],
+          "id": "line-15-4"
         },
         {
           "moves": [
@@ -3149,7 +3234,8 @@ catalog.push({
             "Challenge the pawn on d4. If Black takes on c3, the b1 knight can recapture and develop at the same time.",
             "Black asks the bishop to make a decision. Retreating keeps the bishop pair and may draw the b-pawn forward.",
             "Remove the knight and change Black’s pawn structure. If the b-pawn recaptures, the b-file opens for a rook."
-          ]
+          ],
+          "id": "line-15-5"
         },
         {
           "moves": [
@@ -3186,7 +3272,8 @@ catalog.push({
             "Bring the king to safety and put the rook on f1. From there it can reach the open or half-open files in the center.",
             "The bishop takes the long diagonal. Watch the effect of central exchanges on d4.",
             "Connect the back rank and prepare to bring a rook into the center."
-          ]
+          ],
+          "id": "line-15-6"
         },
         {
           "moves": [
@@ -3227,7 +3314,8 @@ catalog.push({
             "Bring the king to safety and put the rook on f1. From there it can reach the open or half-open files in the center.",
             "The bishop takes the long diagonal. Watch the effect of central exchanges on d4.",
             "Develop the bishop actively. Trace the diagonal through f6 and e7 to see how it affects Black’s queen."
-          ]
+          ],
+          "id": "line-15-7"
         },
         {
           "moves": [
@@ -3272,7 +3360,8 @@ catalog.push({
             "Force a reply with check. After …bxc6, Black has the bishop pair but the doubled c-pawns can be attacked.",
             "Black accepts doubled pawns in return for the bishop pair and an open b-file.",
             "Develop the bishop actively. Trace the diagonal through f6 and e7 to see how it affects Black’s queen."
-          ]
+          ],
+          "id": "line-15-8"
         }
       ],
       "plan": "Challenge the center before the bishop on g7 gains influence over the long diagonal.",
@@ -3282,7 +3371,8 @@ catalog.push({
         "example": "If …dxc3, the b1 knight recaptures with development. Castle and bring the c1 bishop into play. If Black declines with …Bg7, cxd4 restores two connected central pawns before the bishop can exert much pressure.",
         "question": "How do you measure the compensation?",
         "answer": "Compare the number of developed pieces and the safety of the kings. If White spends time on unrelated pawn moves, the development lead can disappear."
-      }
+      },
+      "id": "chapter-15"
     },
     {
       "name": "Steinitz Defence",
@@ -3310,7 +3400,8 @@ catalog.push({
             "Challenge e5 and free the c1 bishop. Before recapturing on d4, check whether pushing e5 would attack a knight with tempo.",
             "Black develops the bishop and connects the queenside pieces. Watch for a pawn break on that wing.",
             "Close the center and take c6 and e6 away from Black. With fewer central exchanges, the next battle is often on a wing."
-          ]
+          ],
+          "id": "line-16-1"
         },
         {
           "moves": [
@@ -3337,7 +3428,8 @@ catalog.push({
             "Black opens the e-file by capturing on d4. Compare taking back immediately with pushing e5.",
             "Use the knight to take on d4. It now controls c6 and f5, but a pawn advance to c5 could drive it away.",
             "The knight prepares to challenge d5 or move to g6. White can use the time to finish development."
-          ]
+          ],
+          "id": "line-16-2"
         },
         {
           "moves": [
@@ -3366,7 +3458,8 @@ catalog.push({
             "Use the knight to take on d4. It now controls c6 and f5, but a pawn advance to c5 could drive it away.",
             "Black develops the bishop and connects the queenside pieces. Watch for a pawn break on that wing.",
             "Bring the king to safety and put the rook on f1. From there it can reach the open or half-open files in the center."
-          ]
+          ],
+          "id": "line-16-3"
         }
       ],
       "plan": "Play d4 against the compact pawn chain. If Black holds e5, consider advancing to d5.",
@@ -3376,7 +3469,8 @@ catalog.push({
         "example": "After 4…Bd7 5.d5, the knight must find another square. After 4…exd4 5.Nxd4, the position opens instead. Keep the centralized knight and use the open lines to finish development quickly.",
         "question": "Why does the same plan fail after …exd4?",
         "answer": "The white d-pawn has been captured. The new asset is a centralized piece rather than a space advantage."
-      }
+      },
+      "id": "chapter-16"
     },
     {
       "name": "Steinitz Defence Deferred",
@@ -3420,7 +3514,8 @@ catalog.push({
             "Challenge e5 and free the c1 bishop. Before recapturing on d4, check whether pushing e5 would attack a knight with tempo.",
             "Black gains space by attacking the bishop. Remember the pawn on b5 as a potential target for a4.",
             "Preserve the bishop pair and defend e4 along the c2–d3–e4 diagonal. The bishop can later point toward h7."
-          ]
+          ],
+          "id": "line-17-1"
         },
         {
           "moves": [
@@ -3469,7 +3564,8 @@ catalog.push({
             "Recapture with the a-pawn. The rook gains an open a-file and the new b3 pawn controls c4.",
             "Black opens the h-file and attacks f3. Find an active square for the knight before the rook joins in.",
             "The knight escapes the attack from g4 and pressures f7. Check Black’s threats on the h-file before pressing forward."
-          ]
+          ],
+          "id": "line-17-2"
         },
         {
           "moves": [
@@ -3514,7 +3610,8 @@ catalog.push({
             "Take the bishop before Black’s attack gathers speed. The h-file may open, so count checks against your king.",
             "Black opens the h-file and attacks f3. Find an active square for the knight before the rook joins in.",
             "The knight escapes the attack from g4 and pressures f7. Check Black’s threats on the h-file before pressing forward."
-          ]
+          ],
+          "id": "line-17-3"
         },
         {
           "moves": [
@@ -3551,7 +3648,8 @@ catalog.push({
             "Save the bishop and point it toward f7. Watch for …Na5, which can force a second retreat or an exchange.",
             "The knight chases the bishop on b3. Look for a retreat that keeps the bishop active.",
             "Challenge e5 and free the c1 bishop. Before recapturing on d4, check whether pushing e5 would attack a knight with tempo."
-          ]
+          ],
+          "id": "line-17-4"
         },
         {
           "moves": [
@@ -3584,7 +3682,8 @@ catalog.push({
             "Challenge e5 and free the c1 bishop. Before recapturing on d4, check whether pushing e5 would attack a knight with tempo.",
             "Black opens the e-file by capturing on d4. Compare taking back immediately with pushing e5.",
             "Remove the knight and change Black’s pawn structure. If the b-pawn recaptures, the b-file opens for a rook."
-          ]
+          ],
+          "id": "line-17-5"
         },
         {
           "moves": [
@@ -3617,7 +3716,8 @@ catalog.push({
             "Challenge e5 and free the c1 bishop. Before recapturing on d4, check whether pushing e5 would attack a knight with tempo.",
             "The knight attacks e4. Before defending automatically, check whether opening the e-file would leave Black’s king exposed.",
             "Remove the knight and change Black’s pawn structure. If the b-pawn recaptures, the b-file opens for a rook."
-          ]
+          ],
+          "id": "line-17-6"
         },
         {
           "moves": [
@@ -3654,7 +3754,8 @@ catalog.push({
             "Save the bishop and point it toward f7. Watch for …Na5, which can force a second retreat or an exchange.",
             "Black opens the e-file by capturing on d4. Compare taking back immediately with pushing e5.",
             "Challenge the pawn on d4. If Black takes on c3, the b1 knight can recapture and develop at the same time."
-          ]
+          ],
+          "id": "line-17-7"
         },
         {
           "moves": [
@@ -3695,7 +3796,8 @@ catalog.push({
             "Use the knight to take on d4. It now controls c6 and f5, but a pawn advance to c5 could drive it away.",
             "Black opens the e-file by capturing on d4. Compare taking back immediately with pushing e5.",
             "Challenge the pawn on d4. If Black takes on c3, the b1 knight can recapture and develop at the same time."
-          ]
+          ],
+          "id": "line-17-8"
         }
       ],
       "plan": "Castle first. Check whether a pin on f3 makes it harder to advance the d-pawn.",
@@ -3705,7 +3807,8 @@ catalog.push({
         "example": "Against …Bh5, c3 and d4 build the center. Against …h5, the immediate d4 asks a question before accepting material. If the h-file opens, calculate forcing checks and notice whether the f3 knight is under attack.",
         "question": "Why play h3 before building the center?",
         "answer": "It forces Black to reveal the plan. Once you know whether the bishop retreats or Black offers it, you can judge the danger to your king."
-      }
+      },
+      "id": "chapter-17"
     },
     {
       "name": "Norwegian Variation",
@@ -3745,7 +3848,8 @@ catalog.push({
             "Recapture with the a-pawn. The rook gains an open a-file and the new b3 pawn controls c4.",
             "Black supports e5 and frees the c8 bishop. The pawn on d6 can become a target if the e-pawn moves.",
             "Open the center while the black knight is far away on a5. After …exd4, Nxd4 develops pressure on the kingside."
-          ]
+          ],
+          "id": "line-18-1"
         },
         {
           "moves": [
@@ -3786,7 +3890,8 @@ catalog.push({
             "Use the knight to take on d4. It now controls c6 and f5, but a pawn advance to c5 could drive it away.",
             "Black exchanges the knight on the rim for the bishop. Compare the files opened by each recapture.",
             "Recapture with the a-pawn. The rook gains an open a-file and the new b3 pawn controls c4."
-          ]
+          ],
+          "id": "line-18-2"
         },
         {
           "moves": [
@@ -3827,7 +3932,8 @@ catalog.push({
             "Use the knight to take on d4. It now controls c6 and f5, but a pawn advance to c5 could drive it away.",
             "Black takes control of d4 and b4. Decide whether to keep the central tension or close the position.",
             "Step out of the pawn attack and occupy the center. Check whether an exchange would give you a strong pawn on d5."
-          ]
+          ],
+          "id": "line-18-3"
         },
         {
           "moves": [
@@ -3872,7 +3978,8 @@ catalog.push({
             "Step out of the pawn attack and occupy the center. Check whether an exchange would give you a strong pawn on d5.",
             "Black removes the rook from the bishop’s diagonal. The knight on d4 still needs a safe square.",
             "Move away from the pawn attack and eye g7 and d6. Check whether Black can chase the knight with …g6."
-          ]
+          ],
+          "id": "line-18-4"
         },
         {
           "moves": [
@@ -3917,7 +4024,8 @@ catalog.push({
             "Step out of the pawn attack and occupy the center. Check whether an exchange would give you a strong pawn on d5.",
             "Black removes the rook from the bishop’s diagonal. The knight on d4 still needs a safe square.",
             "Bring the knight back from e5 to protect the king and support d4. The rook on e1 also has a clearer file."
-          ]
+          ],
+          "id": "line-18-5"
         },
         {
           "moves": [
@@ -3962,7 +4070,8 @@ catalog.push({
             "Step out of the pawn attack and occupy the center. Check whether an exchange would give you a strong pawn on d5.",
             "Black removes the rook from the bishop’s diagonal. The knight on d4 still needs a safe square.",
             "Offer to exchange the knight on a5. Removing it can relieve pressure on your queenside."
-          ]
+          ],
+          "id": "line-18-6"
         },
         {
           "moves": [
@@ -4003,7 +4112,8 @@ catalog.push({
             "Use the knight to take on d4. It now controls c6 and f5, but a pawn advance to c5 could drive it away.",
             "Black aims the bishop toward e4. Even if the c6 knight blocks it now, moving that knight can uncover an attack.",
             "Take control of d5 with a pawn. Black will have to work harder to free the position with …d5."
-          ]
+          ],
+          "id": "line-18-7"
         },
         {
           "moves": [
@@ -4052,7 +4162,8 @@ catalog.push({
             "Recapture toward the center of the queenside. From b3 the knight can jump to a5 or d4.",
             "The knight attacks e4. Before defending automatically, check whether opening the e-file would leave Black’s king exposed.",
             "The knight attacks the bishop on b7. Look for a second target on c6 before Black can regroup."
-          ]
+          ],
+          "id": "line-18-8"
         },
         {
           "moves": [
@@ -4105,7 +4216,8 @@ catalog.push({
             "Remove the central pawn before it advances. Look at which black piece will be drawn onto d5.",
             "Black takes the knight, but the king is still on e8. Look for a forcing check down the e-file.",
             "Use the open e-file to check before recovering material. Black has to deal with the exposed king first."
-          ]
+          ],
+          "id": "line-18-9"
         }
       ],
       "plan": "Black spends time hunting the bishop. Castle and open the center while the knight is far from the action.",
@@ -4115,7 +4227,8 @@ catalog.push({
         "example": "After …d6 7.d4 exd4 8.Nxd4, notice how far a5 is from the center. If …c5 attacks the knight, Bd5 can create a counterthreat against the rook on a8 along the newly cleared diagonal. Check the path through c6 and b7.",
         "question": "Why can White play Bd5 while a knight is attacked?",
         "answer": "The b-pawn has advanced and the c6 knight has moved. The diagonal to a8 is open, so the rook is attacked in return."
-      }
+      },
+      "id": "chapter-18"
     }
   ],
   "games": [
@@ -4232,7 +4345,9 @@ catalog.push({
         "Qh8",
         "Rd3+",
         "Kh2"
-      ]
+      ],
+      "id": "game-1",
+      "lineId": "line-6-2"
     },
     {
       "c": 0,
@@ -4309,7 +4424,9 @@ catalog.push({
         "Nxf5",
         "exf5",
         "Ree8"
-      ]
+      ],
+      "id": "game-2",
+      "lineId": "line-1-4"
     },
     {
       "c": 11,
@@ -4395,7 +4512,14 @@ catalog.push({
         "Qd4",
         "Re7",
         "Qg4"
-      ]
+      ],
+      "id": "game-3",
+      "lineId": "line-12-8"
     }
-  ]
+  ],
+  "revision": 1,
+  "cover": {
+    "tone": 0
+  },
+  "introduction": "Learn the Ruy Lopez from White’s side. Start with 1.e4 e5 2.Nf3 Nc6 3.Bb5, explore how Black can respond, then practice the lines and compare them with Caruana’s games."
 })

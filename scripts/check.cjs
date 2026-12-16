@@ -6,6 +6,7 @@ const root = path.resolve(__dirname, "..");
 const names = [
   "vendor/chess",
   "app/catalog",
+  "app/packages",
   "books/ruy-lopez",
   "books/reference",
   "books/results",
@@ -23,7 +24,7 @@ for (const name of names)
     { filename: name },
   );
 const api = vm.runInContext(
-  "({catalog,originalIndex,validate,audit,markdownSource,draft,Chess})",
+  "({packageBook,migrateProgress,catalog,originalIndex,validate,audit,markdownSource,draft,Chess})",
   runtime,
 );
 module.exports = api;
@@ -38,7 +39,7 @@ if (require.main === module) {
   const src = reference
     ? api.markdownSource(read(reference))
     : course && course !== "--bundled"
-      ? null
+      ? b.reference
       : api.originalIndex;
   const a = api.audit(b, src);
   const { evidence, pending, ...summary } = a;

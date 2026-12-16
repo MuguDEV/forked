@@ -9,7 +9,9 @@ const read = (key, otherwise) => {
   }
 };
 const libraryKey = "forked.library.v1";
-const packKey = (id) => "forked.book." + id;
+const revisionKey = (b) =>
+  "forked.book." + b.id + (b.revision > 1 ? ".r" + b.revision : "");
+const packKey = (id) => revisionKey(catalog.find((b) => b.id === id) || { id });
 function ensure(test, message) {
   if (!test) throw Error(message);
 }
@@ -43,10 +45,10 @@ function checkMoves(line, context) {
 function validate(book) {
   if (book.format === "tempo-1") book.format = "forked-1";
   ensure(
-    book.format === "forked-1" &&
+    ["forked-1", "forked-2"].includes(book.format) &&
       typeof book.id === "string" &&
       /^[a-z0-9-]{1,64}$/.test(book.id),
-    "Use format forked-1 and a lowercase book id.",
+    "Use format forked-1 or forked-2 and a lowercase book id.",
   );
   prose(book.title);
   prose(book.author);
@@ -90,6 +92,7 @@ function validate(book) {
   }
   book.games ??= [];
   ensure(Array.isArray(book.games), "Games must be an array.");
+  if (book.format === "forked-2") indexBook(book);
   for (let g of book.games) {
     prose(g.who);
     prose(g.event);
@@ -110,7 +113,7 @@ function validate(book) {
       prose(t);
     }
   }
-  return book;
+  return upgradeBook(book);
 }
 function fromPGN(raw, title, side) {
   ensure(

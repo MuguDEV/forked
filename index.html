@@ -94,6 +94,10 @@
             </button>
           </div>
           <button id="dueNow" hidden></button>
+          <details id="bookInfo">
+            <summary>About this course</summary>
+            <p></p>
+          </details>
           <div id="catalogBar">
             <div class="row" id="tabs">
               <button id="chapters">Chapters</button
@@ -123,7 +127,7 @@
         <div id="switcher"></div>
         <button id="create">Create from Markdown, PDF or PGN</button
         ><button id="add">Import a course</button
-        ><button id="export">Export course JSON</button
+        ><button id="export">Export book package (JSON)</button
         ><button id="pgn">Download repertoire PGN</button>
         <p>
           Courses and practice history stay in this browser. Keep a copy of each
@@ -241,8 +245,9 @@
             </button>
           </div>
           <p>
-            Choose a Forked JSON course or a PGN with one or more main lines.
-            Books and progress stay in this browser. Keep a copy of your file.
+            Choose a Forked JSON package or PGN. A higher revision can update an
+            imported book. Books and progress stay in this browser. Keep a copy
+            of your file.
           </p>
           <input required type="file" id="upload" accept=".json,.pgn" />
           <div id="sidepick" hidden>
@@ -324,6 +329,7 @@
     <script src="vendor/chess.js"></script>
     <script src="vendor/icons.js"></script>
     <script src="app/catalog.js"></script>
+    <script src="app/packages.js"></script>
     <script src="books/ruy-lopez.js"></script>
 
     <script src="books/reference.js"></script>
