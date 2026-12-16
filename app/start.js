@@ -53,7 +53,7 @@ if (launchOptions.game != null && games[launchOptions.game]) {
 }
 if (launchOptions.practice) {
   practice = true;
-  n = initial;
+  n = launchOptions.at ?? initial;
 }
 go(n);
 reveal();

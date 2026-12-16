@@ -13,6 +13,7 @@
     rel="icon"
     href="assets/pieces/bN.svg"
   />
+  <link rel="stylesheet" href="styles/home.css" />
   <body>
     <div id="shelf" hidden>
       <header>
@@ -25,46 +26,91 @@
             <circle cx="15" cy="7" r="1.5" fill="#94e3bd" /></svg
           >Forked</strong
         >
+        <div id="destinations" role="navigation" aria-label="Main">
+          <a href="#">Home</a><a href="#/library">Library</a
+          ><a href="#/train">Train</a>
+        </div>
         <div class="row">
           <button id="toolmenu">Tools <span>⌄</span></button>
-          <button id="about">Sources &amp; licenses</button>
         </div>
       </header>
       <main>
-        <div class="feature">
-          <button class="jacket tone0" aria-label="Open book">
-            <span></span><b></b><em></em>
-          </button>
-          <div class="summary">
-            <label id="kicker"></label>
-            <h1 id="titleHome"></h1>
-            <p id="authorHome"></p>
-            <div class="row" id="numbers"></div>
-            <div class="row" id="stat">
-              <span>Practice progress</span><span id="countDone"></span>
-            </div>
-            <progress id="completion"></progress>
-            <div class="row heroActions">
-              <button class="enter"></button><button id="drill">Practice</button
-              ><button id="checks">View checks</button>
-            </div>
+        <section id="collection" hidden>
+          <div class="collectionHeading">
+            <h1>Library</h1>
+            <button class="cta" id="importLibrary">Import course</button>
           </div>
-        </div>
-        <div id="catalogBar">
-          <div class="row" id="tabs">
-            <button id="chapters">Chapters</button
-            ><button id="matches">Master games</button
-            ><button id="saved">Saved positions</button>
+          <div class="filters">
+            <input
+              type="search"
+              id="findBook"
+              placeholder="Search by title or author"
+              aria-label="Search by title or author"
+            />
+            <select id="bySide" aria-label="Playing side">
+              <option value="">Both sides</option>
+              <option value="white">White</option>
+              <option value="black">Black</option>
+            </select>
+            <select id="byProgress" aria-label="Study progress">
+              <option value="">All progress</option>
+              <option>New</option>
+              <option>In progress</option>
+              <option>Completed</option>
+            </select>
           </div>
-          <input
-            type="search"
-            id="search"
-            placeholder="Search chapters"
-            aria-label="Search course"
-          />
-        </div>
-        <div id="grid"></div>
+          <p id="resultCount" role="status"></p>
+          <div id="bookList"></div>
+        </section>
+        <section id="training" hidden>
+          <h1>Train</h1>
+          <p id="trainIntro"></p>
+          <div id="sessions"></div>
+        </section>
+        <section id="overview">
+          <div class="feature">
+            <button class="jacket tone0" aria-label="Open book">
+              <span></span><b></b><em></em>
+            </button>
+            <div class="summary">
+              <label id="kicker"></label>
+              <h1 id="titleHome"></h1>
+              <p id="authorHome"></p>
+              <div class="row" id="numbers"></div>
+              <div class="row" id="stat">
+                <span>Practice progress</span><span id="countDone"></span>
+              </div>
+              <progress id="completion"></progress>
+              <div class="row heroActions">
+                <button class="enter"></button
+                ><button id="drill">Practice</button
+                ><button id="checks">View checks</button>
+              </div>
+            </div>
+            <button id="positionCard">
+              <span id="positionHeading"></span
+              ><span id="miniBoard" aria-hidden="true"></span
+              ><b id="whereStudy"></b><span id="whereLine"></span>
+            </button>
+          </div>
+          <button id="dueNow" hidden></button>
+          <div id="catalogBar">
+            <div class="row" id="tabs">
+              <button id="chapters">Chapters</button
+              ><button id="matches">Master games</button
+              ><button id="saved">Saved positions</button>
+            </div>
+            <input
+              type="search"
+              id="search"
+              placeholder="Search chapters"
+              aria-label="Search course"
+            />
+          </div>
+          <div id="grid"></div>
+        </section>
         <footer>
+          <button id="about">Sources &amp; licenses</button>
           <span>Forked · Personal chess study</span
           ><a href="AUTHORING.md" target="_blank">Authoring guide →</a>
         </footer>
@@ -91,12 +137,16 @@
         </div>
         <h2>Create a course</h2>
         <p>
-          Import Marker Markdown, a text PDF with an English variation index, complete
-          numbered lines or one PGN. Convert scans with OCR first. Check diagrams separately. Source files stay
-          on this device.
+          Import Marker Markdown, a text PDF with an English variation index,
+          complete numbered lines or one PGN. Convert scans with OCR first.
+          Check diagrams separately. Source files stay on this device.
         </p>
         <form id="builder">
-          <input type="file" id="inputFile" accept=".md,.markdown,.pdf,.txt,.pgn" />
+          <input
+            type="file"
+            id="inputFile"
+            accept=".md,.markdown,.pdf,.txt,.pgn"
+          />
           <details>
             <summary>Or paste numbered lines</summary>
             <p>
@@ -284,6 +334,7 @@
     <script src="app/generate.js"></script>
     <script src="app/audit.js"></script>
     <script src="app/studio.js"></script>
+    <script src="app/home.js"></script>
     <script src="app/shelf.js"></script>
     <script src="app/bootstrap.js"></script>
   </body>

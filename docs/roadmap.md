@@ -13,12 +13,15 @@ npm install --no-save --package-lock=false playwright
 npx playwright install chromium
 node --test tests/*.test.cjs
 node tests/reader.browser.cjs
+node tests/home.browser.cjs
 node scripts/check.cjs
 ```
 
 Set FORKED_URL to test a deployment and CHROMIUM to use an installed browser. The course checker reports editorial review separately from browser failures. Investigate every flagged position before claiming engine approval.
 
-## 2. Build Home and Library
+## 2. Home and Library
+
+Home, Library and the scheduled review list in Train are implemented. The library currently supports title, author, side and progress. Topic, difficulty and ECO filters await structured metadata.
 
 Start Home with the real cover, a resume button showing the saved chapter and line, and reviews due today. Show Start studying on a fresh device. Add Home, Library, Train, My Repertoire and Tools as their pages become usable. Read library entries from course metadata. Add title and author search, then filters for side, topic, difficulty, ECO and progress as the collection grows.
 

@@ -6,6 +6,8 @@ Extract the full ZIP, keep the folders together and open index.html in a current
 
 ## Study
 
+Home previews the first position or your last study move. Select the board to resume. Open [Library](https://mugudev.github.io/forked/#/library) to browse your courses or [Train](https://mugudev.github.io/forked/#/train) to practice a new line or retry a scheduled position. Review times use the device clock.
+
 This edition ships with a single course adapted from Fabiano Caruana’s Ruy Lopez (New In Chess, 2021). Its 95 training lines follow the variation index. The notes are independent explanations. Master games includes one complete game and two excerpts. Open View checks → Reviewed moves for all ten depth-12 findings. Each includes a source page, a teaching note and a depth-19 comparison. Four swings remained at least 0.80 pawns, two opening traps and two moves played by Giri. All original moves are preserved.
 
 Choose a chapter, resume study or start practice. Move pieces by clicking or dragging. Use the arrow keys to step through the moves, V for variations and the speed button to change the animation and autoplay pace. The interface respects reduced motion. Save a position and reopen it from Saved positions. Use the book icon again to remove it.
@@ -14,7 +16,7 @@ Practice plays the opponent's replies. Review schedules practice, Journal record
 
 ## Tools
 
-Tools contains course creation, imports, JSON export and downloadable PGN. Only your own explicit imports or creations add books. Each book requires its own title and ID. If you add books, switch between them in Tools. Study progress, personal courses, bookmarks and mistakes are kept locally by this browser. Exported JSON backs up the course only. Moving the folder or changing browsers can hide previous progress.
+Tools contains course creation, imports, JSON export and downloadable PGN. Only your own explicit imports or creations add books. Each book requires its own title and ID. Use Library to switch books or search by author, title, playing side and progress. Study progress, personal courses, bookmarks and mistakes are kept locally by this browser. Exported JSON backs up the course only. Moving the folder or changing browsers can hide previous progress.
 
 Read AUTHORING.md for supported source formats and review limits. Source material and dependencies are credited in Sources & licenses. See LICENSES.txt for license terms.
 

@@ -26,7 +26,7 @@ function uniqueBook(b) {
         other.id === b.id ||
         normalizeTitle(other.title) === normalizeTitle(b.title),
     ),
-    "This book already has a course. Open it from Tools instead.",
+    "This book already has a course. Open it from Library.",
   );
 }
 function shelf() {
@@ -46,12 +46,16 @@ function shelf() {
     get("search").value = "";
     menu.close();
     draw();
+    if (location.hash) location.hash = "";
   }
-  function enter(params = {}) {
+  function enter(params = {}, target = book) {
+    try {
+      localStorage.setItem("forked.selected", JSON.stringify(target.id));
+    } catch {}
     try {
       sessionStorage.setItem("forked.launch", JSON.stringify(params));
     } catch {}
-    openBook(book.id);
+    openBook(target.id);
   }
   function draw() {
     const lines = book.chapters.flatMap((x) => x.lines),
@@ -68,8 +72,6 @@ function shelf() {
         get("switcher").append(b);
       }
     const jacket = document.querySelector(".jacket");
-    jacket.querySelector("span").textContent =
-      book.side.toUpperCase() + "  /  01";
     jacket.querySelector("b").textContent = book.title;
     jacket.querySelector("em").textContent = book.author;
     get("titleHome").textContent = book.title;
@@ -87,7 +89,15 @@ function shelf() {
       Object.keys(done).length + " / " + lines.length + " lines";
     const primary = document.querySelector(".enter");
     primary.textContent = (last ? "Continue study" : "Start studying") + "  →";
-    primary.onclick = jacket.onclick = () => enter();
+    primary.onclick =
+      jacket.onclick =
+      get("positionCard").onclick =
+        () => enter();
+    previewPosition(book, last);
+    jacket.className = "jacket tone" + (catalog.indexOf(book) % 4);
+    jacket.querySelector("span").textContent = coverLabel(book);
+    if (get("completion").value === lines.length)
+      get("countDone").textContent += " · Complete";
     get("drill").onclick = () => enter({ practice: true });
     get("checks").onclick = () => showAudit(book);
     get("export").onclick = () => downloadBook(book);
@@ -208,7 +218,9 @@ function shelf() {
   }
   setupStudio(() => select(catalog.at(-1)));
   draw();
+  setupHome(select, enter, book);
   get("search").oninput = draw;
+  get("importLibrary").onclick = () => get("importer").showModal();
   get("toolmenu").onclick = () => menu.showModal();
   get("about").onclick = () => get("credits").showModal();
   get("add").onclick = () => {
