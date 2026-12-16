@@ -20,6 +20,14 @@ Practice plays the opponent's replies. Review schedules practice, Journal record
 
 Use Tools → Export book package (JSON) to save a versioned course with its cover style, introduction, lessons, source references and current verification summary. [Updating courses and preserving progress](docs/packages.md) covers the command line and browser workflow.
 
+## Daily training
+
+Open [Train](https://mugudev.github.io/forked/#/train) and choose up to 3, 5 or 10 positions. Each prompt asks for one move from the course or recorded game. Due reviews come first, followed by journal entries, saved positions and fresh practice. The queue uses the course side, skips duplicate boards and avoids positions already answered today until due. A bookmark at the end of a line tests the last move by your side.
+
+Answering schedules one review. Clean answers advance through 1, 3, 7, 14, 30 and 60 days. A wrong legal move or hint makes the attempt assisted even after Restart. Solve it to schedule a retry in ten minutes. Skip leaves the review date unchanged. One move does not complete a whole practice line. Game bookmarks use a separate daily schedule.
+
+Close the board and resume later in the same browser. Each summary links back to the exact position. First-try accuracy excludes skips. A day counts toward your streak when you answer at least one prompt, using the local calendar. Course exports exclude this history.
+
 ## My repertoire
 
 Open [Repertoire](https://mugudev.github.io/forked/#/repertoire) to explore saved boards and compare continuations across installed books. Enter moves like `1.e4 e5 2.Nf3 Nc6 3.Bb5` or paste a four- or six-field FEN. The board starts at your first available bookmark or the first course position. Matching ignores move counters and distinguishes side to move, castling and legal en passant rights. Opening lines and game moves are grouped by continuation. Exercise starting diagrams have their own group.

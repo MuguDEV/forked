@@ -17,6 +17,7 @@ node tests/home.browser.cjs
 node tests/packages.browser.cjs
 node tests/exercises.browser.cjs
 node tests/repertoire.browser.cjs
+node tests/daily.browser.cjs
 node scripts/check.cjs
 ```
 
@@ -40,7 +41,7 @@ Test with a temporary local fixture. Reordering lines must preserve bookmarks an
 
 ## 4. Connect daily practice
 
-Combine due positions, mistakes and bookmarked lines in Train. Explain why each position is due. Offer a short session with a summary and links back to the lesson.
+Train now combines due positions, journal mistakes, bookmarks and fresh moves in short daily sessions. Each prompt shows why it was selected. The session summary links to its source positions. See [daily training](../README.md#daily-training) for scheduling and scoring.
 
 Test hints, retries, skipped positions, date changes and reloads. One attempt must produce one review result.
 

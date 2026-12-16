@@ -36,13 +36,22 @@ function showExercises(book) {
     }
   }
 }
-function openExercise(book, initial) {
+function openExercise(book, initial, daily = null) {
   const dialog = get("exercise"),
     board = get("exerciseBoard"),
     pick = get("exercisePick"),
     response = get("response"),
     choices = get("choices");
-  const lessons = book.exercises;
+  const lessons = daily ? [initial] : book.exercises;
+  pick.hidden = !!daily;
+  get("dailySkip").hidden = !daily;
+  get("dailySkip").onclick = daily?.skip || null;
+  get("nextSkill").textContent = daily
+    ? daily.last
+      ? "See summary →"
+      : "Next position →"
+    : "Next lesson →";
+  get("retry").hidden = false;
   let lesson,
     game,
     flip,
@@ -159,7 +168,7 @@ function openExercise(book, initial) {
     locked = false;
     waiting = e.type === "strategy";
     pick.value = e.id;
-    get("exerciseType").textContent = exerciseTypes[e.type];
+    get("exerciseType").textContent = daily?.label || exerciseTypes[e.type];
     get("exerciseTitle").textContent = e.title;
     get("exercisePrompt").textContent = e.prompt;
     get("exerciseTurn").textContent = (flip ? "Black" : "White") + " to move";
@@ -202,6 +211,7 @@ function openExercise(book, initial) {
     choices.replaceChildren();
     selected = null;
     if (m.san !== lesson.moves[ply]) {
+      daily?.miss(m.san);
       const test = new Chess(game.fen());
       test.move(m.san);
       response.textContent = test.isStalemate()
@@ -223,6 +233,12 @@ function openExercise(book, initial) {
       response.textContent = lesson.explanation;
       get("clue").hidden = true;
       get("nextSkill").hidden = false;
+      if (daily) {
+        get("retry").hidden = true;
+        get("dailySkip").hidden = true;
+        daily.solve();
+        return;
+      }
       const key = skillKey(book);
       try {
         localStorage.setItem(
@@ -299,11 +315,15 @@ function openExercise(book, initial) {
     };
   }
   get("retry").onclick = () => begin(lesson);
-  get("nextSkill").onclick = () =>
-    begin(lessons[(lessons.indexOf(lesson) + 1) % lessons.length]);
+  get("nextSkill").onclick = daily
+    ? daily.next
+    : () => begin(lessons[(lessons.indexOf(lesson) + 1) % lessons.length]);
   get("clue").onclick = () => {
-    if (!locked) response.textContent = lesson.hints[ply / 2];
+    if (!locked) {
+      daily?.miss("Hint");
+      response.textContent = lesson.hints[ply / 2];
+    }
   };
   begin(initial);
-  dialog.showModal();
+  if (!dialog.open) dialog.showModal();
 }

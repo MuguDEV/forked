@@ -22,6 +22,7 @@
         document.documentElement.dataset.theme = "dark";
     } catch {}
   </script>
+  <link rel="stylesheet" href="styles/daily.css" />
   <body>
     <div id="shelf" hidden>
       <header>
@@ -104,7 +105,14 @@
         </section>
         <section id="training" hidden>
           <h1>Train</h1>
+          <p id="dailyWarning" role="alert" hidden>
+            Browser storage is full or unavailable. Session progress may not
+            persist.
+          </p>
+          <section id="daily" aria-label="Daily training"></section>
+          <h2>Skill exercises</h2>
           <div id="trainSkills"></div>
+          <h2>Line practice</h2>
           <p id="trainIntro"></p>
           <div id="sessions"></div>
         </section>
@@ -187,7 +195,8 @@
             </div>
             <p id="response" aria-live="polite"></p>
             <div id="exerciseActions" class="row">
-              <button id="clue">Hint</button><button id="retry">Restart</button
+              <button id="dailySkip" hidden>Skip</button
+              ><button id="clue">Hint</button><button id="retry">Restart</button
               ><button id="nextSkill">Next lesson →</button>
             </div>
             <small id="exerciseSource"></small>
@@ -418,6 +427,7 @@
     <script src="app/exercises.js"></script>
     <script src="app/positions.js"></script>
     <script src="app/repertoire.js"></script>
+    <script src="app/daily.js"></script>
     <script src="app/home.js"></script>
     <script src="app/shelf.js"></script>
     <script src="app/bootstrap.js"></script>

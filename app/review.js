@@ -12,7 +12,7 @@ const save = () => {
     localStorage[prefix + ".review"] = JSON.stringify(db);
   } catch {}
 };
-const day = 86400000;
+
 function record(m) {
   miss = true;
   attempt = m;
@@ -31,13 +31,12 @@ function record(m) {
 function graduate() {
   let k = key(),
     prev = db.cards[k];
-  if (prev && !miss && prev.due > Date.now()) return;
-  let level = miss ? 0 : Math.min((prev?.level || 0) + 1, 6);
-  db.cards[k] = {
-    level,
-    due: Date.now() + (level ? [0, 1, 3, 7, 14, 30, 60][level] * day : 600000),
-    at: miss ? prev?.at : initial,
-  };
+  db.cards[k] = nextReview(
+    prev,
+    miss,
+    miss ? (prev?.at ?? initial) : initial,
+    Date.now(),
+  );
   save();
 }
 const due = () => Object.entries(db.cards).sort((a, b) => a[1].due - b[1].due);

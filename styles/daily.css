@@ -1,0 +1,130 @@
+#daily {
+  padding: 28px 32px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: linear-gradient(115deg, var(--mist), var(--paper));
+  margin-bottom: 32px;
+}
+#training h2 {
+  font: normal 26px Georgia;
+  margin: 24px 0 15px;
+}
+#daily h2 {
+  font-size: 34px;
+  margin: 7px 0 0;
+  letter-spacing: -1px;
+}
+.dailyHead,
+.dailyMetrics,
+#dailyButtons,
+#dailySummary button {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.dailyHead,
+#dailySummary button {
+  justify-content: space-between;
+}
+.dailyHead > div > small {
+  color: var(--pine);
+  letter-spacing: 1.8px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.dailyMetrics {
+  gap: 30px;
+}
+.dailyMetrics b {
+  display: block;
+  font-size: 25px;
+  font-weight: 550;
+  color: var(--pine);
+}
+.dailyMetrics small,
+#dailySummary small {
+  display: block;
+  margin-top: 5px;
+  color: var(--dim);
+  font-size: 13px;
+}
+#dailyPlan {
+  margin: 18px 0;
+  line-height: 1.5;
+}
+#dailyButtons {
+  gap: 10px;
+}
+#dailyButtons button,
+#dailyButtons select {
+  padding: 13px 18px;
+  font-size: 14px;
+}
+#dailyButtons select {
+  border: 1px solid var(--border);
+  background: var(--paper);
+}
+#dailyButtons #startDaily {
+  color: var(--paper);
+  background: var(--pine);
+  font-weight: 650;
+}
+#dailySummary h3 {
+  font: 600 15px Inter;
+  margin: 22px 0 12px;
+}
+#dailySummary button {
+  width: 100%;
+  border-top: 1px solid var(--border);
+  text-align: left;
+  padding: 14px 2px;
+  gap: 8px;
+}
+#dailySummary b {
+  font-size: 13px;
+  color: var(--pine);
+}
+#dailySummary span {
+  overflow-wrap: anywhere;
+}
+#trainSkills:empty {
+  display: none;
+}
+#training h2:has(+ #trainSkills:empty) {
+  display: none;
+}
+@media (max-width: 650px) {
+  #daily {
+    padding: 18px 15px;
+  }
+  #daily h2 {
+    font-size: 28px;
+  }
+  .dailyMetrics {
+    width: 100%;
+    gap: 8px;
+    justify-content: space-between;
+  }
+  .dailyMetrics small,
+  #dailySummary small {
+    font-size: 11px;
+  }
+  #dailyButtons button,
+  #dailyButtons select {
+    padding: 12px 9px;
+    font-size: 13px;
+  }
+  #dailyButtons button {
+    flex: auto;
+  }
+  #dailyPlan {
+    font-size: 13px;
+  }
+}
+#dailyButtons select {
+  width: auto;
+}
+#dailyButtons #startDaily:hover {
+  filter: brightness(0.9);
+}

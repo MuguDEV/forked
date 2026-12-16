@@ -8,6 +8,7 @@ const names = [
   "app/catalog",
   "app/packages",
   "app/positions",
+  "app/daily",
   "books/ruy-lopez",
   "books/reference",
   "books/results",
@@ -25,7 +26,7 @@ for (const name of names)
     { filename: name },
   );
 const api = vm.runInContext(
-  "({buildPositions,positionKey,packageBook,migrateProgress,catalog,originalIndex,validate,audit,markdownSource,draft,Chess})",
+  "({dailyQueue,dayKey,nextReview,resolveDaily,buildPositions,positionKey,packageBook,migrateProgress,catalog,originalIndex,validate,audit,markdownSource,draft,Chess})",
   runtime,
 );
 module.exports = api;

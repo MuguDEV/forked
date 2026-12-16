@@ -177,6 +177,7 @@ function setupHome(select, enter, current) {
       );
   }
   schedule();
+  if (train) setupDaily(enter, schedule, current);
   window.addEventListener("focus", schedule);
   window.addEventListener("storage", schedule);
 }
