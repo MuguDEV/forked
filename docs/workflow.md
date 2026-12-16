@@ -44,3 +44,9 @@ The browser generates rule-based notes locally. There is no hosted AI integratio
 - **Coverage**. Account for omissions, skipped source rows and missing chapters. Save the report with the course revision. Ask a qualified reviewer about unresolved strategic questions before claiming expert verification.
 
 A course can be studied privately while it still needs review. Publishing and verification are separate decisions.
+
+### Bundled engine reviews
+
+The original depth-12 scan stays intact. For the ten findings, the corresponding PDF passages were checked against the moves. Page numbers in the review refer to the PDF viewer, starting at 1. Stockfish 17.1 Lite single-threaded searched each distinct before and after FEN at depth 19 with default settings and a fresh UCI game per position. Scores are White centipawns. The first eight half-moves of each principal variation are saved in SAN. A negative loss can occur because the two searches have different horizons.
+
+The audit matches books/reviews.js against the course ID, position pair, original finding, scores, depth and exact move note. A changed note reopens the finding. Review new findings against the source and rerun both searches before updating the evidence. The browser's routine scan stays at depth 12. This is an AI-assisted source and engine review, without independent human sign-off.

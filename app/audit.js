@@ -29,6 +29,7 @@ function compareSource(b, source) {
 function audit(b, source) {
   const positions = new Set(),
     flags = [],
+    reviewed = [],
     claims = [],
     visited = new Set();
   let evidence = [],
@@ -166,15 +167,32 @@ function audit(b, source) {
               break;
             }
           }
-          flags.push(
+          const flag =
             where +
-              " · " +
-              (swing >= 9000
-                ? "Mate score changed"
-                : (swing / 100).toFixed(2) + " pawn swing") +
-              " · Compare " +
-              pv.join(" "),
-          );
+            " · " +
+            (swing >= 9000
+              ? "Mate score changed"
+              : (swing / 100).toFixed(2) + " pawn swing") +
+            " · Compare " +
+            pv.join(" ");
+          const review =
+            b.id === "ruy-lopez" &&
+            engineReviews.find(
+              (r) =>
+                r.before === before &&
+                r.after === after &&
+                r.flag === flag &&
+                r.baseline[0] === a[1] &&
+                r.baseline[1] === z[1] &&
+                a[0] === 12 &&
+                z[0] === 12 &&
+                r.note === text,
+            );
+          if (!review) flags.push(flag);
+          else {
+            const loss = (review.best[0] - review.reply[0]) * (i % 2 ? -1 : 1);
+            reviewed.push({ ...review, depth: 19, lossCp: loss });
+          }
         }
       }
     });
@@ -202,6 +220,7 @@ function audit(b, source) {
     checked,
     unique,
     flags,
+    reviewed,
     editorial:
       "Position and wording checks only. Strategic and hypothetical claims require review.",
   };

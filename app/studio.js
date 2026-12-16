@@ -91,7 +91,34 @@ function showAudit(
         a.unique +
         " distinct moves compared at depth 12. Swings of 0.80 pawns or more suggest closer study. They do not establish a mistake.",
     ) +
-    details("Engine flags", a.flags) +
+    row(
+      "Engine review",
+      a.flags.length + " open · " + a.reviewed.length + " reviewed",
+      "Reviewed moves retain their original scores. The second search compares positions before and after the move at depth 19. Positive scores favor White.",
+    ) +
+    details("Open engine flags", a.flags) +
+    details(
+      "Reviewed moves",
+      a.reviewed.map(
+        (r) =>
+          r.flag.split(" · ").slice(0, 2).join(" · ") +
+          " — " +
+          r.kind +
+          " (PDF page " +
+          r.page +
+          "). " +
+          r.note +
+          " Stockfish 17.1 Lite at depth 19, " +
+          (r.best[0] / 100).toFixed(2) +
+          " → " +
+          (r.reply[0] / 100).toFixed(2) +
+          ". Compare " +
+          r.best[1].slice(0, 4).join(" ") +
+          ". After the recorded move, " +
+          r.reply[1].slice(0, 4).join(" ") +
+          ".",
+      ),
+    ) +
     row(
       "Explanation checks",
       a.notes + " notes",

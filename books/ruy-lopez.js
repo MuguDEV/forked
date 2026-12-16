@@ -98,7 +98,7 @@ catalog.push({
             "The pawn takes c3 away from the knight but gives up c4. White can use that square for a knight or queen.",
             "Threaten to open the center while the b4 pawn sits far from the action. If Black takes with the knight, check f7 before taking back.",
             "The knight takes the central pawn. Before recapturing, look for forcing checks against f7.",
-            "The book gives 10…Rxf7 11.Nxe5. The knight on e5 attacks the rook on f7 and the knight on d4. Compare 10.Nxd4 in Analyze before choosing this sacrifice."
+            "The book gives 10…Rxf7 11.Nxe5. Now the knight forks the rook on f7 and the knight on d4. What if the king takes instead? Stockfish gives 10…Kxf7 11.Nxe5+ Kg8 12.Qxd4. White recovers the knight with the black king exposed."
           ]
         },
         {
@@ -2259,7 +2259,7 @@ catalog.push({
             "Bring the king to safety and put the rook on f1. From there it can reach the open or half-open files in the center.",
             "Black’s bishop points at f2. A well-timed d4 can attack the bishop while taking central space.",
             "Keep pressure on f7 from a safer diagonal. Watch for …d5, which can block the bishop with tempo.",
-            "The knight attacks e4. Before defending automatically, check whether opening the e-file would leave Black’s king exposed.",
+            "Black wants to develop with tempo against e4. Play 7.e5! The knight has to move or Black must counter in the center. Caruana also examines 6…d6, which gives the c5-bishop pawn support before developing the knight.",
             "Drive the knight away from f6. The extra tempo gives White time to recover material or finish development."
           ]
         },
@@ -2530,7 +2530,7 @@ catalog.push({
             "Bring the king to safety and put the rook on f1. From there it can reach the open or half-open files in the center.",
             "Black supports e5 and frees the c8 bishop. The pawn on d6 can become a target if the e-pawn moves.",
             "Keep pressure on f7 from a safer diagonal. Watch for …d5, which can block the bishop with tempo.",
-            "Black clears the way to castle. White has time to reinforce e4 before starting queenside play.",
+            "Black wants to castle, but the f-pawn is gone. Play 8.Ng5 and look at f7. The book shows 8…Rf8 9.Nxh7 Nxh7 10.Qh5+, winning a pawn. Stockfish prefers 7…Bg4, pinning the f3-knight to the queen.",
             "Attack f7 with the knight and bishop together. Check how Black can defend before committing to a sacrifice."
           ]
         },
@@ -4127,12 +4127,16 @@ catalog.push({
       "notes": {
         "19": "The rook faces the queen down the d-file. Black can trade on b3, but which pawn should recapture? Compare what each rook could actually attack.",
         "21": "Opening the a-file looks automatic. But a6 is defended. The c-file offers a real target on c6, and White can develop the knight thereabouts with Nc3 while the bishop heads to e3.",
-        "27": "Caruana played h3 but later preferred 14.Rd2! immediately. After 14…f6! 15.exf6 Rxf6, Black could have attacked f3 and h3. Doubling rooks first forces Black to worry about d5.",
+        "27": "Caruana played 14.h3, but recommends 14.Rd2 to double rooks against d5. Why hurry? After 14.h3 f6! 15.exf6 Rxf6 the rook pressures f3 and the pawn on h3 can become a target.",
+        "28": "Giri brings a rook to the d-file. Caruana points out that 14…f6! was stronger immediately. Now 15.Rd2 lets White prepare to double rooks, so the same pawn break comes a move late.",
         "31": "Both rooks now face d5. Calculate all the exchanges down the file. The point is the queen’s access to c2 after the dust settles.",
         "41": "White has a queen against two rooks with a bishop each. A queen can change wings in one move. Keep the bishops for now, since trading them would let the rooks attack f2 more freely.",
         "51": "The king supports g4. White can improve slowly while Black’s rooks struggle to find an entry square. If Black stops g4 with …h5, h5 itself becomes a target.",
         "57": "The queen switched from e4 to g6 after the a-pawns traded. Now h5 is vulnerable and Black must generate counterplay with the e-pawn.",
-        "71": "The g-pawn can advance because the queen keeps Black busy. Trading bishops now is different from move 21. White has cleared the queenside pawns and gained direct access to f7.",
+        "71": "The pawn heads for g6, where it can support a queen check on h7. After 36…Bd4 37.Bxd4 Rxd4, White can enter on f7. Stockfish prefers 36.Qe2 first, defending the bishop on e3 and keeping g5 in reserve.",
+        "76": "Giri attacks the queen, but White can escape with check. Follow 39.Qe8+ Kh7 40.Qh5+ Kg8 41.g6. Stockfish suggests 38…Rd3+ first, forcing White to deal with a check before continuing the attack.",
+        "82": "The rook leaves d4, but White can keep checking with 42.Qh7+ Kf8 43.Qh8+ Ke7 44.Qxg7+. Stockfish gives 41…Ra4 as a tougher defense. White was already well ahead before this move.",
+        "89": "The queen stays close to the passed g-pawn. Watch how White handles the last rook check. After 45…Rd3+ 46.Kh2 Giri resigned. Stockfish prefers 45.Qf8, but both queen moves leave White with a winning advantage in this search.",
         "91": "The king steps out of check and Black resigned. Replay the route Qe4–g6 and notice how quickly a queenside advantage became a kingside attack."
       },
       "start": 19,
@@ -4240,6 +4244,7 @@ catalog.push({
         "21": "The knight on d2 blocks the queen trade. From b3 it can gain time against the bishop on c5. White wants a5 to stop the a-pawn moving and make a6 a lasting target.",
         "27": "The game move was Qe2. In retrospect Caruana favors 14.Bd5 once the queen leaves d8. If …Nxd5, exd5 attacks the c6 knight and exposes e5.",
         "33": "The knight attacks d4. If the bishop simply retreats to a7, the c4 bishop can take a6. This is why fixing a6 on move 12 mattered.",
+        "34": "The rook backs up the bishop on d4. White can still play 18.Nxd4! After 18…Bxc4, use 19.Nf5 to attack the queen on e7 and improve the knight with tempo. Stockfish prefers 17…Qd6, moving the queen away from the knight’s attack.",
         "36": "Black attacks the queen. Before taking the bishop, find a move that threatens Black’s queen with a fork to follow.",
         "37": "The knight attacks e7. After 19…Bxe2 20.Nxe7+ Kf8 21.Nc6 the knight forks the rook on d8 and the bishop on e2. The in-between move changes which pieces can safely be taken.",
         "43": "The threat is mate on g7. White has gained enough time to bring the queen over because Black had to move the bishop away from c4.",

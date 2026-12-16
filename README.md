@@ -6,7 +6,7 @@ Extract the full ZIP, keep the folders together and open index.html in a current
 
 ## Study
 
-This edition ships with a single course adapted from Fabiano Caruana’s Ruy Lopez (New In Chess, 2021). Its 95 training lines follow the variation index. The notes are independent explanations. Master games includes one complete game and two excerpts. View checks opens the report, with 10 depth-12 engine swings flagged for study. Open the report before interpreting these flags as mistakes.
+This edition ships with a single course adapted from Fabiano Caruana’s Ruy Lopez (New In Chess, 2021). Its 95 training lines follow the variation index. The notes are independent explanations. Master games includes one complete game and two excerpts. Open View checks → Reviewed moves for all ten depth-12 findings. Each includes a source page, a teaching note and a depth-19 comparison. Four swings remained at least 0.80 pawns, two opening traps and two moves played by Giri. All original moves are preserved.
 
 Choose a chapter, resume study or start practice. Move pieces by clicking or dragging. Use the arrow keys to step through the moves, V for variations and the speed button to change the animation and autoplay pace. The interface respects reduced motion. Save a position and reopen it from Saved positions. Use the book icon again to remove it.
 
@@ -37,7 +37,7 @@ node scripts/check.cjs
 node scripts/check.cjs course.json reference.md
 ```
 
-The check command uses cached engine results, without running a new search. Exit 0 means no automated flags, 1 indicates invalid data or execution error, 2 indicates incomplete source coverage or source warnings, and 3 indicates pending engine work or review flags. The included repertoire currently returns 3 because ten evaluation swings are deliberately surfaced. Use View checks in the browser to run new analysis.
+The check command uses cached engine results, without running a new search. Exit 0 means no open automated flags, 1 indicates invalid data or execution error, 2 indicates incomplete source coverage or source warnings, and 3 indicates pending engine work or review flags. The included repertoire returns 0. Reviewed findings remain in the exported report. Use View checks in the browser to run new analysis.
 
 The browser accepts forked-1 JSON and migrates legacy tempo-1 course files on import. It reads Marker-style Markdown locally. See the workflow for extraction limitations. Content is stored per browser origin, so local progress is not transferred automatically to Pages.
 

@@ -9,6 +9,7 @@ const names = [
   "books/ruy-lopez",
   "books/reference",
   "books/results",
+  "books/reviews",
   "app/extract",
   "app/markdown",
   "app/generate",

@@ -12,7 +12,30 @@ test("Only the Ruy Lopez is bundled and all 95 lines match the index", () => {
   assert.equal(a.sourceCheck.missing.length, 0);
   assert.equal(a.pending.length, 0);
   assert.equal(a.plies, 1820);
-  assert.equal(a.flags.length, 10);
+  assert.equal(a.flags.length, 0);
+  assert.equal(a.claims.length, 0);
+  assert.equal(a.reviewed.length, 10);
+  assert.equal(a.reviewed.filter((r) => r.lossCp >= 80).length, 4);
+  for (const r of a.reviewed) {
+    assert.equal(r.depth, 19);
+    for (const [fen, [score, pv]] of [
+      [r.before, r.best],
+      [r.after, r.reply],
+    ]) {
+      assert(Number.isFinite(score) && pv.length >= 4);
+      const board = new api.Chess(fen);
+      for (const san of pv)
+        assert.equal(board.move(san, { strict: true }).san, san);
+    }
+  }
+});
+test("Edited teaching notes reopen the affected engine finding", () => {
+  const b = structuredClone(api.catalog[0]);
+  b.chapters[0].lines[1].notes[18] = "Look at f7.";
+  const a = api.audit(b, api.originalIndex);
+  assert.equal(a.reviewed.length, 9);
+  assert.equal(a.flags.length, 1);
+  assert.match(a.flags[0], /Bxf7/);
 });
 test("Marker-style pages and OCR punctuation preserve references and warn about diagrams", () => {
   const src = api.markdownSource(
