@@ -12,7 +12,11 @@ const path = require("node:path");
     const errors = [];
     p.on("pageerror", (e) => errors.push(e.message));
     const url = process.env.FORKED_URL || "http://127.0.0.1:3000/";
-    await p.goto(url + "#/library");
+    await p.goto(url + "#/promotion-workshop/why-rook");
+    await p
+      .getByRole("status")
+      .filter({ hasText: "Import the linked book" })
+      .waitFor();
     await p.click("#importLibrary");
     const book = buildBook(path.join(__dirname, "../sdk/examples/endgame"));
     await p.setInputFiles("#upload", {
@@ -25,7 +29,27 @@ const path = require("node:path");
     await p.getByRole("button", { name: "Next move", exact: true }).click();
     await p.getByAltText("White rook c8").waitFor();
     await p.getByRole("button", { name: "Mark complete" }).click();
-    await p.getByRole("button", { name: "Next lesson" }).click();
+    await p.getByRole("link", { name: "Next lesson" }).click();
+    assert(p.url().endsWith("#/promotion-workshop/test-yourself"));
+    await p.context().grantPermissions(["clipboard-read", "clipboard-write"]);
+    await p.getByRole("button", { name: "Copy lesson link" }).click();
+    await p.getByRole("button", { name: "Link copied" }).waitFor();
+    assert.equal(
+      await p.evaluate(() => navigator.clipboard.readText()),
+      p.url(),
+    );
+    await p.goBack();
+    await p
+      .getByRole("heading", { name: "Leave a square for the king" })
+      .waitFor();
+    await p.goForward();
+    await p.getByRole("heading", { name: "Choose the promotion" }).waitFor();
+    assert.equal(await p.locator(".book-contents").getAttribute("open"), null);
+    await p.locator(".book-contents summary").click();
+    assert.equal(
+      await p.locator('.book-navigation [aria-current="step"]').textContent(),
+      "Choose the promotion",
+    );
     await p.getByRole("button", { name: "a6", exact: true }).click();
     await p.getByRole("status").filter({ hasText: "leaves a6" }).waitFor();
     await p.getByRole("button", { name: "Play the move" }).click();
@@ -41,6 +65,13 @@ const path = require("node:path");
         () => document.documentElement.scrollWidth <= innerWidth,
       ),
     );
+    await p.setViewportSize({ width: 1300, height: 850 });
+    await p.waitForFunction(
+      () => document.querySelector(".book-contents").open,
+    );
+    await p.goto(url + "#/promotion-workshop/removed");
+    await p.getByRole("status").filter({ hasText: "unavailable" }).waitFor();
+    await p.getByRole("heading", { name: "Choose the promotion" }).waitFor();
     await p.getByRole("link", { name: "Library" }).click();
     await p.getByText("In progress · 1 / 2 lessons").waitFor();
     assert.deepEqual(errors, []);

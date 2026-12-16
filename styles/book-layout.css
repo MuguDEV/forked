@@ -22,10 +22,12 @@
   margin: 8px 0;
 }
 .book-identity p {
+  color: inherit;
   line-height: 1.6;
   max-width: 76ch;
 }
 .book-identity small {
+  color: inherit;
   text-transform: uppercase;
   letter-spacing: 1.5px;
 }
@@ -35,33 +37,79 @@
   gap: 25px;
   margin-top: 24px;
 }
-.book-navigation {
+.book-contents {
   align-self: start;
+  position: sticky;
+  top: 16px;
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
   border: 1px solid var(--border);
   border-radius: 12px;
-  padding: 14px;
+  padding: 0;
+  background: var(--paper);
+}
+.book-contents summary {
+  padding: 14px 12px;
+  cursor: pointer;
+  font-weight: 650;
+}
+.book-navigation {
+  display: block;
+  padding: 0 8px 10px;
 }
 .book-navigation h2 {
   font-size: 14px;
-  margin: 16px 8px 6px;
+  margin: 14px 8px 5px;
+  overflow-wrap: anywhere;
 }
-.book-navigation h2:first-child {
-  margin-top: 4px;
-}
-.book-navigation button {
-  text-align: left;
-  justify-content: flex-start;
-  width: 100%;
+.book-navigation a {
+  display: block;
+  padding: 10px 8px;
+  border-radius: 6px;
+  color: var(--ink);
+  text-decoration: none;
   line-height: 1.4;
+  overflow-wrap: anywhere;
 }
+.book-navigation a:hover,
 .book-navigation [aria-current] {
   background: var(--mist);
   color: var(--pine);
 }
-.book-content article {
+.book-lesson .book-location {
+  color: var(--dim);
+  font-size: 13px;
+  margin: 0 0 6px;
+}
+.book-share,
+.book-lesson-link {
+  color: var(--pine);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+.book-share {
+  width: fit-content;
+  margin-bottom: 14px;
+}
+.book-share-url {
+  width: 100%;
+  margin: 0 0 14px;
+}
+.book-lesson-link {
+  text-decoration: none;
+}
+.book-lesson-link:hover {
+  background: var(--mist);
+}
+.book-lesson {
   min-width: 0;
 }
-.book-content article > h2 {
+.book-lesson > h2:focus {
+  outline-offset: 4px;
+}
+.book-lesson > h2 {
+  overflow-wrap: anywhere;
   font: normal 32px Georgia;
   margin: 0 0 16px;
 }
@@ -81,10 +129,13 @@
   overflow-wrap: anywhere;
 }
 .book-block h3 {
+  padding: 0;
+  border: 0;
   margin: 0 0 10px;
   font-size: 17px;
 }
 .book-block p {
+  color: inherit;
   line-height: 1.6;
   margin: 0;
 }
@@ -172,18 +223,19 @@
   .book-split {
     grid-template-columns: 1fr;
   }
-  .book-navigation {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 4px;
+  .book-content {
+    gap: 16px;
   }
-  .book-navigation h2 {
-    width: 100%;
-    margin: 6px;
+  .book-contents {
+    position: static;
+    max-height: none;
   }
-  .book-navigation button {
-    width: auto;
+  .book-contents .book-navigation {
+    max-height: 40dvh;
+    overflow: auto;
+  }
+  .book-identity {
+    padding: 18px;
   }
   .book-reader-header strong {
     display: none;

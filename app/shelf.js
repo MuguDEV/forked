@@ -10,8 +10,21 @@ catalog.push(...uploads);
 window.addEventListener("storage", (event) => {
   if (event.key === libraryKey) location.reload();
 });
-const active = catalog.find((b) => b.id === location.hash.slice(1));
-window.onhashchange = () => location.reload();
+function lessonRoute(hash) {
+  const match = /^#\/([a-z0-9-]+)\/([a-z0-9-]+)$/.exec(hash);
+  return match && { book: match[1], lesson: match[2] };
+}
+const linkedLesson = lessonRoute(location.hash);
+const active = linkedLesson
+  ? catalog.find((book) => isLayoutBook(book) && book.id === linkedLesson.book)
+  : catalog.find((book) => book.id === location.hash.slice(1));
+let changeLesson;
+window.onhashchange = () => {
+  const route = lessonRoute(location.hash);
+  if (changeLesson && route?.book === active.id) changeLesson(route.lesson);
+  else if (changeLesson && location.hash === "#" + active.id) changeLesson();
+  else location.reload();
+};
 function openBook(id) {
   location.hash = id;
 }
@@ -45,7 +58,9 @@ function shelf() {
     tab = "chapters";
   function select(b) {
     if (isLayoutBook(b)) {
-      openBook(b.id);
+      if (linkedLesson?.book === b.id)
+        location.hash = "#/" + b.id + "/" + linkedLesson.lesson;
+      else openBook(b.id);
       return;
     }
     book = b;
@@ -279,9 +294,18 @@ function shelf() {
     }
   };
 }
-if (!active) shelf();
-else if (isLayoutBook(active)) showLayoutBook(active);
-else {
+if (!active) {
+  if (linkedLesson) history.replaceState(null, "", "#/library");
+  shelf();
+  if (linkedLesson) {
+    const message = document.createElement("p");
+    message.setAttribute("role", "status");
+    message.textContent = "Import the linked book to open this lesson.";
+    get("bookList").before(message);
+  }
+} else if (isLayoutBook(active)) {
+  changeLesson = showLayoutBook(active, linkedLesson?.lesson);
+} else {
   get("reader").hidden = false;
   get("back").onclick = () => {
     location.hash = "";

@@ -116,7 +116,7 @@ const renderBookBlock = Object.freeze({
     ).className = "book-primary";
   },
 });
-function showLayoutBook(book) {
+function showLayoutBook(book, linkedId) {
   const root = get("layoutBook");
   root.hidden = false;
   root.replaceChildren(get("exercise"));
@@ -136,17 +136,29 @@ function showLayoutBook(book) {
   bookElement("h1", book.title, info);
   bookElement("p", book.author + " · " + book.introduction, info);
   const content = bookElement("div", undefined, main, "book-content");
-  const navigation = bookElement(
-    "aside",
-    undefined,
-    content,
-    "book-navigation",
-  );
+  const contents = bookElement("details", undefined, content, "book-contents");
+  const summary = bookElement("summary", "Contents", contents);
+  const navigation = bookElement("nav", undefined, contents, "book-navigation");
   navigation.setAttribute("aria-label", "Book contents");
-  const lessonView = bookElement("article", undefined, content);
+  const lessonView = bookElement("section", undefined, content, "book-lesson");
   const state = layoutProgress(book);
-  const lessons = book.sections.flatMap((s) => s.lessons);
-  let current = lessons.find((l) => l.id === state.last) || lessons[0];
+  const lessons = book.sections.flatMap((section) => section.lessons);
+  const byId = new Map(lessons.map((lesson) => [lesson.id, lesson]));
+  const compact = matchMedia("(max-width: 750px)");
+  contents.open = !compact.matches;
+  compact.addEventListener("change", () => {
+    contents.open = !compact.matches;
+  });
+
+  const lessonUrl = (lesson) => "#/" + book.id + "/" + lesson.id;
+  const resume = byId.get(state.last) || lessons[0];
+  let current = resume;
+
+  function lessonLink(label, parent, lesson, className) {
+    const link = bookElement("a", label, parent, className);
+    link.href = lessonUrl(lesson);
+    return link;
+  }
   function save() {
     try {
       localStorage.setItem(
@@ -158,26 +170,73 @@ function showLayoutBook(book) {
       return false;
     }
   }
-  function render(focus = false) {
+  function renderContents() {
+    const completed = lessons.filter((lesson) =>
+      state.done.includes(lesson.id),
+    ).length;
+    summary.textContent =
+      "Contents · " + completed + " / " + lessons.length + " complete";
     navigation.replaceChildren();
     for (const section of book.sections) {
       bookElement("h2", section.title, navigation);
       for (const lesson of section.lessons) {
-        const entry = bookButton(
+        const entry = lessonLink(
           (state.done.includes(lesson.id) ? "✓ " : "") + lesson.title,
           navigation,
-          () => {
-            current = lesson;
-            save();
-            render(true);
-          },
+          lesson,
         );
-        if (lesson === current) entry.setAttribute("aria-current", "step");
+        if (lesson === current) {
+          entry.setAttribute("aria-current", "step");
+          entry.addEventListener("click", () => {
+            if (compact.matches) contents.open = false;
+            lessonView.querySelector("h2").focus();
+          });
+        }
       }
     }
+  }
+  function render(focus, missing) {
+    renderContents();
     lessonView.replaceChildren();
+    if (missing) {
+      const message = bookElement(
+        "p",
+        "This lesson link is unavailable in the installed revision. Your saved lesson is open.",
+        lessonView,
+      );
+      message.setAttribute("role", "status");
+    }
+    const section = book.sections.find((item) =>
+      item.lessons.includes(current),
+    );
+    const index = lessons.indexOf(current);
+    bookElement(
+      "p",
+      section.title + " · Lesson " + (index + 1) + " of " + lessons.length,
+      lessonView,
+      "book-location",
+    );
     const title = bookElement("h2", current.title, lessonView);
     title.tabIndex = -1;
+    const share = bookButton("Copy lesson link", lessonView, async () => {
+      const url = new URL(lessonUrl(current), location.href).href;
+      try {
+        await navigator.clipboard.writeText(url);
+        share.textContent = "Link copied";
+      } catch {
+        let field = lessonView.querySelector(".book-share-url");
+        if (!field) {
+          field = bookElement("input", undefined, lessonView, "book-share-url");
+          field.setAttribute("aria-label", "Lesson link");
+          field.readOnly = true;
+          share.after(field);
+        }
+        field.value = url;
+        field.focus();
+        field.select();
+      }
+    });
+    share.className = "book-share";
     const blocks = bookElement(
       "div",
       undefined,
@@ -202,23 +261,44 @@ function showLayoutBook(book) {
       actions,
       () => {
         state.done.push(current.id);
-        if (save()) render();
-        else {
+        if (save()) {
+          renderContents();
+          mark.textContent = "✓ Completed";
+          mark.disabled = true;
+        } else {
           state.done.pop();
           mark.textContent = "Progress could not be saved";
         }
       },
     );
     mark.disabled = complete;
-    const next = lessons[lessons.indexOf(current) + 1];
-    if (next)
-      bookButton("Next lesson →", actions, () => {
-        current = next;
-        save();
-        render(true);
-      });
+    if (index > 0)
+      lessonLink(
+        "← Previous lesson",
+        actions,
+        lessons[index - 1],
+        "book-lesson-link",
+      );
+    if (index < lessons.length - 1)
+      lessonLink(
+        "Next lesson →",
+        actions,
+        lessons[index + 1],
+        "book-lesson-link",
+      );
     if (focus) title.focus();
   }
-  render();
-  document.title = book.title + " · Forked";
+  function open(id, focus = true) {
+    const missing = id && !byId.has(id);
+    current = id ? byId.get(id) || byId.get(state.last) || resume : resume;
+    if (!missing) {
+      state.last = current.id;
+      save();
+    }
+    if (compact.matches) contents.open = false;
+    document.title = current.title + " · " + book.title + " · Forked";
+    render(focus, missing);
+  }
+  open(linkedId, Boolean(linkedId));
+  return open;
 }
